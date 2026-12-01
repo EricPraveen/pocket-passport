@@ -1,65 +1,226 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  StyleSheet,
+  TextInput,
+  View,
+} from 'react-native';
 
 import {
   AppButton,
   AppCard,
+  AppDivider,
   AppIcon,
+  AppInput,
   AppScreen,
   AppText,
 } from '@/components/ui';
 import { useAuth } from '@/features/auth/hooks/useAuth';
+import {
+  validateLoginForm,
+  validateLoginPassword,
+  validateLoginUsername,
+  type LoginValidationErrors,
+} from '@/features/auth/validation/loginValidation';
 import type { AuthStackScreenProps } from '@/navigation/types/navigation.types';
 import { colors, radius, spacing } from '@/theme';
 
 type Props = AuthStackScreenProps<'Login'>;
 
 export function LoginScreen({ navigation }: Props): React.JSX.Element {
-  const { error, restorationErrorType, restoreSession } = useAuth();
+  const {
+    login,
+    isLoggingIn,
+    error,
+    restorationErrorType,
+    restoreSession,
+    clearError,
+  } = useAuth();
+
+  const [username, setUsername] = React.useState('');
+  const [password, setPassword] = React.useState('');
+  const [isPasswordVisible, setIsPasswordVisible] = React.useState(false);
+  const [fieldErrors, setFieldErrors] = React.useState<LoginValidationErrors>(
+    {},
+  );
+  const passwordInputRef = React.useRef<React.ComponentRef<typeof TextInput>>(
+    null,
+  );
+
+  const handleUsernameChange = (value: string): void => {
+    setUsername(value);
+    if (error) {
+      clearError();
+    }
+    if (fieldErrors.username) {
+      setFieldErrors((prev) => ({
+        ...prev,
+        username: validateLoginUsername(value),
+      }));
+    }
+  };
+
+  const handlePasswordChange = (value: string): void => {
+    setPassword(value);
+    if (error) {
+      clearError();
+    }
+    if (fieldErrors.password) {
+      setFieldErrors((prev) => ({
+        ...prev,
+        password: validateLoginPassword(value),
+      }));
+    }
+  };
+
+  const handleTogglePasswordVisibility = (): void => {
+    setIsPasswordVisible((prev) => !prev);
+  };
+
+  const handleSubmit = async (): Promise<void> => {
+    if (isLoggingIn) {
+      return;
+    }
+
+    const validation = validateLoginForm({ username, password });
+    setFieldErrors(validation.errors);
+
+    if (!validation.isValid) {
+      return;
+    }
+
+    await login({ username, password });
+  };
 
   return (
     <AppScreen scrollable contentContainerStyle={styles.screenContent}>
-      <View style={styles.container}>
-        <View style={styles.header}>
-          <View style={styles.badge}>
-            <AppIcon name="log-in" size={22} color={colors.primary} />
-          </View>
-          <AppText variant="heading">Sign In</AppText>
-          <AppText variant="body" color={colors.textSecondary}>
-            DummyJSON authentication and session restoration are connected.
-            Login form UI and input validation will be implemented in Issue #8.
-          </AppText>
-        </View>
-
-        <AppCard style={styles.card}>
-          {error ? (
-            <AppText variant="caption" color={colors.error}>
-              {error}
+      <KeyboardAvoidingView
+        style={styles.keyboardContainer}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+        <View style={styles.container}>
+          <View style={styles.header}>
+            <View style={styles.brandRow}>
+              <View style={styles.badge}>
+                <AppIcon name="compass" size={22} color={colors.primary} />
+              </View>
+              <AppText variant="label" color={colors.primary}>
+                Pocket Passport
+              </AppText>
+            </View>
+            <AppText variant="heading">Welcome Back</AppText>
+            <AppText variant="body" color={colors.textSecondary}>
+              Sign in to explore countries and save your travel favourites.
             </AppText>
+          </View>
+
+          {error ? (
+            <View
+              style={styles.errorBanner}
+              accessibilityRole="alert"
+              accessibilityLiveRegion="polite"
+            >
+              <AppIcon name="alert-circle" size={18} color={colors.error} />
+              <AppText
+                variant="caption"
+                color={colors.error}
+                style={styles.errorBannerText}
+              >
+                {error}
+              </AppText>
+            </View>
           ) : null}
+
           {restorationErrorType === 'network' ? (
             <AppButton
               title="Retry Saved Session"
-              variant="primary"
+              variant="outline"
               leadingIcon="refresh-cw"
+              disabled={isLoggingIn}
               onPress={() => void restoreSession()}
             />
           ) : null}
-          <AppButton
-            title="Go to Register"
-            variant="secondary"
-            leadingIcon="user-plus"
-            onPress={() => navigation.navigate('Register')}
-          />
-        </AppCard>
-      </View>
+
+          <AppCard style={styles.card}>
+            <AppInput
+              label="Username"
+              placeholder="Enter your username"
+              value={username}
+              onChangeText={handleUsernameChange}
+              error={fieldErrors.username}
+              leadingIcon="user"
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoComplete="username"
+              textContentType="username"
+              returnKeyType="next"
+              disabled={isLoggingIn}
+              onSubmitEditing={() => passwordInputRef.current?.focus()}
+            />
+
+            <AppInput
+              inputRef={passwordInputRef}
+              label="Password"
+              placeholder="Enter your password"
+              value={password}
+              onChangeText={handlePasswordChange}
+              error={fieldErrors.password}
+              leadingIcon="lock"
+              secureTextEntry={!isPasswordVisible}
+              trailingIcon={isPasswordVisible ? 'eye-off' : 'eye'}
+              onTrailingPress={handleTogglePasswordVisibility}
+              trailingAccessibilityLabel={
+                isPasswordVisible ? 'Hide password' : 'Show password'
+              }
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoComplete="password"
+              textContentType="password"
+              returnKeyType="done"
+              disabled={isLoggingIn}
+              onSubmitEditing={() => void handleSubmit()}
+            />
+
+            <AppButton
+              title="Sign In"
+              variant="primary"
+              leadingIcon="log-in"
+              loading={isLoggingIn}
+              disabled={isLoggingIn}
+              accessibilityLabel="Sign in to Pocket Passport"
+              onPress={() => void handleSubmit()}
+            />
+
+            <AppDivider spacingSize="sm" />
+
+            <View style={styles.registerRow}>
+              <AppText variant="body" color={colors.textSecondary}>
+                Don&apos;t have an account?
+              </AppText>
+              <AppButton
+                title="Sign up"
+                variant="ghost"
+                disabled={isLoggingIn}
+                accessibilityLabel="Don't have an account? Sign up"
+                onPress={() => navigation.navigate('Register')}
+              />
+            </View>
+          </AppCard>
+        </View>
+      </KeyboardAvoidingView>
     </AppScreen>
   );
 }
 
 const styles = StyleSheet.create({
   screenContent: {
+    flexGrow: 1,
     justifyContent: 'center',
+    alignItems: 'center',
+  },
+  keyboardContainer: {
+    width: '100%',
     alignItems: 'center',
   },
   container: {
@@ -68,17 +229,43 @@ const styles = StyleSheet.create({
     gap: spacing.lg,
   },
   header: {
+    gap: spacing.xs,
+  },
+  brandRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: spacing.sm,
+    marginBottom: spacing.xs,
   },
   badge: {
-    width: 44,
-    height: 44,
+    width: 40,
+    height: 40,
     borderRadius: radius.lg,
     backgroundColor: colors.primaryLight,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  errorBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    backgroundColor: colors.errorBackground,
+    borderWidth: 1,
+    borderColor: colors.error,
+    borderRadius: radius.md,
+    padding: spacing.md,
+  },
+  errorBannerText: {
+    flex: 1,
+  },
   card: {
     gap: spacing.md,
+  },
+  registerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexWrap: 'wrap',
+    gap: spacing.xs,
   },
 });

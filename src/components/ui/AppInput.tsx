@@ -34,6 +34,7 @@ export interface AppInputProps
   trailingAccessory?: React.ReactNode;
   onTrailingPress?: () => void;
   trailingAccessibilityLabel?: string;
+  inputRef?: React.Ref<React.ComponentRef<typeof TextInput>>;
   containerStyle?: StyleProp<ViewStyle>;
   inputContainerStyle?: StyleProp<ViewStyle>;
 }
@@ -53,6 +54,7 @@ export function AppInput({
   trailingAccessory,
   onTrailingPress,
   trailingAccessibilityLabel,
+  inputRef,
   accessibilityLabel,
   containerStyle,
   inputContainerStyle,
@@ -103,6 +105,7 @@ export function AppInput({
         ) : null}
 
         <TextInput
+          ref={inputRef}
           value={value}
           onChangeText={onChangeText}
           placeholder={placeholder}

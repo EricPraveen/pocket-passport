@@ -2,7 +2,7 @@
 
 Minimum assignment target: **at least three meaningful automated tests** using Jest and/or Maestro, alongside zero ESLint errors and clean TypeScript compilation.
 
-> **Current Status:** Jest (`jest-expo` + `jest`) is configured (`jest.config.js`). Unit tests for secure storage (`#6`), DummyJSON auth & session restoration (`#7`), and `RootNavigator` auth gating (`#7`) are implemented (3 suites, 23 tests). Feature tests for auth validation, Smart Search, and favourites remain pending (`#8`–`#15`).
+> **Current Status:** Jest (`jest-expo` + `jest`) is configured (`jest.config.js`). Unit and UI behavior tests for secure storage (`#6`), DummyJSON auth & session restoration (`#7`), `RootNavigator` auth gating (`#7`), and Login validation & `LoginScreen` (`#8`) are implemented (`5` suites, `36` tests). Registration, Country API, Favourites, and Smart Search tests remain pending (`#9`–`#15`).
 
 ---
 
@@ -20,10 +20,12 @@ Minimum assignment target: **at least three meaningful automated tests** using J
 ### Implemented: Root Navigator Auth Gating (`__tests__/rootNavigator.test.ts`)
 - **Cases Covered:** Rendering `AppScreen` loading state and invoking `restoreAuthSession` when `initializing`, rendering `AuthStack` when `unauthenticated`, and rendering `MainStack` when `authenticated`.
 
-### A. Authentication Input Validation *(Pending)*
-- Rejects empty username/email/password fields with clear field-level messages.
+### Implemented: Login Validation & LoginScreen (`__tests__/loginValidation.test.ts`, `__tests__/loginScreen.test.ts`)
+- **Cases Covered:** Rejecting empty and whitespace-only usernames, rejecting empty passwords, preserving valid credentials without mutation, rendering `LoginScreen` inputs/buttons, clearing field errors on edit, preventing `login` when invalid, submitting valid credentials without manual Home navigation, disabling inputs/buttons and blocking duplicate submits while `isLoggingIn`, displaying invalid credential & network errors without clearing password, toggling password visibility via Feather `eye`/`eye-off`, and navigating to `Register`.
+
+### A. Registration Input Validation *(Pending — Issue #9)*
 - Rejects malformed registration fields (e.g., short password, invalid email format).
-- Accepts valid login and registration inputs.
+- Accepts valid registration inputs.
 
 ### B. Country Discovery & Details Normalization
 - Safely maps valid REST Countries payloads into `CountrySummary` and `CountryDetails`.
