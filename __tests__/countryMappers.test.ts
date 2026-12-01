@@ -133,6 +133,8 @@ describe('countryMappers', () => {
       independent: null,
       unMember: null,
       description: null,
+      coatOfArmsUrl: null,
+      coordinates: null,
       maps: {
         googleMaps: null,
         openStreetMaps: null,
@@ -161,6 +163,27 @@ describe('countryMappers', () => {
     expect(details.maps).toEqual({
       googleMaps: 'https://goo.gl/maps/VkPHoeFSfgzRQf187',
       openStreetMaps: 'https://www.openstreetmap.org/relation/536807',
+    });
+  });
+
+  it('extracts optional coat of arms and coordinates safely when present', () => {
+    const withCoatAndCoords = mapRestCountryToDetails({
+      ...sriLankaPayload,
+      coat_of_arms: {
+        url_png: 'https://example.com/emblem.png',
+      },
+      coordinates: {
+        lat: 7.8731,
+        lng: 80.7718,
+      },
+    });
+
+    expect(withCoatAndCoords.coatOfArmsUrl).toBe(
+      'https://example.com/emblem.png',
+    );
+    expect(withCoatAndCoords.coordinates).toEqual({
+      lat: 7.8731,
+      lng: 80.7718,
     });
   });
 

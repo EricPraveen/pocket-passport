@@ -130,7 +130,13 @@ Pocket Passport follows a **feature-based, layered client architecture** with st
 - **Country Card (`src/features/countries/components/CountryCard.tsx`):** Memoized card reusing `AppCard`, `AppText`, `AppIcon`, and `@/theme` tokens to render the country flag (`Image` with `resizeMode="contain"`, `3:2` aspect ratio, and `flagEmoji`/`flag` icon fallback on error or missing URL), `commonName`, `officialName`, `region`, `capital`, formatted `population`, pressed visual state, and screen-reader accessibility labels.
 - **UI States, Pull-to-Refresh & Navigation:** Distinguishes initial `AppLoader`, full-screen `AppErrorState` (plus non-destructive inline refresh error banner when cached items exist), empty/no-match `AppEmptyState` with clear-search reset, `RefreshControl` wired to RTK Query `refetch`, and `FlatList` navigation to `CountryDetails` passing only `{ countryCode: cca2 }`.
 
-## 13. Related Documents
+## 13. Country Details Screen (`src/features/countries/`)
+
+- **Navigation Boundary & Data Fetching (`src/features/countries/screens/CountryDetailsScreen.tsx`):** Reads only `{ countryCode }` from `HomeStackScreenProps<'CountryDetails'>` and calls `useGetCountryByCodeQuery(countryCode)`, relying directly on RTK Query caching without duplicating server state in Redux or local caches.
+- **Formatting & Error Classification (`src/features/countries/utils/countryDetailsUtils.ts`):** Pure helpers (`formatArea`, `getCapitalsDisplay`, `getSubregionDisplay`, `getContinentsDisplay`, `formatCurrencyDisplay`, `formatCoordinatesDisplay`, `resolveCoatOfArmsImageUrl`, `resolveSafeMapUrl`, `classifyCountryDetailsError`) share `countryListUtils` display primitives and separate `404` / `countries.not_found` responses from API key or network failures.
+- **Presentation Layout & Shared Components (`DetailInfoRow.tsx`, `@/components/ui`):** Organizes information into `AppCard` sections (Country Header with prominent `3:2` flag + URL-keyed fallback, Overview, Languages, Currencies, Time Zones, Geography & Maps with `Linking` external map actions, and Coat of Arms with fallback when omitted by REST Countries v5), supports `RefreshControl` via `AppScreen`, preserves cached details during background refresh failures, and integrates `navigation.goBack()`.
+
+## 14. Related Documents
 
 - Directory mapping: [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md)
 - API rules and error handling: [API_INTEGRATION.md](API_INTEGRATION.md)

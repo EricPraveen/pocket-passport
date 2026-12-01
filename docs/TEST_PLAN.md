@@ -34,6 +34,10 @@ Minimum assignment target: **at least three meaningful automated tests** using J
 - **Mocking Approach:** Pure unit tests for `countryListUtils.ts`, direct component/element tree tests for `CountryCard`, and mocked `useGetAllCountriesQuery` / `useAuth` hook tests for `HomeScreen` (zero live API calls).
 - **Cases Covered:** Non-mutating alphabetical sorting (including accented names), case-insensitive name filtering, locale population formatting and missing-field fallbacks (`Capital unavailable`, `Population unavailable`, `Region unavailable`), flag `<Image>` rendering and error/missing fallbacks (`flagEmoji` / Feather `flag`), `HomeScreen` branding/search/`FlatList` rendering, initial `AppLoader`, user-friendly `AppErrorState` with `refetch` retry (plus cached-list inline refresh error banner), zero-country and empty-search `AppEmptyState` with clear-search restoration, `RefreshControl` pull-to-refresh invoking `refetch`, and tapping a country row navigating to `CountryDetails` with only `{ countryCode: cca2 }`.
 
+### Implemented: Country Details Screen & Utilities (`__tests__/countryDetailsUtils.test.ts`, `__tests__/countryDetailsScreen.test.ts`)
+- **Mocking Approach:** Pure unit tests for `countryDetailsUtils.ts` plus mocked `useGetCountryByCodeQuery` and `Linking` tests for `CountryDetailsScreen` (zero live API calls).
+- **Cases Covered:** Passing `route.params.countryCode` to `useGetCountryByCodeQuery`, rendering header/flag/official name/overview/languages/currencies/timezones/geography/maps/coat of arms, locale area (`km²`) and population formatting, multi-value lists, missing optional fields and flag/coat-of-arms `onError` fallbacks, initial `AppLoader`, differentiating `404` country-not-found from network errors, `refetch` retry and `RefreshControl` pull-to-refresh (plus inline cached-details refresh banner), external map link opening, and `navigation.goBack()`.
+
 ### C. Favourites State & Persistence
 - Adds a country code cleanly to favourites.
 - Prevents duplicate entries when adding an already-favourited country.

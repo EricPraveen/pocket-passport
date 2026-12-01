@@ -61,7 +61,7 @@ Update statuses only after implementation and verification are actually complete
 
 | Task ID | Task Description | Status | Dependencies | GitHub Issue |
 |---|---|---|---|---|
-| `CTRY-03` | Build Country Details screen receiving only `countryCode` route param, fetching its own detail data, and safely rendering optional fields | Not Started | `NAV-01`, `CTRY-01` | `#12` |
+| `CTRY-03` | Build Country Details screen receiving only `countryCode` route param, fetching its own detail data, and safely rendering optional fields | Completed | `NAV-01`, `CTRY-01` | `#12` |
 
 ## Phase 7: Favourites and Persistence
 

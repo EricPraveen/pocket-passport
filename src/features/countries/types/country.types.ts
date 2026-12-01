@@ -130,6 +130,35 @@ export interface RestCountryClassification {
 }
 
 /**
+ * Raw REST Countries v5 coordinates object.
+ */
+export interface RestCountryCoordinates {
+  lat?: number;
+  lng?: number;
+}
+
+/**
+ * Optional coat-of-arms image URLs when returned by a country payload.
+ */
+export interface RestCountryCoatOfArms {
+  url_png?: string;
+  url_svg?: string;
+  png?: string;
+  svg?: string;
+}
+
+/**
+ * Optional REST Countries v5 asset entry.
+ */
+export interface RestCountryAsset {
+  type?: string;
+  name?: string;
+  url?: string;
+  url_png?: string;
+  url_svg?: string;
+}
+
+/**
  * Raw REST Countries v5 country payload.
  * Optional fields mirror real-world territory/microstate omissions in the API.
  */
@@ -142,9 +171,13 @@ export interface RestCountryV5 {
   continents?: string[];
   population?: number;
   area?: RestCountryArea;
+  coordinates?: RestCountryCoordinates;
   timezones?: string[];
   borders?: string[];
   flag?: RestCountryFlag;
+  coat_of_arms?: RestCountryCoatOfArms;
+  coatOfArms?: RestCountryCoatOfArms;
+  assets?: RestCountryAsset[];
   currencies?: RestCountryCurrency[];
   languages?: RestCountryLanguage[];
   links?: RestCountryLinks;
@@ -230,6 +263,11 @@ export interface CountryDetails extends CountrySummary {
   independent: boolean | null;
   unMember: boolean | null;
   description: string | null;
+  coatOfArmsUrl: string | null;
+  coordinates: {
+    lat: number;
+    lng: number;
+  } | null;
   maps: {
     googleMaps: string | null;
     openStreetMaps: string | null;

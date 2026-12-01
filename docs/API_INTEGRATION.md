@@ -51,8 +51,8 @@ This document defines how **Pocket Passport** integrates external public APIs. N
 3. **Region Filter (`getCountriesByRegion` → `GET /countries/v5/region/{region}?limit=100&offset=...&response_fields=...`):**
    - Supports the six REST Countries regions (`Africa`, `Americas`, `Asia`, `Europe`, `Oceania`, `Antarctic`) and paginates via `data.meta.more`.
 4. **Country Details (`getCountryByCode` → `GET /countries/v5/codes.alpha_2/{code}` or `/codes.alpha_3/{code}?response_fields_omit=names.translations`):**
-   - Triggered using only a normalized country code (`cca2` / `cca3`) and omits bulky `names.translations` via `response_fields_omit=names.translations`.
-   - Normalizes available detail fields (official name, flag URLs & alt description, all capitals, region & subregion, continents, population, area km², currencies, languages, time zones, borders, calling codes, TLDs, UN/independence status, and maps links) into `CountryDetails` with safe fallbacks whenever optional fields are missing.
+   - Consumed by `CountryDetailsScreen` (`src/features/countries/screens/CountryDetailsScreen.tsx`) via `useGetCountryByCodeQuery(route.params.countryCode)`, using only the typed `countryCode` navigation parameter.
+   - Omits bulky `names.translations` via `response_fields_omit=names.translations`, preserves RTK Query caching across revisited countries, and normalizes available detail fields (official name, flag URLs & alt description, all capitals, region & subregion, continents, population, area km², coordinates, currencies, languages, time zones, borders, UN/independence status, optional coat of arms, and maps links) into `CountryDetails` with safe UI fallbacks whenever optional fields are omitted by v5 payloads.
 
 ### Smart Search Strategy
 - Because `getAllCountries` caches the complete `CountrySummary[]` dataset in RTK Query, **Smart Search** (Issue `#14`) will debounce user input (`~300–400 ms`) and filter the cached summary list locally in combination with selected region filter chips—avoiding redundant API calls on every keystroke.

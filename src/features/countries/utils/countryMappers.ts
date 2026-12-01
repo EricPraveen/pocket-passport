@@ -116,6 +116,51 @@ export function mapRestCountryToSummary(
   };
 }
 
+function extractCoatOfArmsUrl(country: RestCountryV5): string | null {
+  const directCandidate =
+    normalizeOptionalText(country.coat_of_arms?.url_png) ??
+    normalizeOptionalText(country.coat_of_arms?.png) ??
+    normalizeOptionalText(country.coatOfArms?.url_png) ??
+    normalizeOptionalText(country.coatOfArms?.png);
+
+  if (directCandidate) {
+    return directCandidate;
+  }
+
+  if (Array.isArray(country.assets)) {
+    const assetMatch = country.assets.find((asset) => {
+      const descriptor = `${asset.type ?? ''} ${asset.name ?? ''}`.toLowerCase();
+      return descriptor.includes('coat') || descriptor.includes('emblem');
+    });
+
+    if (assetMatch) {
+      return (
+        normalizeOptionalText(assetMatch.url_png) ??
+        normalizeOptionalText(assetMatch.url)
+      );
+    }
+  }
+
+  return null;
+}
+
+function extractCoordinates(
+  country: RestCountryV5,
+): CountryDetails['coordinates'] {
+  const lat = country.coordinates?.lat;
+  const lng = country.coordinates?.lng;
+  if (
+    typeof lat === 'number' &&
+    Number.isFinite(lat) &&
+    typeof lng === 'number' &&
+    Number.isFinite(lng)
+  ) {
+    return { lat, lng };
+  }
+
+  return null;
+}
+
 /**
  * Maps a raw REST Countries v5 payload into a normalized CountryDetails model
  * suitable for the Country Details screen.
@@ -159,6 +204,8 @@ export function mapRestCountryToDetails(
     description:
       normalizeOptionalText(country.descriptions?.long) ??
       normalizeOptionalText(country.descriptions?.short),
+    coatOfArmsUrl: extractCoatOfArmsUrl(country),
+    coordinates: extractCoordinates(country),
     maps: {
       googleMaps: normalizeOptionalText(country.links?.google_maps),
       openStreetMaps: normalizeOptionalText(country.links?.open_street_maps),
