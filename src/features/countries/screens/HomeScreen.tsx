@@ -20,6 +20,8 @@ import { useAuth } from '@/features/auth/hooks/useAuth';
 import { useGetAllCountriesQuery } from '@/features/countries/api/countriesApi';
 import { CountryCard } from '@/features/countries/components/CountryCard';
 import { CountrySearchBar } from '@/features/countries/components/CountrySearchBar';
+import { FavouritesErrorBanner } from '@/features/favourites/components/FavouritesErrorBanner';
+import { useFavourites } from '@/features/favourites/hooks/useFavourites';
 import type { CountrySummary } from '@/features/countries/types/country.types';
 import {
   filterCountriesByName,
@@ -46,6 +48,7 @@ function extractCountryKey(item: CountrySummary): string {
 
 export function HomeScreen({ navigation }: Props): React.JSX.Element {
   const { user, logout } = useAuth();
+  const { persistenceError, clearPersistenceError } = useFavourites();
   const {
     data: countries,
     isLoading,
@@ -192,6 +195,11 @@ export function HomeScreen({ navigation }: Props): React.JSX.Element {
               </AppText>
             ) : null}
           </View>
+
+          <FavouritesErrorBanner
+            message={persistenceError}
+            onDismiss={clearPersistenceError}
+          />
         </View>
 
         <View style={styles.body}>

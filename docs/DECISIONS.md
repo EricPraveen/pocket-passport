@@ -73,10 +73,17 @@ This log documents key technical decisions, rationale, alternatives considered, 
 - **Alternatives Considered:** Relying on deprecated `v3.1` endpoints or hardcoding a demo API key in source control.
 - **Consequence:** Resilient v5 compliance, complete cached country coverage despite free-plan `limit=100` caps, compact payloads, and strict credential isolation between DummyJSON and REST Countries.
 
-### D-008 – `AsyncStorage` vs. `MMKV` for Favourites Persistence
-- **Status:** Pending Confirmation (Issue `#2` / `#13`)
-- **Context:** Both are permitted for non-sensitive favourites. `@react-native-async-storage/async-storage` works out of the box in Expo Go without custom native dev builds, whereas `react-native-mmkv` requires native/dev-client builds.
-- **Action Required:** Finalize alongside `D-006` (if Expo Go is used, choose `AsyncStorage`).
+### D-008 – `AsyncStorage` & Code-Only Model for Favourites Persistence
+- **Status:** Accepted (Issue `#13`)
+- **Context:** Pocket Passport runs on Expo SDK 58 managed workflow (`D-006`) and needs reliable local persistence for user favourite countries across app restarts without requiring user accounts or custom backends.
+- **Decision:**
+  - Use **`@react-native-async-storage/async-storage`** (`2.2.0`), which integrates cleanly with Expo Go without requiring custom native dev-client builds (unlike `MMKV`).
+  - Persist only normalized **`cca2` country codes** inside a compact versioned envelope (`{ version: 1, countryCodes }`) under key `pocket_passport_favourites_v1` instead of duplicating full REST Countries responses.
+  - Store Redux favourites state in `favouritesSlice` (`src/features/favourites/state/favouritesSlice.ts`) and synchronize via explicit async helpers in `favouritesSession.ts` (`loadFavouritesFromStorage`, `addCountryToFavourites`, `removeCountryFromFavourites`, `toggleCountryFavourite`) rather than adding `redux-persist`.
+  - Resolve country summaries via the cached RTK Query `useGetAllCountriesQuery` dataset (with an offline fallback card showing saved `cca2` codes and removal controls when country details cannot be fetched).
+  - On `AsyncStorage` write failures, **roll back** the optimistic Redux state via `replaceFavourites(previousCodes)` and surface `persistenceError` to the user rather than silently diverging from persisted state.
+- **Alternatives Considered:** `react-native-mmkv` (requires native dev-client setup), `redux-persist`, or storing full `CountrySummary` snapshots in AsyncStorage.
+- **Consequence:** Fast Expo Go compatibility, tiny serializable storage footprint, single source of truth via Redux + RTK Query, and guaranteed rollback consistency if local storage writes fail.
 
 ### D-009 – Form Validation Approach (`react-hook-form` + `zod` vs. Custom Hooks)
 - **Status:** Pending Confirmation (Issue `#8` / `#9`)

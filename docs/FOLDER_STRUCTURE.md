@@ -55,10 +55,14 @@ pocket-passport/
 │   │   │   ├── types/             # country.types.ts (RestCountryV5, CountrySummary, CountryDetails)
 │   │   │   └── utils/             # countryMappers.ts, countryListUtils.ts, countryDetailsUtils.ts
 │   │   └── favourites/
-│   │       ├── components/
+│   │       ├── components/        # FavouriteButton, FavouritesErrorBanner
+│   │       ├── hooks/             # useFavourites
 │   │       ├── screens/           # FavouritesScreen
-│   │       ├── state/             # favouritesSlice
-│   │       └── storage/           # Favourites persistence logic
+│   │       ├── services/          # favouritesSession.ts (startup restore & rollback sync)
+│   │       ├── state/             # favouritesSlice.ts
+│   │       ├── storage/           # favouritesStorage.ts (AsyncStorage adapter)
+│   │       ├── types/             # favourite.types.ts
+│   │       └── utils/             # favouritesUtils.ts (code normalization & resolver)
 │   ├── navigation/
 │   │   ├── types/
 │   │   │   └── navigation.types.ts # Typed param lists & composite screen props

@@ -38,11 +38,9 @@ Minimum assignment target: **at least three meaningful automated tests** using J
 - **Mocking Approach:** Pure unit tests for `countryDetailsUtils.ts` plus mocked `useGetCountryByCodeQuery` and `Linking` tests for `CountryDetailsScreen` (zero live API calls).
 - **Cases Covered:** Passing `route.params.countryCode` to `useGetCountryByCodeQuery`, rendering header/flag/official name/overview/languages/currencies/timezones/geography/maps/coat of arms, locale area (`km²`) and population formatting, multi-value lists, missing optional fields and flag/coat-of-arms `onError` fallbacks, initial `AppLoader`, differentiating `404` country-not-found from network errors, `refetch` retry and `RefreshControl` pull-to-refresh (plus inline cached-details refresh banner), external map link opening, and `navigation.goBack()`.
 
-### C. Favourites State & Persistence
-- Adds a country code cleanly to favourites.
-- Prevents duplicate entries when adding an already-favourited country.
-- Removes a country code cleanly.
-- Restores persisted favourites from storage adapter and handles corrupted/empty storage gracefully.
+### Implemented: Favourites State, AsyncStorage Persistence & Screen Integration (`__tests__/favouritesSlice.test.ts`, `__tests__/favouritesStorage.test.ts`, `__tests__/favouritesIntegration.test.ts`)
+- **Mocking Approach:** Pure reducer/selector tests, mocked `@react-native-async-storage/async-storage` storage tests, real Redux store synchronization tests, and mocked `useFavourites` / `useGetAllCountriesQuery` tests for `FavouriteButton` and `FavouritesScreen` (zero live API calls or native storage access).
+- **Cases Covered:** Initial state, adding normalized codes without duplicates, removing codes cleanly, replacing/initializing state, reading/writing/clearing versioned AsyncStorage payloads, missing data, corrupted JSON and invalid shape handling, storage read/write `FavouritesStorageError` handling, startup restoration (`RootNavigator` triggering `loadFavouritesFromStorage`), optimistic rollback and `persistenceError` reporting on write failures, `FavouriteButton` active/inactive rendering and `stopPropagation`, `FavouritesScreen` loading/read-error/empty/saved-list/offline-fallback states, and navigation to `CountryDetails` using `cca2`.
 
 ### D. Smart Search (Assigned Twist)
 - Debounce hook/utility does **not** invoke search/filtering before the configured debounce interval elapses.

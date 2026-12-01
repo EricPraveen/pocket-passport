@@ -67,8 +67,8 @@ Update statuses only after implementation and verification are actually complete
 
 | Task ID | Task Description | Status | Dependencies | GitHub Issue |
 |---|---|---|---|---|
-| `FAV-01` | Implement `AsyncStorage` or `MMKV` favourites persistence adapter and Redux favourites slice (no duplicates, error handling) | Not Started | `STATE-01` | `#13` |
-| `FAV-02` | Connect favourite toggle on CountryCard and Country Details screen, and build persistent Favourites tab | Not Started | `CTRY-02`, `CTRY-03`, `FAV-01` | `#13` |
+| `FAV-01` | Implement `AsyncStorage` or `MMKV` favourites persistence adapter and Redux favourites slice (no duplicates, error handling) | Completed | `STATE-01` | `#13` |
+| `FAV-02` | Connect favourite toggle on CountryCard and Country Details screen, and build persistent Favourites tab | Completed | `CTRY-02`, `CTRY-03`, `FAV-01` | `#13` |
 
 ## Phase 8: Smart Search (Assigned Twist)
 

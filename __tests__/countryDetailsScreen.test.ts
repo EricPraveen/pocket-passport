@@ -15,12 +15,30 @@ import { useGetCountryByCodeQuery } from '@/features/countries/api/countriesApi'
 import { DetailInfoRow } from '@/features/countries/components/DetailInfoRow';
 import { CountryDetailsScreen } from '@/features/countries/screens/CountryDetailsScreen';
 import type { CountryDetails } from '@/features/countries/types/country.types';
+import { FavouriteButton } from '@/features/favourites/components/FavouriteButton';
 import type { HomeStackScreenProps } from '@/navigation/types/navigation.types';
 
 jest.mock('@expo/vector-icons/Feather', () => () => null);
 
 jest.mock('@/features/countries/api/countriesApi', () => ({
   useGetCountryByCodeQuery: jest.fn(),
+}));
+
+jest.mock('@/features/favourites/hooks/useFavourites', () => ({
+  useFavourites: jest.fn(() => ({
+    countryCodes: [],
+    isLoading: false,
+    isInitialized: true,
+    loadError: null,
+    persistenceError: null,
+    isFavourite: () => false,
+    isPending: () => false,
+    addFavouriteCountry: jest.fn(),
+    removeFavouriteCountry: jest.fn(),
+    toggleFavourite: jest.fn(),
+    reloadFavourites: jest.fn(),
+    clearPersistenceError: jest.fn(),
+  })),
 }));
 
 const mockedUseGetCountryByCodeQuery = jest.mocked(useGetCountryByCodeQuery);
@@ -226,6 +244,14 @@ describe('CountryDetailsScreen', () => {
     expect(images[1].props.accessibilityLabel).toBe(
       'Coat of arms of Switzerland',
     );
+
+    const favButtons = collectElements(
+      tree,
+      (el) => el.type === FavouriteButton,
+    );
+    expect(favButtons).toHaveLength(1);
+    expect(favButtons[0].props.countryCode).toBe('CH');
+    expect(favButtons[0].props.showLabel).toBe(true);
   });
 
   it('handles missing optional fields, missing flag, and missing coat of arms cleanly', () => {

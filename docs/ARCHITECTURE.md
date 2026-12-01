@@ -136,7 +136,14 @@ Pocket Passport follows a **feature-based, layered client architecture** with st
 - **Formatting & Error Classification (`src/features/countries/utils/countryDetailsUtils.ts`):** Pure helpers (`formatArea`, `getCapitalsDisplay`, `getSubregionDisplay`, `getContinentsDisplay`, `formatCurrencyDisplay`, `formatCoordinatesDisplay`, `resolveCoatOfArmsImageUrl`, `resolveSafeMapUrl`, `classifyCountryDetailsError`) share `countryListUtils` display primitives and separate `404` / `countries.not_found` responses from API key or network failures.
 - **Presentation Layout & Shared Components (`DetailInfoRow.tsx`, `@/components/ui`):** Organizes information into `AppCard` sections (Country Header with prominent `3:2` flag + URL-keyed fallback, Overview, Languages, Currencies, Time Zones, Geography & Maps with `Linking` external map actions, and Coat of Arms with fallback when omitted by REST Countries v5), supports `RefreshControl` via `AppScreen`, preserves cached details during background refresh failures, and integrates `navigation.goBack()`.
 
-## 14. Related Documents
+## 14. Persistent Favourites (`src/features/favourites/`)
+
+- **Local Persistence Adapter (`src/features/favourites/storage/favouritesStorage.ts`):** Uses `@react-native-async-storage/async-storage` under versioned key `pocket_passport_favourites_v1` (`{ version: 1, countryCodes: string[] }`) to save, read, validate, and clear `cca2` country codes without storing full country payloads or sensitive auth credentials.
+- **Redux Toolkit Slice (`src/features/favourites/state/favouritesSlice.ts`):** Registered in `src/store/index.ts` (`favourites`), storing serializable `countryCodes`, `isLoading`, `isInitialized`, `pendingCodes`, `loadError`, and `persistenceError` with duplicate-free normalized actions (`addFavourite`, `removeFavourite`, `initializeFavourites`, `replaceFavourites`) and typed selectors.
+- **Startup Initialization & Rollback Synchronization (`favouritesSession.ts`, `RootNavigator.tsx`):** `RootNavigator` invokes `loadFavouritesFromStorage(dispatch)` on startup alongside `restoreAuthSession(dispatch)`. `favouritesSession.ts` coordinates Redux and `AsyncStorage`, guards in-flight duplicate writes via `pendingCodes`, rolls back optimistic Redux changes cleanly on write failure, and exposes `persistenceError` via `useFavourites` and `FavouritesErrorBanner`.
+- **Shared Button & Screen Integration (`FavouriteButton.tsx`, `HomeScreen`, `CountryDetailsScreen`, `FavouritesScreen`):** `FavouriteButton` reuses `useFavourites()` across Home (`CountryCard` as an interactive non-bubbling sibling stopping propagation), Country Details (`showLabel` header toggle), and `FavouritesScreen` (matching saved codes against RTK Query `useGetAllCountriesQuery` cache while rendering saved-code fallback cards if offline, `AppLoader` before initialization, `AppErrorState` with retry on storage read failures, and `"No favourites yet"` `AppEmptyState` guiding back to `HomeTab`).
+
+## 15. Related Documents
 
 - Directory mapping: [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md)
 - API rules and error handling: [API_INTEGRATION.md](API_INTEGRATION.md)

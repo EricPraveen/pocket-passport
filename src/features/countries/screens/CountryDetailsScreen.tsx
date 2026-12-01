@@ -19,6 +19,9 @@ import {
 } from '@/components/ui';
 import { useGetCountryByCodeQuery } from '@/features/countries/api/countriesApi';
 import { DetailInfoRow } from '@/features/countries/components/DetailInfoRow';
+import { FavouriteButton } from '@/features/favourites/components/FavouriteButton';
+import { FavouritesErrorBanner } from '@/features/favourites/components/FavouritesErrorBanner';
+import { useFavourites } from '@/features/favourites/hooks/useFavourites';
 import {
   classifyCountryDetailsError,
   formatArea,
@@ -45,6 +48,7 @@ export function CountryDetailsScreen({
   navigation,
 }: Props): React.JSX.Element {
   const { countryCode } = route.params;
+  const { persistenceError, clearPersistenceError } = useFavourites();
   const { data, isLoading, isFetching, isError, error, refetch } =
     useGetCountryByCodeQuery(countryCode);
 
@@ -226,28 +230,41 @@ export function CountryDetailsScreen({
           </View>
 
           <View style={styles.headerMetaRow}>
-            {codeLabels.length > 0 ? (
-              <View style={styles.badge}>
-                <AppText variant="caption" color={colors.primaryDark}>
-                  {codeLabels.join(' • ')}
-                </AppText>
-              </View>
-            ) : null}
-            {data.unMember === true ? (
-              <View style={styles.neutralBadge}>
-                <AppText variant="caption" color={colors.textSecondary}>
-                  UN Member
-                </AppText>
-              </View>
-            ) : null}
-            {data.independent === true ? (
-              <View style={styles.neutralBadge}>
-                <AppText variant="caption" color={colors.textSecondary}>
-                  Independent
-                </AppText>
-              </View>
-            ) : null}
+            <View style={styles.headerBadgesGroup}>
+              {codeLabels.length > 0 ? (
+                <View style={styles.badge}>
+                  <AppText variant="caption" color={colors.primaryDark}>
+                    {codeLabels.join(' • ')}
+                  </AppText>
+                </View>
+              ) : null}
+              {data.unMember === true ? (
+                <View style={styles.neutralBadge}>
+                  <AppText variant="caption" color={colors.textSecondary}>
+                    UN Member
+                  </AppText>
+                </View>
+              ) : null}
+              {data.independent === true ? (
+                <View style={styles.neutralBadge}>
+                  <AppText variant="caption" color={colors.textSecondary}>
+                    Independent
+                  </AppText>
+                </View>
+              ) : null}
+            </View>
+
+            <FavouriteButton
+              countryCode={data.cca2 || data.cca3 || countryCode}
+              countryName={data.commonName}
+              showLabel
+            />
           </View>
+
+          <FavouritesErrorBanner
+            message={persistenceError}
+            onDismiss={clearPersistenceError}
+          />
 
           <View style={styles.titleGroup}>
             <AppText variant="heading">{data.commonName}</AppText>
@@ -582,8 +599,17 @@ const styles = StyleSheet.create({
   },
   headerMetaRow: {
     flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     flexWrap: 'wrap',
     gap: spacing.xs,
+  },
+  headerBadgesGroup: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: spacing.xs,
+    flex: 1,
   },
   badge: {
     paddingHorizontal: spacing.sm,
