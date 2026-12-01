@@ -50,6 +50,32 @@ export interface AuthenticatedUser {
   image: string;
 }
 
+/**
+ * Request payload for DummyJSON `POST /users/add` (simulated registration).
+ * Verified against https://dummyjson.com/docs/users
+ * Client-only fields such as `confirmPassword` must never be sent.
+ */
+export interface DummyJsonRegisterRequest {
+  firstName: string;
+  lastName: string;
+  username: string;
+  email: string;
+  password: string;
+}
+
+/**
+ * Response payload from DummyJSON `POST /users/add`.
+ * DummyJSON simulates user creation and returns a generated `id` alongside
+ * echoed user fields without persisting the account on the server.
+ */
+export interface DummyJsonRegisterResponse {
+  id: number;
+  firstName?: string;
+  lastName?: string;
+  username?: string;
+  email?: string;
+}
+
 export type AuthStatus = 'initializing' | 'authenticated' | 'unauthenticated';
 
 export type AuthRestorationErrorType = 'network' | 'storage' | null;

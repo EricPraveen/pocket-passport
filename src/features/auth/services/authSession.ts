@@ -11,6 +11,8 @@ import {
 import type {
   AuthenticatedUser,
   DummyJsonLoginRequest,
+  DummyJsonRegisterRequest,
+  DummyJsonRegisterResponse,
 } from '@/features/auth/types/auth.types';
 import { baseApi } from '@/services/api/baseApi';
 import {
@@ -41,6 +43,10 @@ export interface LogoutResult {
   success: boolean;
   error: string | null;
 }
+
+export type RegisterResult =
+  | { success: true; user: DummyJsonRegisterResponse }
+  | { success: false; error: string };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
@@ -335,5 +341,71 @@ export async function logoutSession(
   return {
     success: storageError === null,
     error: storageError,
+  };
+}
+
+/**
+ * Submits simulated registration via DummyJSON `POST /users/add` with `track: false`
+ * so registration passwords are never stored in Redux mutation state.
+ * Does NOT authenticate the user or persist a session token.
+ */
+export async function registerSimulatedUser(
+  dispatch: AppDispatch,
+  payload: DummyJsonRegisterRequest,
+): Promise<RegisterResult> {
+  let response: unknown;
+  try {
+    response = await dispatch(
+      authApi.endpoints.registerUser.initiate(payload, { track: false }),
+    ).unwrap();
+  } catch (error) {
+    if (isFetchBaseQueryError(error)) {
+      if (error.status === 'FETCH_ERROR' || error.status === 'TIMEOUT_ERROR') {
+        return {
+          success: false,
+          error:
+            'Network error while submitting registration. Please check your connection and try again.',
+        };
+      }
+      if (typeof error.status === 'number' && error.status >= 500) {
+        return {
+          success: false,
+          error:
+            'Registration service is temporarily unavailable. Please try again.',
+        };
+      }
+      if (typeof error.status === 'number' && error.status >= 400) {
+        return {
+          success: false,
+          error:
+            'Unable to register with the provided details. Please review your input and try again.',
+        };
+      }
+    }
+    return {
+      success: false,
+      error: 'An unexpected error occurred during registration. Please try again.',
+    };
+  }
+
+  if (!isRecord(response) || typeof response.id !== 'number') {
+    return {
+      success: false,
+      error: 'Received an unexpected registration response from the server.',
+    };
+  }
+
+  return {
+    success: true,
+    user: {
+      id: response.id,
+      firstName:
+        typeof response.firstName === 'string' ? response.firstName : undefined,
+      lastName:
+        typeof response.lastName === 'string' ? response.lastName : undefined,
+      username:
+        typeof response.username === 'string' ? response.username : undefined,
+      email: typeof response.email === 'string' ? response.email : undefined,
+    },
   };
 }

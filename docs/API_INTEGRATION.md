@@ -8,11 +8,11 @@ This document defines how **Pocket Passport** integrates external public APIs. N
 
 ## 1. Authentication API — DummyJSON
 
-- **Official Documentation:** `https://dummyjson.com/docs/auth`
-- **Base URL (`src/features/auth/api/authApi.ts`):** `https://dummyjson.com/auth`
-- **Role in App:** Handles user login, token validation/current user lookup, and (in Issue `#9`) simulated user registration.
+- **Official Documentation:** `https://dummyjson.com/docs/auth` · `https://dummyjson.com/docs/users`
+- **Base URLs (`src/features/auth/api/authApi.ts`):** `https://dummyjson.com/auth` and `https://dummyjson.com/users`
+- **Role in App:** Handles user login, token validation/current user lookup, and simulated user registration.
 
-### Implemented Endpoints (Issue `#7`)
+### Implemented Endpoints (Issues `#7` & `#9`)
 1. **Login (`POST https://dummyjson.com/auth/login`)**
    - **Headers:** `Content-Type: application/json`
    - **Request Body:** `{ username: string, password: string, expiresInMins?: number }`
@@ -22,9 +22,14 @@ This document defines how **Pocket Passport** integrates external public APIs. N
    - **Headers:** `Authorization: Bearer <accessToken>`
    - **Behavior:** Opts into `AUTH_REQUIRED_HEADER` (`X-Requires-Auth: 'true'`), which causes `baseApi`'s `prepareHeaders` to read the token from `secureTokenStorage`, attach `Authorization: Bearer <token>`, and strip the internal marker header. Public endpoints (such as future REST Countries calls) never include this marker and never receive DummyJSON credentials.
    - **Session Restoration:** Called on app startup whenever a saved token exists in `SecureStore`. HTTP `401`/`403` clears the invalid token; transient network errors preserve the token and report a network error state for retry.
+3. **Simulated User Registration (`POST https://dummyjson.com/users/add`)**
+   - **Headers:** `Content-Type: application/json`
+   - **Request Body:** `{ firstName: string, lastName: string, username: string, email: string, password: string }` (client-only `confirmPassword` is never transmitted).
+   - **Response Fields:** `{ id: number, firstName?, lastName?, username?, email? }`.
+   - **Handling:** Invoked with `{ track: false }` so registration passwords are never held in Redux state. Does **not** authenticate the user or persist a token.
 
-### Planned Registration & Important DummyJSON Limitations
-- **Simulated Registration (Issue `#9`):** `POST /users/add` simulates creating a user and does **not** persist a real account on DummyJSON's server for subsequent login.
+### Important DummyJSON Limitations
+- **Simulated Registration (`POST /users/add`):** DummyJSON simulates creating a user and echoes a generated `id`, but does **not** store the account on the server. Newly registered credentials cannot be used to log in through `POST /auth/login`; users must sign in with valid DummyJSON user credentials.
 - **Demo Nature:** DummyJSON is a public demo authentication API, not production identity infrastructure. Refresh-token rotation is not implemented unless required by a specific assignment flow.
 
 ---

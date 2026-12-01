@@ -2,7 +2,7 @@
 
 Minimum assignment target: **at least three meaningful automated tests** using Jest and/or Maestro, alongside zero ESLint errors and clean TypeScript compilation.
 
-> **Current Status:** Jest (`jest-expo` + `jest`) is configured (`jest.config.js`). Unit and UI behavior tests for secure storage (`#6`), DummyJSON auth & session restoration (`#7`), `RootNavigator` auth gating (`#7`), and Login validation & `LoginScreen` (`#8`) are implemented (`5` suites, `36` tests). Registration, Country API, Favourites, and Smart Search tests remain pending (`#9`–`#15`).
+> **Current Status:** Jest (`jest-expo` + `jest`) is configured (`jest.config.js`). Unit and UI behavior tests for secure storage (`#6`), DummyJSON auth & session restoration (`#7`), `RootNavigator` auth gating (`#7`), Login validation & `LoginScreen` (`#8`), and simulated registration (`#9`) are implemented (`8` suites, `52` tests). Country API, Favourites, and Smart Search tests remain pending (`#10`–`#15`).
 
 ---
 
@@ -23,9 +23,8 @@ Minimum assignment target: **at least three meaningful automated tests** using J
 ### Implemented: Login Validation & LoginScreen (`__tests__/loginValidation.test.ts`, `__tests__/loginScreen.test.ts`)
 - **Cases Covered:** Rejecting empty and whitespace-only usernames, rejecting empty passwords, preserving valid credentials without mutation, rendering `LoginScreen` inputs/buttons, clearing field errors on edit, preventing `login` when invalid, submitting valid credentials without manual Home navigation, disabling inputs/buttons and blocking duplicate submits while `isLoggingIn`, displaying invalid credential & network errors without clearing password, toggling password visibility via Feather `eye`/`eye-off`, and navigating to `Register`.
 
-### A. Registration Input Validation *(Pending — Issue #9)*
-- Rejects malformed registration fields (e.g., short password, invalid email format).
-- Accepts valid registration inputs.
+### Implemented: Registration Validation, API & RegisterScreen (`__tests__/registerValidation.test.ts`, `__tests__/registerApi.test.ts`, `__tests__/registerScreen.test.ts`)
+- **Cases Covered:** Rejecting empty/whitespace first name, last name, and username; validating email format; validating password minimum length without trimming; verifying exact password confirmation match; posting to `POST https://dummyjson.com/users/add` without auth headers or storing passwords in Redux; keeping user unauthenticated after registration; preventing submission when invalid; excluding `confirmPassword` from API payloads; disabling inputs/buttons while `isRegistering`; displaying simulated-registration notice; toggling visibility on both password fields; handling API/network errors; and clearing sensitive fields when returning to `Login`.
 
 ### B. Country Discovery & Details Normalization
 - Safely maps valid REST Countries payloads into `CountrySummary` and `CountryDetails`.
