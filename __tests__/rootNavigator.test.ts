@@ -3,12 +3,19 @@ import React from 'react';
 import { AppScreen } from '@/components/ui';
 import { restoreAuthSession } from '@/features/auth/services/authSession';
 import type { AuthStatus } from '@/features/auth/types/auth.types';
+import { loadFavouritesFromStorage } from '@/features/favourites/services/favouritesSession';
 import { RootNavigator } from '@/navigation/RootNavigator';
 import { AuthStack } from '@/navigation/stacks/AuthStack';
 import { MainStack } from '@/navigation/stacks/MainStack';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 
 jest.mock('@expo/vector-icons/Feather', () => () => null);
+
+jest.mock('@react-native-async-storage/async-storage', () => ({
+  getItem: jest.fn(),
+  setItem: jest.fn(),
+  removeItem: jest.fn(),
+}));
 
 jest.mock('@/store/hooks', () => ({
   useAppDispatch: jest.fn(),
@@ -19,9 +26,14 @@ jest.mock('@/features/auth/services/authSession', () => ({
   restoreAuthSession: jest.fn(),
 }));
 
+jest.mock('@/features/favourites/services/favouritesSession', () => ({
+  loadFavouritesFromStorage: jest.fn(),
+}));
+
 const mockedUseAppDispatch = jest.mocked(useAppDispatch);
 const mockedUseAppSelector = jest.mocked(useAppSelector);
 const mockedRestoreAuthSession = jest.mocked(restoreAuthSession);
+const mockedLoadFavourites = jest.mocked(loadFavouritesFromStorage);
 
 describe('RootNavigator auth-state gating', () => {
   const mockDispatch = jest.fn() as ReturnType<typeof useAppDispatch>;
@@ -48,6 +60,7 @@ describe('RootNavigator auth-state gating', () => {
 
     expect(tree.type).toBe(AppScreen);
     expect(mockedRestoreAuthSession).toHaveBeenCalledWith(mockDispatch);
+    expect(mockedLoadFavourites).toHaveBeenCalledWith(mockDispatch);
   });
 
   it('renders AuthStack when authentication status is unauthenticated', () => {

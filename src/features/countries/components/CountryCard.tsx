@@ -3,6 +3,7 @@ import { Image, Pressable, StyleSheet, View } from 'react-native';
 
 import { AppCard, AppIcon, AppText } from '@/components/ui';
 import type { CountrySummary } from '@/features/countries/types/country.types';
+import { FavouriteButton } from '@/features/favourites/components/FavouriteButton';
 import {
   formatPopulation,
   getCountryDisplayCapital,
@@ -52,18 +53,18 @@ function CountryCardComponent({
   const shouldRenderImage = Boolean(flagImageUrl) && !imageLoadFailed;
 
   return (
-    <Pressable
-      onPress={() => onPress(navigationCode)}
-      accessibilityRole="button"
-      accessibilityLabel={cardAccessibilityLabel}
-      accessibilityHint="Opens country details"
-      style={({ pressed }) => [
-        styles.pressable,
-        pressed ? styles.pressed : undefined,
-      ]}
-    >
-      <AppCard padding="md" style={styles.card}>
-        <View style={styles.row}>
+    <AppCard padding="md" style={styles.card}>
+      <View style={styles.row}>
+        <Pressable
+          onPress={() => onPress(navigationCode)}
+          accessibilityRole="button"
+          accessibilityLabel={cardAccessibilityLabel}
+          accessibilityHint="Opens country details"
+          style={({ pressed }) => [
+            styles.cardPressable,
+            pressed ? styles.pressed : undefined,
+          ]}
+        >
           <View style={styles.flagFrame}>
             {shouldRenderImage && flagImageUrl ? (
               <Image
@@ -155,35 +156,50 @@ function CountryCardComponent({
               </View>
             </View>
           </View>
+        </Pressable>
 
+        <View style={styles.actionsRow}>
+          <FavouriteButton
+            countryCode={navigationCode}
+            countryName={country.commonName}
+          />
           <AppIcon
             name="chevron-right"
             size={18}
             color={colors.textTertiary}
           />
         </View>
-      </AppCard>
-    </Pressable>
+      </View>
+    </AppCard>
   );
 }
 
 export const CountryCard = React.memo(CountryCardComponent);
 
 const styles = StyleSheet.create({
-  pressable: {
-    borderRadius: radius.xl,
-    minHeight: spacing.touchTargetMin,
-  },
-  pressed: {
-    opacity: 0.9,
-  },
   card: {
     width: '100%',
   },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: spacing.sm,
+  },
+  cardPressable: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: spacing.md,
+    borderRadius: radius.md,
+    minHeight: spacing.touchTargetMin,
+  },
+  pressed: {
+    opacity: 0.88,
+  },
+  actionsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
   },
   flagFrame: {
     width: 68,

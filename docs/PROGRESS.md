@@ -2,6 +2,20 @@
 
 Keep entries chronological. Record only verified work, commands actually executed, and actual outcomes.
 
+## 2026-12-02 – Issue #13: Persistent country favourites with AsyncStorage implemented
+- Selected `@react-native-async-storage/async-storage` (`2.2.0` via `npx expo install`) for Expo Go compatibility (`D-008`) without touching `SecureStore`.
+- Implemented normalized `cca2` code helpers and country summary matcher in `src/features/favourites/utils/favouritesUtils.ts`, AsyncStorage persistence adapter (`getFavourites`, `saveFavourites`, `clearFavourites`, `FAVOURITES_STORAGE_KEY`, `FavouritesStorageError`) in `src/features/favourites/storage/favouritesStorage.ts`, and `favouritesSlice` in `src/features/favourites/state/favouritesSlice.ts` registered in `src/store/index.ts`.
+- Implemented startup restoration (`loadFavouritesFromStorage` invoked in `RootNavigator.tsx`) and rollback-safe synchronization (`addCountryToFavourites`, `removeCountryFromFavourites`, `toggleCountryFavourite`) in `src/features/favourites/services/favouritesSession.ts` plus `useFavourites` hook (`src/features/favourites/hooks/useFavourites.ts`).
+- Created reusable `FavouriteButton` and `FavouritesErrorBanner`, integrated them into `CountryCard` / `HomeScreen` (as an interactive non-bubbling sibling) and `CountryDetailsScreen`, and built the persistent `FavouritesScreen` (`src/features/favourites/screens/FavouritesScreen.tsx`) reusing RTK Query `useGetAllCountriesQuery` cache with loading, storage-error retry, empty state (`Explore Countries`), offline saved-code fallback rows, and `CountryDetails` navigation.
+- Added 14 Jest tests across `__tests__/favouritesSlice.test.ts` (4 tests), `__tests__/favouritesStorage.test.ts` (6 tests), and `__tests__/favouritesIntegration.test.ts` (4 tests), plus updated `rootNavigator`, `countryCard`, `homeScreen`, and `countryDetailsScreen` tests.
+- Updated `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` (`D-008` accepted), `docs/FOLDER_STRUCTURE.md`, `docs/TEST_PLAN.md`, `TASKS.md` (`FAV-01` & `FAV-02` marked `Completed`), `AI_USAGE.md`, and `README.md`.
+- **Validation Results:**
+  - `npm test -- --ci`: Passed (18 suites, 107/107 tests passed).
+  - `npm run typecheck` (`tsc --noEmit`): Passed (0 errors).
+  - `npm run lint` (`expo lint .`) & `npx eslint __tests__/*.ts`: Passed (0 errors).
+  - `npx expo export --platform ios`: Bundled `index.ts` (951 modules) cleanly.
+  - **Limitation:** Jest tests mock `@react-native-async-storage/async-storage`, `useFavourites`, and `useGetAllCountriesQuery`; persistent across-restart verification on a physical device/simulator was not executed in this environment.
+
 ## 2026-12-02 – Issue #12: Country Details screen fetched by country code implemented
 - Verified live REST Countries v5 payload keys (`assets`, `coordinates`, `links`) against official docs (`coatOfArms` is absent in the default v5 object schema).
 - Extended `AppScreen` (`src/components/ui/AppScreen.tsx`) with optional `refreshControl` support for scrollable screens without altering existing screens.

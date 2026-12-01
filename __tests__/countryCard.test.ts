@@ -4,8 +4,26 @@ import { Image, Pressable } from 'react-native';
 import { AppIcon, AppText } from '@/components/ui';
 import { CountryCard } from '@/features/countries/components/CountryCard';
 import type { CountrySummary } from '@/features/countries/types/country.types';
+import { FavouriteButton } from '@/features/favourites/components/FavouriteButton';
 
 jest.mock('@expo/vector-icons/Feather', () => () => null);
+
+jest.mock('@/features/favourites/hooks/useFavourites', () => ({
+  useFavourites: jest.fn(() => ({
+    countryCodes: [],
+    isLoading: false,
+    isInitialized: true,
+    loadError: null,
+    persistenceError: null,
+    isFavourite: () => false,
+    isPending: () => false,
+    addFavouriteCountry: jest.fn(),
+    removeFavouriteCountry: jest.fn(),
+    toggleFavourite: jest.fn(),
+    reloadFavourites: jest.fn(),
+    clearPersistenceError: jest.fn(),
+  })),
+}));
 
 type ElementNode = React.ReactElement<Record<string, unknown>>;
 
@@ -133,6 +151,14 @@ describe('CountryCard', () => {
     expect(pressables).toHaveLength(1);
     (pressables[0].props.onPress as () => void)();
     expect(onPress).toHaveBeenCalledWith('LK');
+
+    const favButtons = collectElements(
+      tree,
+      (el) => el.type === FavouriteButton,
+    );
+    expect(favButtons).toHaveLength(1);
+    expect(favButtons[0].props.countryCode).toBe('LK');
+    expect(favButtons[0].props.countryName).toBe('Sri Lanka');
   });
 
   it('falls back to emoji or icon when flag URL is missing or image loading fails', () => {

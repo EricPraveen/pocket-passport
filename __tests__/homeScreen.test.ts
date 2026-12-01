@@ -19,6 +19,7 @@ import {
 } from '@/features/countries/components/CountrySearchBar';
 import { HomeScreen } from '@/features/countries/screens/HomeScreen';
 import type { CountrySummary } from '@/features/countries/types/country.types';
+import { useFavourites } from '@/features/favourites/hooks/useFavourites';
 import type { HomeStackScreenProps } from '@/navigation/types/navigation.types';
 
 jest.mock('@expo/vector-icons/Feather', () => () => null);
@@ -31,8 +32,26 @@ jest.mock('@/features/countries/api/countriesApi', () => ({
   useGetAllCountriesQuery: jest.fn(),
 }));
 
+jest.mock('@/features/favourites/hooks/useFavourites', () => ({
+  useFavourites: jest.fn(() => ({
+    countryCodes: [],
+    isLoading: false,
+    isInitialized: true,
+    loadError: null,
+    persistenceError: null,
+    isFavourite: () => false,
+    isPending: () => false,
+    addFavouriteCountry: jest.fn(),
+    removeFavouriteCountry: jest.fn(),
+    toggleFavourite: jest.fn(),
+    reloadFavourites: jest.fn(),
+    clearPersistenceError: jest.fn(),
+  })),
+}));
+
 const mockedUseAuth = jest.mocked(useAuth);
 const mockedUseGetAllCountriesQuery = jest.mocked(useGetAllCountriesQuery);
+const mockedUseFavourites = jest.mocked(useFavourites);
 
 type ElementNode = React.ReactElement<Record<string, unknown>>;
 
@@ -207,6 +226,20 @@ describe('HomeScreen', () => {
 
     setupAuth();
     setupCountriesQuery();
+    mockedUseFavourites.mockReturnValue({
+      countryCodes: ['LK'],
+      isLoading: false,
+      isInitialized: true,
+      loadError: null,
+      persistenceError: null,
+      isFavourite: (code: string) => code.toUpperCase() === 'LK',
+      isPending: () => false,
+      addFavouriteCountry: jest.fn(),
+      removeFavouriteCountry: jest.fn(),
+      toggleFavourite: jest.fn(),
+      reloadFavourites: jest.fn(),
+      clearPersistenceError: jest.fn(),
+    });
   });
 
   afterEach(() => {
