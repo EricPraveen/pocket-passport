@@ -2,173 +2,338 @@
 
 **Your world, in your pocket.**
 
-Pocket Passport is a cross-platform React Native mobile discovery app built for **IN3210 – Mobile Applications Development (Assignment 2)**. It enables users to authenticate securely, browse countries from a public API, inspect detailed country profiles, save personal favourites across sessions, and filter destinations efficiently with **Smart Search**.
+Pocket Passport is a cross-platform React Native (Expo) country discovery mobile application built for **IN3210 – Mobile Applications Development (Assignment 2)**. It enables users to sign in, browse countries from a public REST API, inspect detailed country profiles, maintain a persistent shortlist of favourite destinations across restarts, and filter countries rapidly using debounced **Smart Search** and region chips.
 
-> **Current Development Status:** **Core application features, automated test suite, and optional Dark Mode bonus complete (`#1`–`#16`).** Expo TypeScript app, light & dark theme system with remembered `AsyncStorage` preference (`#16` optional bonus), UI primitives, Redux Toolkit + RTK Query, typed React Navigation, Expo SecureStore token storage, DummyJSON login/session restoration, validated Login & simulated Registration (`POST /users/add`), typed REST Countries v5 discovery/details, `AsyncStorage`-backed persistent Favourites, 300ms debounced Smart Search with region filter chips, and `21` Jest suites (`121` tests) are implemented. Device QA walkthrough and final submission packaging (`#17`) remain.
-
----
-
-## Problem Statement & Purpose
-
-Travellers, students, and geography enthusiasts often need a lightweight mobile companion to explore essential country information—such as capitals, regions, populations, currencies, and languages—and keep a personal shortlist of destinations without bloated travel-booking workflows. Pocket Passport provides a focused, responsive country-discovery experience backed by clean client-side state management, secure credential handling, and fast local search filtering.
-
-## Assignment Identity
-
-- **Module:** IN3210 – Mobile Applications Development
-- **Assessment:** Assignment 2 – Build Your Own Discovery App
-- **Index Number:** `234163`
-  - **Last digit (`3`):** **Travel & Countries** domain
-  - **Second-last digit (`6`):** **Smart Search** twist
-- **Deadline:** 13 December 2026, 11:59 PM
+> **Project Status:** Core application features (`#1`–`#15`), automated test suite (`21` suites, `121` tests), remembered Light/Dark Mode optional bonus (`#16`), and core project documentation (`#17`) are complete on the repository. **Remaining before academic submission:** live emulator/device QA walkthrough across all interactive user flows, capturing genuine screenshots in `assets/screenshots/`, and recording the narrated demo video ($\le 3$ minutes).
 
 ---
 
-## Core Assignment Features (Planned)
+## Table of Contents
 
-1. **Authentication & Validation**
-   - Login and simulated registration (`POST /users/add`) integrated with DummyJSON.
-   - Client-side form validation with field-level feedback.
-   - Secure auth token persistence using platform-secure Keychain/Keystore storage (never `AsyncStorage` or `MMKV`).
-   - Authenticated user identity shown in the header/profile and clean session logout.
-2. **Typed Navigation**
-   - React Navigation separating unauthenticated (`Auth`) and authenticated (`Main`) flows.
-   - Bottom tabs including **Home** and **Favourites** (at minimum).
-   - **Home → Details** stack passing only a typed country identifier/code.
-3. **Country Discovery & Details**
-   - Country list cards displaying flag, common name, capital, and region.
-   - Explicit loading, error-with-retry, and empty states.
-   - Country Details screen fetching its own country data by country code and handling optional fields gracefully.
-4. **Favourites & Local Persistence**
-   - Add/remove favourite countries from both the country list and Details screen.
-   - Dedicated Favourites tab persisted across app restarts via `AsyncStorage` or `MMKV`.
-5. **Smart Search (Assigned Twist)**
-   - Debounced search input (preventing filtering or API requests on every keystroke).
-   - Region filter chips combined cleanly with text search.
-   - Clear empty state and reset control when no countries match.
-6. **UI, Quality & Testing**
-   - TypeScript throughout, feature-based architecture, centralized theme tokens, Feather icons, and responsive touch targets ($\ge 48\text{ dp}$ / $44\text{ pt}$).
-   - Zero ESLint errors and at least three meaningful automated tests (Jest and/or Maestro).
+1. [Project Overview](#project-overview)
+2. [Assignment Information](#assignment-information)
+3. [Implemented Features](#implemented-features)
+4. [Technology Stack](#technology-stack)
+5. [Architecture & Project Structure](#architecture--project-structure)
+6. [State-Management Choice & Key Decisions](#state-management-choice--key-decisions)
+7. [External API Integration](#external-api-integration)
+8. [Installation & Setup](#installation--setup)
+9. [Testing & Static Validation](#testing--static-validation)
+10. [Application Screenshots & Demo Video](#application-screenshots--demo-video)
+11. [Future Improvements](#future-improvements)
+12. [Documentation Index](#documentation-index)
+13. [License & Acknowledgements](#license--acknowledgements)
 
 ---
 
-## Planned Technology Stack
+## Project Overview
 
-| Layer | Planned Technology | Purpose / Notes |
-|---|---|---|
-| Mobile Framework | React Native with **Expo** (preferred) | Cross-platform UI and managed native tooling; see [DECISIONS.md](docs/DECISIONS.md) |
-| Language | TypeScript | Strict static typing across screens, API models, state, and navigation |
-| State & API | Redux Toolkit + RTK Query | Centralized async request lifecycle, caching, and client state |
-| Navigation | React Navigation | Typed Auth stack, Bottom Tabs, and Home → Details stack |
-| Authentication API | DummyJSON Auth API | Login and simulated registration (`POST /users/add`) |
-| Country Data API | REST Countries API | Public country summary and detail data |
-| Secure Token Storage | Expo SecureStore (`Keychain` / `Keystore`) | Encrypted storage strictly for authentication tokens |
-| Favourites Persistence | `AsyncStorage` or `MMKV` | Non-sensitive local persistence for favourite country codes |
-| Icons & Styling | Feather Icons + Centralized Theme Tokens | Consistent colours, spacing, and typography |
-| Testing & Quality | Jest (and optionally Maestro), ESLint | Unit/integration testing and static code checks |
+Travellers, trip planners, students, and geography learners often want a fast, focused mobile companion to look up essential country information—flags, capitals, regions, populations, currencies, languages, time zones, and map links—and maintain a personal shortlist without heavy booking flows or account lock-in.
 
-> **Scope Boundary:** No custom backend server (e.g., Spring Boot or PostgreSQL) is required or included for the assignment phase.
+Pocket Passport addresses this with a clean layered React Native client architecture featuring:
+- Separated authentication and authenticated discovery navigation flows.
+- Platform-secure authentication token persistence paired with lightweight local favourites and theme persistence.
+- Cached country discovery with local debounced filtering so searching does not spam network requests on every keystroke.
 
 ---
 
-## External APIs
+## Assignment Information
 
-- **DummyJSON (`https://dummyjson.com/docs/auth`):** Provides demo authentication and simulated user registration. Used strictly as the assignment auth provider; tokens are stored in platform-secure storage.
-- **REST Countries v5 (`https://restcountries.com/docs/countries`):** Public REST API (`https://api.restcountries.com/countries/v5`) providing country flags, names, capitals, regions, populations, currencies, languages, and borders via an API key supplied in local `.env` (`EXPO_PUBLIC_REST_COUNTRIES_API_KEY`).
-
-See [docs/API_INTEGRATION.md](docs/API_INTEGRATION.md) for integration boundaries and verification guidelines.
-
----
-
-## Project Documentation
-
-| Document | Description |
+| Field | Detail |
 |---|---|
-| [AGENTS.md](AGENTS.md) | Coding standards, architecture guardrails, and workflow rules for AI agents and developers |
-| [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) | Full product context, user flows, functional/non-functional requirements, and scope boundaries |
-| [TASKS.md](TASKS.md) | Phase-by-phase implementation tracker mapped to GitHub issues |
-| [AI_USAGE.md](AI_USAGE.md) | Responsible AI disclosure, review obligations, and usage log |
-| [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | Requirements traceability matrix (mandatory vs. optional bonus) |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | High-level system architecture, layer separation, and state ownership |
-| [docs/FOLDER_STRUCTURE.md](docs/FOLDER_STRUCTURE.md) | Feature-based directory layout for `src/` and tests |
-| [docs/API_INTEGRATION.md](docs/API_INTEGRATION.md) | DummyJSON and REST Countries integration rules and error handling |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | Architectural Decision Records (ADRs) and unresolved technical choices |
-| [docs/PROGRESS.md](docs/PROGRESS.md) | Chronological log of project milestones and verified checks |
-| [docs/TEST_PLAN.md](docs/TEST_PLAN.md) | Unit, component, and E2E testing strategy |
-| [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md) | Branching, Conventional Commits, PR workflow, and `main` protection rules |
-| [docs/ASSIGNMENT_CHECKLIST.md](docs/ASSIGNMENT_CHECKLIST.md) | Pre-submission verification checklist for code, docs, screenshots, and demo video |
+| **Course** | IN3210 – Mobile Applications Development |
+| **Assignment** | Assignment 2 – Build Your Own Discovery App |
+| **Index Number** | `234163` |
+| **Assigned Category** | **Travel & Countries** (last digit `3`) |
+| **Assigned Twist** | **Smart Search** (second-last digit `6`) |
+| **Assignment Deadline** | 13 December 2026, 11:59 PM |
 
 ---
 
-## Setup Instructions
+## Implemented Features
 
-### Prerequisites
-- **Node.js:** v20 LTS or newer (verified locally on Node.js `v26.8.1` and npm `11.19.0`)
-- **Expo Go** on a physical iOS or Android device (or local iOS Simulator / Android Emulator if Xcode / Android Studio are installed)
+### Mandatory Assignment Features (Implemented in Repository)
 
-### Installation
-```bash
-npm install
-cp .env.example .env
-# Add your REST Countries v5 key to .env as EXPO_PUBLIC_REST_COUNTRIES_API_KEY=...
-```
+1. **Authentication & Session Management (`#6`, `#7`, `#8`, `#9`)**
+   - Validated **Login** (`LoginScreen.tsx`) and **Simulated Registration** (`RegisterScreen.tsx`) with client-side field validation (`loginValidation.ts`, `registerValidation.ts`), inline errors, loading states, and password visibility toggles (`eye` / `eye-off`).
+   - DummyJSON authentication (`POST /auth/login`) stores the returned `accessToken` exclusively in **Expo SecureStore** (iOS Keychain / Android EncryptedSharedPreferences/Keystore)—never in Redux state, `AsyncStorage`, or source control.
+   - Startup session restoration (`GET /auth/me`) distinguishes expired/invalid tokens (`401`/`403`, clears saved token) from transient network errors (preserves saved token with a retry option).
+   - Displays the authenticated user's name in the Home header and clears secure tokens, Redux auth state, and RTK Query API cache cleanly on logout.
+   - Simulated registration submits validated user fields to DummyJSON `POST /users/add` without sending `confirmPassword`, without storing passwords in Redux, and clearly informs users that DummyJSON registration is simulated before navigating back to Login.
+2. **Typed Navigation Architecture (`#5`)**
+   - `RootNavigator` cleanly separates unauthenticated (`AuthStack`: `Login`, `Register`) and authenticated (`MainStack`) flows using Redux auth status.
+   - `BottomTabNavigator` provides **Home** (`HomeTab` → `HomeStack`) and **Favourites** (`FavouritesTab`) tabs with Feather icons.
+   - `HomeStack` routes from `Home` to `CountryDetails` passing only `{ countryCode: string }` in strictly typed route params (`HomeStackParamList`).
+3. **Home Country Discovery (`#10`, `#11`)**
+   - Fetches and caches all country summaries via RTK Query (`useGetAllCountriesQuery`), sorted alphabetically without mutating cached query arrays.
+   - Renders accessible, memoized `CountryCard` items showing country flag (`3:2` image with emoji/Feather-icon fallback), common name, official name, capital, region, and formatted population.
+   - Supports pull-to-refresh (`RefreshControl`) and explicit loading (`AppLoader`), error-with-retry (`AppErrorState` plus non-destructive inline refresh error banner when cached items exist), and empty (`AppEmptyState`) states.
+4. **Country Details by Code (`#12`)**
+   - `CountryDetailsScreen` reads only `{ countryCode }` from route params and fetches detailed country information independently via `useGetCountryByCodeQuery(countryCode)`.
+   - Renders header & flag, Overview (capitals, region, subregion, continents, population, area km², UN/independence status), Languages, Currencies, Time Zones, Geography & Maps (borders, coordinates, safe external map link opening via `Linking`), and optional Coat of Arms, with safe fallbacks for missing optional fields (such as Antarctica).
+   - Differentiates `404` / not-found errors from network or configuration failures and supports pull-to-refresh.
+5. **Smart Search — Assigned Twist (`#14`)**
+   - Reusable generic `useDebounce` hook (`300 ms` delay with timer cleanup) combined in `useCountriesSearch` with immediate restore when the search query is cleared.
+   - Filters cached country summaries locally across `commonName`, `officialName`, `capital`, and `region` alongside interactive `RegionFilterChips` (`All`, `Africa`, `Americas`, `Asia`, `Europe`, `Oceania`) with $\ge 48\text{ dp}$ touch targets—avoiding per-keystroke API calls.
+   - Displays tailored `AppEmptyState` reset actions (`Clear search`, `Show all regions`, `Reset filters`) when no countries match.
+6. **Persistent Favourites (`#13`)**
+   - `FavouriteButton` toggles saved status from Home cards (as a non-bubbling accessible sibling), Country Details header, and `FavouritesScreen`.
+   - Synchronized Redux state (`favouritesSlice`) and local `@react-native-async-storage/async-storage` persistence (`pocket_passport_favourites_v1`) store normalized `cca2` country codes without duplicates and roll back optimistic updates cleanly if local writes fail.
+   - Dedicated **Favourites** tab restores saved codes on app launch and supports an offline saved-code fallback row when country details cannot be fetched.
+7. **Theme System, Accessibility & Automated Tests (`#3`, `#15`)**
+   - Centralized typography, 4px spacing scale (with `touchTargetMin: 48`), border radii, shadows, and Feather icons wrapped via `AppIcon`.
+   - `21` Jest suites (`121` passing automated tests), strict TypeScript (`tsc --noEmit`), and zero-error ESLint (`expo lint .`).
 
-### Starting the Development Server
-```bash
-npm start
-```
-Platform-specific launch commands:
-```bash
-npm run android   # Start Metro and target Android
-npm run ios       # Start Metro and target iOS
-npm run web       # Start Metro and target Web
-```
+### Optional Bonus Feature (Implemented in Repository)
 
-### Available Development Scripts
-| Script | Command | Purpose |
+- **Remembered Light & Dark Mode (`#16`):**
+  - Full Light and high-contrast Dark palettes (`lightColors`, `darkColors`) managed in Redux (`themeSlice`), persisted as `'light' | 'dark'` in `AsyncStorage` (`pocket_passport_theme_mode_v1`, strictly separate from `SecureStore`), restored before rendering navigation inside `AppShell` to prevent startup theme flicker, and switchable anytime via `ThemeToggleButton` on `LoginScreen` and `HomeScreen`.
+
+### Pending Pre-Submission Deliverables
+
+- Genuine app screenshots in `assets/screenshots/` (not yet captured).
+- Interactive end-to-end verification on a physical device or iOS/Android simulator (`QA-02`).
+- Narrated walkthrough & demonstration video ($\le 3$ minutes, `SUB-02`).
+
+> **Scope Boundary:** No custom backend server (e.g., Spring Boot or PostgreSQL), cloud sync, or social features exist in this project.
+
+---
+
+## Technology Stack
+
+Verified directly against [`package.json`](package.json) and repository source files:
+
+| Layer | Technology | Version / Notes |
 |---|---|---|
-| `npm start` | `expo start` | Start the Expo Metro development server |
-| `npm run android` | `expo start --android` | Open on connected Android device/emulator |
-| `npm run ios` | `expo start --ios` | Open on iOS Simulator |
-| `npm run web` | `expo start --web` | Open in web browser |
-| `npm run lint` | `expo lint .` | Run Expo ESLint checks across project files |
-| `npm run typecheck` | `tsc --noEmit` | Run strict TypeScript type checking |
-| `npm test` | `jest` | Run Jest automated unit & integration test suites (`20` suites, `114` tests) |
-| `npm run test:watch` | `jest --watch` | Run Jest tests interactively during development |
-| `npm run test:coverage` | `jest --coverage` | Run Jest tests with coverage reporting across `src/` |
+| Framework | **React Native** & **Expo** | `react-native 0.88.1`, `expo ~58.1.0`, `react 19.3.0`, `expo-status-bar ~58.0.5` |
+| Language | **TypeScript** | `typescript ~6.0.3` (`strict: true`, `noImplicitAny`, `noUnusedLocals`, `noUnusedParameters`) |
+| State & API Caching | **Redux Toolkit** & **React Redux** (with **RTK Query**) | `@reduxjs/toolkit ^2.16.0`, `react-redux ^9.3.1` |
+| Navigation | **React Navigation** | `@react-navigation/native ^7.5.2`, `native-stack ^7.21.1`, `bottom-tabs ^7.22.0`, `react-native-screens ~4.30.1`, `react-native-safe-area-context ~5.11.1` |
+| Secure Storage | **Expo SecureStore** | `expo-secure-store ~58.0.3` (Keychain / Keystore for auth access tokens) |
+| Local Persistence | **AsyncStorage** | `@react-native-async-storage/async-storage 2.2.0` (favourites `cca2` codes & theme preference) |
+| Icons | **Feather Icons** (`@expo/vector-icons`) | `@expo/vector-icons ^15.0.2` via `AppIcon` |
+| Testing & Linting | **Jest**, **`jest-expo`**, **ESLint** | `jest ~30.5.2`, `jest-expo ~58.0.16`, `@types/jest 30.0.0`, `eslint ^9.0.0`, `eslint-config-expo ~58.0.4` |
+| External APIs | **DummyJSON** & **REST Countries v5** | Public auth/users simulation + REST Countries v5 discovery/detail endpoints |
 
-### Current Project Structure
+---
+
+## Architecture & Project Structure
+
+Pocket Passport follows a **feature-based layered client architecture** separating presentation, typed navigation, Redux Toolkit/RTK Query state management, external API adapters, and device storage adapters.
+
+- **UI Screens & Shared Primitives:** Feature screens compose shared, theme-reactive UI primitives in `src/components/ui/` and never import `expo-secure-store`, `@react-native-async-storage/async-storage`, or raw `fetch`.
+- **Feature Isolation:** Domain code is grouped under `src/features/auth`, `src/features/countries`, and `src/features/favourites`.
+- **Single Root Startup Flow:** [App.tsx](App.tsx) wraps `ReduxProvider` → [AppShell.tsx](src/app/AppShell.tsx) (which restores saved Light/Dark mode before mounting `ThemeProvider`, `StatusBar`, and `NavigationContainer`) → [RootNavigator.tsx](src/navigation/RootNavigator.tsx) (which triggers auth session restoration and favourites loading before routing to `AuthStack` or `MainStack`).
+
+### Actual Repository Structure
+
 ```text
 pocket-passport/
-├── assets/                 # App icon, adaptive icons, splash, favicon, screenshots/
-├── docs/                   # Architecture, API, decisions, progress, and QA docs
+├── .github/workflows/                 # CI Pipeline & Security/Secret Scanning workflows
+├── __tests__/                         # 21 Jest unit, component & integration suites (121 tests)
+├── assets/
+│   ├── screenshots/                   # Target folder for submission screenshots (pending capture)
+│   └── ...                            # Expo app icon, adaptive icon layers, splash & favicon
+├── docs/                              # Architecture, API, ADR decisions, test plan & submission guide
+│   ├── ASSIGNMENT_CHECKLIST.md
+│   ├── ASSIGNMENT_SUBMISSION_GUIDE.md
+│   └── ...
 ├── src/
-│   ├── app/                # InitialScreen.tsx and root app wrappers
-│   ├── api/                # Future RTK Query base API
-│   ├── components/         # Future reusable UI primitives
-│   ├── constants/          # Shared constants
-│   ├── features/           # Feature modules (auth, countries, favourites)
-│   ├── hooks/              # Shared custom hooks
-│   ├── navigation/         # Future typed React Navigation setup
-│   ├── services/           # Future storage adapters
-│   ├── store/              # Future Redux store
-│   ├── theme/              # Future theme tokens
-│   ├── types/              # Shared TypeScript definitions
-│   └── utils/              # Pure utility helpers
-├── App.tsx                 # Expo root component
-├── index.ts                # Expo entry point registering App
-├── app.json                # Expo configuration (Pocket Passport / pocket-passport)
-├── eslint.config.js        # Expo ESLint flat configuration
-├── tsconfig.json           # Strict TypeScript configuration extending expo/tsconfig.base
-└── package.json            # Dependencies and development scripts
+│   ├── app/
+│   │   ├── providers/ReduxProvider.tsx
+│   │   ├── AppShell.tsx               # Startup theme gate + themed NavigationContainer
+│   │   └── InitialScreen.tsx          # Early setup verification screen retained in repo
+│   ├── components/ui/                 # AppButton, AppCard, AppDivider, AppEmptyState, AppErrorState,
+│   │                                  # AppIcon, AppInput, AppLoader, AppScreen, AppText, ThemeToggleButton
+│   ├── features/
+│   │   ├── auth/                      # authApi, useAuth, LoginScreen, RegisterScreen, authSession, authSlice, validation
+│   │   ├── countries/                 # countriesApi, CountryCard, CountrySearchBar, RegionFilterChips,
+│   │   │                              # DetailInfoRow, useCountriesSearch, HomeScreen, CountryDetailsScreen, mappers/utils
+│   │   └── favourites/                # FavouriteButton, FavouritesErrorBanner, useFavourites, FavouritesScreen,
+│   │                                  # favouritesSession, favouritesSlice, favouritesStorage, favouritesUtils
+│   ├── hooks/
+│   │   └── useDebounce.ts             # Generic 300ms debounce hook for Smart Search
+│   ├── navigation/
+│   │   ├── RootNavigator.tsx          # initializing -> AuthStack | MainStack gate
+│   │   ├── stacks/                    # AuthStack, HomeStack, MainStack
+│   │   ├── tabs/BottomTabNavigator.tsx
+│   │   └── types/navigation.types.ts
+│   ├── services/
+│   │   ├── api/baseApi.ts             # Shared RTK Query baseApi with scoped X-Requires-Auth header handling
+│   │   └── storage/                   # Expo SecureStore token adapter & key constants
+│   ├── store/
+│   │   ├── index.ts                   # Root store: baseApi, auth, favourites, theme, devVerification
+│   │   └── hooks.ts                   # Typed useAppDispatch, useAppSelector, useAppStore
+│   └── theme/                         # colors (light/dark), typography, spacing, radius, shadows,
+│                                      # ThemeProvider, themeSlice, themeStorage, themeSession, useThemePreference
+├── .env.example                       # Template for EXPO_PUBLIC_REST_COUNTRIES_API_KEY
+├── AI_USAGE.md                        # Responsible AI usage disclosure
+├── App.tsx                            # Root app entry component
+├── app.json                           # Expo SDK 58 config & expo-secure-store plugin
+├── eslint.config.js                   # Expo flat ESLint configuration
+├── jest.config.js                     # jest-expo test & coverage config
+├── jest.setup.js                      # AsyncStorage Jest mock bootstrap
+├── package.json                       # Scripts & verified dependencies
+└── tsconfig.json                      # Strict TypeScript config & @/* path alias
 ```
 
-See [docs/FOLDER_STRUCTURE.md](docs/FOLDER_STRUCTURE.md) for the full target layout.
+*(Placeholder `.gitkeep` files remain in unused scaffold directories `src/api/`, `src/constants/`, `src/types/`, `src/utils/`, `src/features/auth/components/`, `assets/fonts/`, and `assets/images/`.)*
 
-## Architecture Overview & Key Decisions *(Pending Implementation)*
+---
 
-- See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the planned architecture.
-- See [docs/DECISIONS.md](docs/DECISIONS.md) for recorded and pending decisions; final "Key decisions" (at least three explained in the developer's own words) will be summarized here upon implementation.
+## State-Management Choice & Key Decisions
 
-## Screenshots & Demo Video *(Pending Implementation)*
+### Why Redux Toolkit + RTK Query
 
-Genuine screenshots (`login.png`, `home.png`, `details.png`, `favourites.png`, `smart-search.png`) will be stored in `assets/screenshots/` and embedded here once features are implemented, alongside the final narrated demo video ($\le 3$ minutes).
+Pocket Passport separates **server state** from **client-owned application state**:
+- **RTK Query (`baseApi` + `injectEndpoints`):** Manages DummyJSON authentication requests (`authApi`) and REST Countries v5 discovery/detail queries (`countriesApi`), providing built-in loading/fetching/error states, deduplication, and 5-minute caching (`keepUnusedDataFor: 300`) without manually writing fetch-lifecycle reducers or thunks.
+- **Redux Slices:** Hold strictly serializable, non-sensitive client state (`authSlice` status & user profile without tokens, `favouritesSlice` saved `cca2` codes & rollback state, and `themeSlice` `'light' | 'dark'` preference).
+- **Local Hook State:** Transient Smart Search input text and active region chip selection stay inside `useCountriesSearch`, preventing unnecessary global store writes while typing.
+
+### Key Architectural Decisions
+
+1. **Multi-Origin `baseApi` with Scoped Token Injection ([`DECISIONS.md` `D-002`, `D-012`](docs/DECISIONS.md)):** `baseApi` configures `fetchBaseQuery({ baseUrl: '' })` so `authApi` (DummyJSON) and `countriesApi` (REST Countries v5) share one RTK Query store/cache while only requests opting into `X-Requires-Auth: 'true'` receive the DummyJSON Bearer token read from `Expo SecureStore`. Public or separate-origin REST Countries calls never touch DummyJSON credentials.
+2. **Expo SecureStore Strictly Isolated from AsyncStorage ([`DECISIONS.md` `D-003`, `D-008`](docs/DECISIONS.md)):** Auth access tokens go exclusively through `secureStorage.ts` (`expo-secure-store`, backed by iOS Keychain / Android Keystore) and are persisted using `{ track: false }` on login so raw tokens never enter Redux state. Non-sensitive favourites (`cca2` codes only) and `'light' | 'dark'` theme mode use `AsyncStorage` (compatible with Expo Go without custom dev builds) with optimistic rollback if a favourites write fails.
+3. **REST Countries v5 Migration & Field-Projected Pagination ([`DECISIONS.md` `D-007`](docs/DECISIONS.md)):** Live endpoint checks showed legacy `v3.1` endpoints return HTTP `301` (`countries.version_deprecated`). `countriesApi.ts` targets REST Countries **v5** (`https://api.restcountries.com/countries/v5`), requests compact `response_fields` on lists, omits `names.translations` on details, and pages `meta.more` (`limit=100`) inside a shared `queryFn`.
+4. **Debounced Client-Side Smart Search & Identifier-Only Details Boundary ([`DECISIONS.md` `D-005`, `D-011`](docs/DECISIONS.md)):** `useCountriesSearch` debounces search queries by `300 ms` (with immediate clear restoration) over the already-cached `getAllCountries` dataset alongside `RegionFilterChips`—making zero extra network calls per keystroke. Selecting a card passes only `{ countryCode }` to `CountryDetailsScreen`, which loads fresh or cached details independently.
+5. **Pre-Mount Theme Restoration (`AppShell`) ([`DECISIONS.md` `D-013`](docs/DECISIONS.md)):** `AppShell` hydrates `themeSlice` from `AsyncStorage` before rendering `ThemeProvider` and `NavigationContainer`, avoiding initial Light-to-Dark flash and defaulting safely to `'light'` on missing or corrupted data.
+
+---
+
+## External API Integration
+
+No custom backend is used or required for this project. All server data comes from two external APIs:
+
+1. **DummyJSON (`https://dummyjson.com/docs/auth` · `https://dummyjson.com/docs/users`)**
+   - `POST https://dummyjson.com/auth/login` authenticates users and returns user profile fields + `accessToken` (saved only to `SecureStore`).
+   - `GET https://dummyjson.com/auth/me` validates restored sessions using the saved Bearer token.
+   - `POST https://dummyjson.com/users/add` handles simulated registration. **Important:** DummyJSON simulates account creation and returns a mock generated user ID without persisting a real login account on its server; users must sign in with valid DummyJSON credentials.
+2. **REST Countries v5 (`https://restcountries.com/` · `https://restcountries.com/docs/countries`)**
+   - Supplies compact country summaries (`getAllCountries`, `searchCountriesByName`, `getCountriesByRegion`) and code-based detail profiles (`getCountryByCode` via `codes.alpha_2` / `codes.alpha_3`) from `https://api.restcountries.com/countries/v5`.
+   - Requires a REST Countries v5 Bearer API key supplied locally via `.env` (`EXPO_PUBLIC_REST_COUNTRIES_API_KEY`). Missing optional fields (such as missing capitals or coats of arms) are normalized safely in `countryMappers.ts`.
+
+See [docs/API_INTEGRATION.md](docs/API_INTEGRATION.md) for detailed request/response contracts and error classification.
+
+---
+
+## Installation & Setup
+
+### Prerequisites
+
+- **Node.js** v20 LTS or newer (verified on Node.js `v26.8.1` and `npm 11.19.0`)
+- **Expo Go** app on a physical iOS or Android device, **or** local Android Studio Emulator / Xcode iOS Simulator
+- A local REST Countries v5 API key (for live country discovery requests)
+
+### Step-by-Step Setup
+
+1. **Clone the repository and enter the project directory:**
+   ```bash
+   git clone https://github.com/EricPraveen/pocket-passport.git
+   cd pocket-passport
+   ```
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+3. **Configure environment variables:**
+   Copy `.env.example` to `.env` and set your REST Countries v5 key (no other secrets or DummyJSON keys are placed in `.env`):
+   ```bash
+   cp .env.example .env
+   ```
+   Inside `.env`:
+   ```env
+   EXPO_PUBLIC_REST_COUNTRIES_API_KEY=your_rest_countries_v5_api_key
+   # Optional override (defaults to https://api.restcountries.com/countries/v5):
+   # EXPO_PUBLIC_REST_COUNTRIES_BASE_URL=https://api.restcountries.com/countries/v5
+   ```
+   > Without `EXPO_PUBLIC_REST_COUNTRIES_API_KEY`, the app boots normally (and login/UI works), while country API requests surface a helpful configuration error asking for the `.env` key. Never commit `.env` to Git.
+4. **Start the Expo development server:**
+   ```bash
+   npx expo start
+   ```
+   Or using `package.json` scripts:
+   ```bash
+   npm start
+   ```
+5. **Open on a supported platform:**
+   - **Physical device:** Scan the terminal QR code with **Expo Go** (Android) or the iOS Camera app (iOS with Expo Go installed).
+   - **Android Emulator:** Press `a` in the Expo terminal or run `npm run android` (`expo start --android`).
+   - **iOS Simulator (macOS with Xcode):** Press `i` in the Expo terminal or run `npm run ios` (`expo start --ios`).
+   - **Web preview:** Press `w` or run `npm run web` (`expo start --web`). *(Note: `expo-secure-store` provides native encrypted Keychain/Keystore storage on iOS and Android; target iOS/Android for full secure-storage verification.)*
+
+---
+
+## Testing & Static Validation
+
+- **Testing Framework:** `jest` (`~30.5.2`) with `jest-expo` (`~58.0.16`) and `@types/jest`.
+
+### Commands (`package.json`)
+
+| Script | Command | Purpose |
+|---|---|---|
+| `npm test` | `jest` | Run all 21 Jest test suites once |
+| `npm run test:watch` | `jest --watch` | Run Jest interactively during development |
+| `npm run test:coverage` | `jest --coverage` | Run tests and collect coverage across `src/**/*.{ts,tsx}` |
+| `npm run typecheck` | `tsc --noEmit` | Run strict TypeScript checking across `src/` and `__tests__/` |
+| `npm run lint` | `expo lint .` | Run Expo ESLint checks (`0` errors required) |
+
+### Automated Coverage Areas (`21` Suites, `121` Tests)
+
+- **Authentication & Secure Storage:** `secureStorage.test.ts`, `authSession.test.ts`, `rootNavigator.test.ts`, `loginValidation.test.ts`, `loginScreen.test.ts`, `registerValidation.test.ts`, `registerApi.test.ts`, `registerScreen.test.ts`
+- **Countries & Details:** `countryMappers.test.ts`, `countriesApi.test.ts`, `countryListUtils.test.ts`, `countryCard.test.ts`, `homeScreen.test.ts`, `countryDetailsUtils.test.ts`, `countryDetailsScreen.test.ts`
+- **Smart Search:** `smartSearch.test.ts` (fake-timer 300ms debouncing, combined query + region chip filtering, clear/reset flows)
+- **Persistent Favourites:** `favouritesSlice.test.ts`, `favouritesStorage.test.ts`, `favouritesIntegration.test.ts` (duplicate protection, rollback on AsyncStorage failure, offline fallback cards)
+- **End-to-End Multi-Flow Integration:** `appFlowsIntegration.test.ts` (Auth → Home → 300ms Smart Search → Country Details → Persistent Favourites across simulated restart)
+- **Dark Mode Bonus:** `themeDarkMode.test.ts` (Light/Dark tokens, AsyncStorage restoration & invalid/failure fallbacks, `AppShell` navigation theming, `ThemeToggleButton`, state isolation)
+
+**Verified Validation Snapshot:** `npm run typecheck` (0 errors), `npm run lint` (0 errors), `npm test -- --ci` (`21/21` suites, `121/121` tests passing), and `npm run test:coverage -- --ci --coverageReporters="text-summary"` (`84.91%` statements / `85.42%` lines). Jest suites mock `globalThis.fetch`, `expo-secure-store`, `@react-native-async-storage/async-storage`, and React Navigation/hook bindings where appropriate; see [docs/TEST_PLAN.md](docs/TEST_PLAN.md) for testing boundaries.
+
+---
+
+## Application Screenshots & Demo Video
+
+Screenshots have **not yet been captured**. Before final submission, capture genuine screenshots of the running app on a real device or simulator into `assets/screenshots/` and embed them here:
+
+- [ ] `assets/screenshots/login.png` — Validated Login screen (including Light/Dark toggle & Register link)
+- [ ] `assets/screenshots/home.png` — Home country discovery list with flags, region chips & Smart Search bar
+- [ ] `assets/screenshots/details.png` — Country Details screen fetched by country code
+- [ ] `assets/screenshots/favourites.png` — Persistent Favourites tab showing saved countries
+- [ ] `assets/screenshots/smart-search.png` — Active Smart Search + region chip filter results / empty-state reset
+
+Narrated Demo Video ($\le 3$ minutes, pending recording): ~1 minute live app demonstration (login → discovery → details → favourite toggle → app restart persistence → Smart Search) + ~2 minute technical walkthrough of architecture, Redux/RTK Query, API isolation, persistence, Smart Search, and tests.
+
+---
+
+## Future Improvements
+
+Deferred outside the IN3210 Assignment 2 MVP scope:
+- Optional custom backend & authenticated user cloud sync across devices.
+- Passport travel journal, visit checklist, and QR-verified badge/stamp collection workflows.
+- Smart destination matching / tailored recommendations built on user travel preferences.
+
+---
+
+## Documentation Index
+
+- [AGENTS.md](AGENTS.md) — AI agent & developer engineering guardrails
+- [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) — Product scope, functional/non-functional requirements, and user flows
+- [TASKS.md](TASKS.md) — Phase-by-phase tracker mapped to GitHub issues `#1`–`#17`
+- [AI_USAGE.md](AI_USAGE.md) — Transparent AI assistance & verification disclosure
+- [docs/ASSIGNMENT_SUBMISSION_GUIDE.md](docs/ASSIGNMENT_SUBMISSION_GUIDE.md) — Pre-submission QA, testing, and deliverables guide
+- [docs/ASSIGNMENT_CHECKLIST.md](docs/ASSIGNMENT_CHECKLIST.md) — Rubric & submission verification checklist
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Detailed layer architecture, state ownership, and feature flows
+- [docs/API_INTEGRATION.md](docs/API_INTEGRATION.md) — DummyJSON & REST Countries v5 endpoint contracts
+- [docs/DECISIONS.md](docs/DECISIONS.md) — Architectural Decision Records (`D-001`–`D-013`)
+- [docs/TEST_PLAN.md](docs/TEST_PLAN.md) — Automated test suite breakdown & known limitations
+- [docs/PROGRESS.md](docs/PROGRESS.md) — Chronological verified implementation log
+
+---
+
+## License & Acknowledgements
+
+No open-source license file is currently included in this repository (`"private": true` in [`package.json`](package.json)); the codebase is submitted for IN3210 academic coursework evaluation.
+
+Acknowledgements for third-party APIs and open-source packages used:
+- [DummyJSON](https://dummyjson.com/) (`auth` and `users` demo endpoints)
+- [REST Countries](https://restcountries.com/) (v5 country dataset)
+- [Expo](https://expo.dev/), [React Native](https://reactnative.dev/), [Redux Toolkit](https://redux-toolkit.js.org/), [React Navigation](https://reactnavigation.org/), and [Feather Icons](https://feathericons.com/) via `@expo/vector-icons`

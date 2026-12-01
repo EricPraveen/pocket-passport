@@ -72,15 +72,15 @@ User taps a country card → Navigates to `Details` with `{ countryCode }` → D
 
 ## 8. API Integration & Technology Stack
 
-- **Stack:** React Native, **Expo** (preferred), TypeScript, Redux Toolkit + RTK Query, React Navigation, Expo SecureStore, AsyncStorage (or MMKV), Feather Icons (`@expo/vector-icons`), Jest.
-- **APIs:** DummyJSON (authentication) and REST Countries (country discovery/details). See [docs/API_INTEGRATION.md](docs/API_INTEGRATION.md).
+- **Stack:** React Native, **Expo** (SDK 58), TypeScript, Redux Toolkit + RTK Query, React Navigation, Expo SecureStore, AsyncStorage, Feather Icons (`@expo/vector-icons`), Jest.
+- **APIs:** DummyJSON (authentication) and REST Countries v5 (country discovery/details). See [docs/API_INTEGRATION.md](docs/API_INTEGRATION.md).
 
 ## 9. Constraints & Assumptions
 
 - **No Custom Backend:** No Spring Boot, PostgreSQL, or custom server exists or is permitted in assignment scope.
 - **DummyJSON Simulated Registration:** `POST /users/add` simulates user creation and returns a mock response; it does not persist a real login account on DummyJSON servers. Users must log in using valid DummyJSON credentials after simulated registration (or handle demo flow clearly in UI/docs).
 - **REST Countries Optional Fields:** Some territories lack capitals, borders, or currencies; UI must never assume every field exists.
-- **Unresolved Decisions:** Exact choices (Expo confirmation, REST Countries endpoint/field list, `AsyncStorage` vs `MMKV`) are tracked in [docs/DECISIONS.md](docs/DECISIONS.md).
+- **Recorded Decisions:** Architecture and library choices (Expo SDK 58 managed workflow, REST Countries v5 endpoints/field selection, `AsyncStorage` persistence, pure form validation, and remembered Light/Dark theme architecture) are recorded in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## 10. Scope Boundary: Mandatory vs. Optional
 
