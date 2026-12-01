@@ -110,7 +110,13 @@ Pocket Passport follows a **feature-based, layered client architecture** with st
 - **Form Validation (`src/features/auth/validation/loginValidation.ts`):** Pure validation helpers check required username (non-empty/non-whitespace) and non-empty password without mutating or trimming user credentials before submission.
 - **Session & Navigation Coupling:** `LoginScreen` interacts solely with `useAuth()` (`login`, `isLoggingIn`, `error`, `restorationErrorType`, `restoreSession`, `clearError`) and never touches DummyJSON, Redux internals, or `SecureStore` directly. On successful login, `authSlice` transitions to `authenticated` and `RootNavigator` automatically switches to `MainStack`.
 
-## 10. Related Documents
+## 10. Simulated Registration Flow
+
+- **Registration API (`src/features/auth/api/authApi.ts`):** `registerUser` extends `baseApi` via `injectEndpoints` targeting `POST https://dummyjson.com/users/add`.
+- **Registration Form & Validation (`RegisterScreen.tsx`, `registerValidation.ts`):** Validates `firstName`, `lastName`, `username`, `email`, `password`, and client-only `confirmPassword` before submitting `{ firstName, lastName, username, email, password }` (never sending `confirmPassword`).
+- **Submission & Navigation Behavior (`authSession.ts`, `useAuth.ts`):** `registerSimulatedUser` executes the mutation with `{ track: false }` so registration passwords are never stored in Redux state, does **not** authenticate the user or persist tokens, clears sensitive form fields on success, explains DummyJSON's simulated-registration limitation, and offers a direct action to return to `Login`.
+
+## 11. Related Documents
 
 - Directory mapping: [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md)
 - API rules and error handling: [API_INTEGRATION.md](API_INTEGRATION.md)

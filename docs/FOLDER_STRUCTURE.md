@@ -46,7 +46,7 @@ pocket-passport/
 │   │   │   ├── services/          # authSession.ts (login, restore, logout)
 │   │   │   ├── state/             # authSlice.ts (status, non-sensitive user)
 │   │   │   ├── types/             # auth.types.ts
-│   │   │   └── validation/        # loginValidation.ts (plus future registration rules)
+│   │   │   └── validation/        # loginValidation.ts & registerValidation.ts
 │   │   ├── countries/
 │   │   │   ├── api/               # REST Countries RTK Query endpoints & normalizers
 │   │   │   ├── components/        # RegionFilterChips, CountryDetailRow, etc.

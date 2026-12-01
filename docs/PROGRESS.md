@@ -2,6 +2,21 @@
 
 Keep entries chronological. Record only verified work, commands actually executed, and actual outcomes.
 
+## 2026-12-01 – Issue #9: Simulated DummyJSON registration implemented
+- Verified live DummyJSON user-creation docs (`POST https://dummyjson.com/users/add` simulates user creation and returns a generated `id` without persisting server accounts).
+- Added `DummyJsonRegisterRequest` (excluding `confirmPassword`) and `DummyJsonRegisterResponse` in `src/features/auth/types/auth.types.ts`.
+- Extended `authApi` (`src/features/auth/api/authApi.ts`) with `registerUser` mutation (`POST https://dummyjson.com/users/add`) and exported `useRegisterUserMutation`.
+- Added `registerSimulatedUser` in `src/features/auth/services/authSession.ts` (`track: false` so passwords are never stored in Redux, never auto-authenticating) and exposed `register` / `isRegistering` in `useAuth.ts`.
+- Created pure validation module `src/features/auth/validation/registerValidation.ts` covering required names, username, email format, password length, and exact password confirmation.
+- Built responsive, accessible `RegisterScreen` (`src/features/auth/screens/RegisterScreen.tsx`) with visibility toggles on both password fields, loading/error states, simulated-registration success message, clearing of sensitive fields, and navigation back to `Login`.
+- Added 16 Jest tests across `__tests__/registerValidation.test.ts` (6 tests), `__tests__/registerApi.test.ts` (3 tests), and `__tests__/registerScreen.test.ts` (7 tests).
+- Updated `docs/API_INTEGRATION.md`, `docs/ARCHITECTURE.md`, `docs/FOLDER_STRUCTURE.md`, `docs/TEST_PLAN.md`, `TASKS.md` (`AUTH-04` marked `Completed`), and `README.md`.
+- **Validation Results:**
+  - `npm test -- --ci`: Passed (8 suites, 52/52 tests passed).
+  - `npm run typecheck` (`tsc --noEmit`): Passed (0 errors).
+  - `npm run lint` (`expo lint .`) & `npx eslint __tests__/*.ts`: Passed (0 errors).
+  - **Limitation:** Jest tests mock `globalThis.fetch` and `useAuth()`; live DummyJSON `/users/add` requests and physical-device keyboard interactions were not executed in this environment.
+
 ## 2026-12-01 – Issue #8: Validated Login screen implemented
 - Extended `AppInput` (`src/components/ui/AppInput.tsx`) with optional `inputRef` (`React.Ref<React.ComponentRef<typeof TextInput>>`) for keyboard next-field focus.
 - Created decoupled pure login validation in `src/features/auth/validation/loginValidation.ts` (`validateLoginUsername`, `validateLoginPassword`, `validateLoginForm`) without mutating credentials.

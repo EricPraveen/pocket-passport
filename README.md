@@ -4,7 +4,7 @@
 
 Pocket Passport is a cross-platform React Native mobile discovery app built for **IN3210 – Mobile Applications Development (Assignment 2)**. It enables users to authenticate securely, browse countries from a public API, inspect detailed country profiles, save personal favourites across sessions, and filter destinations efficiently with **Smart Search**.
 
-> **Current Development Status:** **Core foundation, DummyJSON session management, and validated Login screen complete (`#1`–`#8`).** Expo TypeScript app, theme/UI primitives, Redux Toolkit + RTK Query, typed React Navigation, Expo SecureStore token storage, DummyJSON auth/session restoration, and the validated Login screen are implemented. Registration UI/API, REST Countries discovery/details, Favourites, and Smart Search are not implemented yet.
+> **Current Development Status:** **Core foundation & full authentication flow complete (`#1`–`#9`).** Expo TypeScript app, theme/UI primitives, Redux Toolkit + RTK Query, typed React Navigation, Expo SecureStore token storage, DummyJSON login/session restoration, validated Login screen, and simulated Registration screen (`POST /users/add`) are implemented. Note: DummyJSON simulates user creation and does not persist new accounts for subsequent login. REST Countries discovery/details, Favourites, and Smart Search are not implemented yet.
 
 ---
 
