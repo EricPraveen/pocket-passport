@@ -70,7 +70,13 @@ Pocket Passport follows a **feature-based, layered client architecture** with st
 | Favourite country codes | Favourites slice + `favouritesStorage` | `AsyncStorage` or `MMKV` |
 | Search text & region chip | Local screen / hook state | Transient UI state |
 
-## 5. Related Documents
+## 5. Design System & UI Foundation
+
+- **Theme Tokens (`src/theme/`):** All colors, typography variants, spacing scale (including minimum `48 dp` touch target), border radii, and cross-platform shadows are centralized in `colors.ts`, `typography.ts`, `spacing.ts`, `radius.ts`, and `shadows.ts`, and exported together via `@/theme` (`ThemeProvider`, `useTheme`, and direct token exports).
+- **Reusable UI Primitives (`src/components/ui/`):** Domain-agnostic primitives (`AppScreen`, `AppCard`, `AppText`, `AppButton`, `AppInput`, `AppIcon`, `AppLoader`, `AppDivider`, `AppErrorState`, `AppEmptyState`) consume `@/theme` tokens directly and enforce accessible roles, labels, and minimum touch targets.
+- **Screen Consumption Rule:** Feature screens must compose `@/components/ui` primitives and `@/theme` tokens rather than duplicating raw hex colors, arbitrary spacing numbers, or inline typography definitions.
+
+## 6. Related Documents
 
 - Directory mapping: [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md)
 - API rules and error handling: [API_INTEGRATION.md](API_INTEGRATION.md)

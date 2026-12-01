@@ -15,17 +15,26 @@ pocket-passport/
 ├── docs/                          # Project planning, architecture, API, and QA documentation
 ├── src/
 │   ├── app/
-│   │   ├── AppProviders.tsx       # Redux Provider, SafeAreaProvider, NavigationContainer, theme
-│   │   └── RootNavigator.tsx      # Switches between AuthNavigator and MainTabNavigator
+│   │   ├── InitialScreen.tsx      # Temporary design-system showcase screen
+│   │   ├── AppProviders.tsx       # Future Redux Provider, SafeAreaProvider, NavigationContainer
+│   │   └── RootNavigator.tsx      # Future AuthNavigator vs MainTabNavigator switcher
 │   ├── api/
 │   │   ├── baseApi.ts             # RTK Query createApi configuration
 │   │   └── apiTags.ts             # Cache tag constants
-│   ├── components/                # Shared, domain-agnostic UI primitives
-│   │   ├── CountryCard/
-│   │   ├── EmptyState/
-│   │   ├── ErrorState/
-│   │   ├── LoadingState/
-│   │   └── SearchBar/
+│   ├── components/
+│   │   └── ui/                    # Reusable, domain-agnostic UI primitives
+│   │       ├── AppButton.tsx
+│   │       ├── AppCard.tsx
+│   │       ├── AppDivider.tsx
+│   │       ├── AppEmptyState.tsx
+│   │       ├── AppErrorState.tsx
+│   │       ├── AppIcon.tsx
+│   │       ├── AppInput.tsx
+│   │       ├── AppLoader.tsx
+│   │       ├── AppScreen.tsx
+│   │       ├── AppText.tsx
+│   │       └── index.ts
+│   ├── constants/                 # Shared application constants
 │   ├── features/
 │   │   ├── auth/
 │   │   │   ├── api/               # DummyJSON RTK Query endpoints
@@ -58,10 +67,14 @@ pocket-passport/
 │   ├── store/
 │   │   ├── index.ts               # Redux store setup
 │   │   └── hooks.ts               # Typed useAppDispatch & useAppSelector
-│   ├── theme/
+│   ├── hooks/                     # Shared custom hooks
+│   ├── theme/                     # Centralized design tokens & ThemeProvider
 │   │   ├── colors.ts
+│   │   ├── radius.ts
+│   │   ├── shadows.ts
 │   │   ├── spacing.ts
 │   │   ├── typography.ts
+│   │   ├── ThemeProvider.tsx
 │   │   └── index.ts
 │   ├── types/                     # Shared app-wide TypeScript types
 │   └── utils/                     # Pure generic utilities
@@ -78,4 +91,4 @@ pocket-passport/
 - **No Cross-Feature Tight Coupling:** Features communicate through Redux state, navigation params, or shared components in `src/components/`.
 - **Co-Located or Mirrored Tests:** Pure utility/validation/reducer tests live in `__tests__/` or alongside their modules (`*.test.ts`).
 
-> **Note:** Currently, `src/` contains placeholder directories only until Issue `#2` initializes the React Native TypeScript runtime.
+> **Note:** `src/theme/`, `src/components/ui/`, and `src/app/InitialScreen.tsx` are implemented (`#2`–`#3`). Remaining `src/` feature/store/navigation/service directories contain placeholders until their respective issues are implemented.
