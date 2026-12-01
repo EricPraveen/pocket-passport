@@ -5,7 +5,7 @@ Update statuses only after implementation and verification are actually complete
 
 **Status Key:** `Not Started` · `In Progress` · `Completed` · `Blocked`
 
-> **Current Status:** Documentation foundation (`#1`) and Expo TypeScript app initialization (`#2`) are complete. All feature implementation tasks below remain **Not Started**.
+> **Current Status:** Documentation (`#1`), Expo TypeScript initialization (`#2`), and theme/UI primitives (`#3`) are complete. All feature implementation tasks below remain **Not Started**.
 
 ---
 
@@ -29,9 +29,9 @@ Update statuses only after implementation and verification are actually complete
 
 | Task ID | Task Description | Status | Dependencies | GitHub Issue |
 |---|---|---|---|---|
-| `UI-01` | Define centralized theme tokens (`colors`, `spacing`, `typography`) in `src/theme/` | Not Started | `SETUP-01` | `#3` |
-| `UI-02` | Build reusable `LoadingState`, `ErrorState` (with retry), and `EmptyState` components using Feather icons | Not Started | `UI-01` | `#3` |
-| `UI-03` | Build reusable accessible button/input primitives enforcing $\ge 48\text{ dp}$ touch targets | Not Started | `UI-01` | `#3` |
+| `UI-01` | Define centralized theme tokens (`colors`, `typography`, `spacing`, `radius`, `shadows`, `ThemeProvider`) in `src/theme/` | Completed | `SETUP-01` | `#3` |
+| `UI-02` | Build reusable `AppLoader`, `AppErrorState` (with retry), and `AppEmptyState` components using Feather icons (`AppIcon`) | Completed | `UI-01` | `#3` |
+| `UI-03` | Build reusable accessible primitives (`AppButton`, `AppText`, `AppCard`, `AppInput`, `AppScreen`, `AppDivider`) enforcing $\ge 48\text{ dp}$ touch targets | Completed | `UI-01` | `#3` |
 
 ## Phase 3: Redux Toolkit and RTK Query Setup
 

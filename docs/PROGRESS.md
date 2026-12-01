@@ -2,6 +2,19 @@
 
 Keep entries chronological. Record only verified work, commands actually executed, and actual outcomes.
 
+## 2026-12-01 – Issue #3: Shared theme tokens and reusable UI primitives
+- Configured `@/*` import path alias (`./src/*`) in `tsconfig.json`.
+- Installed SDK 58-compatible `@expo/vector-icons` (`^15.0.2`) for typed Feather icons.
+- Created centralized theme tokens in `src/theme/` (`colors.ts`, `typography.ts`, `spacing.ts`, `radius.ts`, `shadows.ts`, `ThemeProvider.tsx`, `index.ts`).
+- Built reusable UI primitives in `src/components/ui/` (`AppIcon`, `AppText`, `AppButton`, `AppCard`, `AppInput`, `AppScreen`, `AppLoader`, `AppDivider`, `AppErrorState`, `AppEmptyState`, `index.ts`) enforcing $\ge 48\text{ dp}$ touch targets and accessibility roles/labels.
+- Updated `App.tsx` (with `ThemeProvider`) and `src/app/InitialScreen.tsx` to showcase the design tokens and UI primitives.
+- Updated `docs/ARCHITECTURE.md`, `docs/FOLDER_STRUCTURE.md`, `docs/DECISIONS.md` (`D-010`), and `TASKS.md` (`UI-01`–`UI-03` marked `Completed`).
+- **Validation Results:**
+  - `npm run typecheck` (`tsc --noEmit`): Passed (0 errors).
+  - `npm run lint` (`expo lint .`): Passed (0 errors).
+  - `npx expo start --port 8081 --non-interactive`: Metro started (`packager-status:running`) and bundled iOS JS (`HTTP 200`, 4,405,548 bytes), confirming `@/theme`, `@/components/ui`, and Feather icons resolve cleanly.
+  - **Platform Limitation:** Native iOS Simulator and Android Emulator UI runs were not executed locally because full Xcode and Android SDK are not installed on this machine.
+
 ## 2026-12-01 – Issue #2: Expo React Native TypeScript application initialized
 - Finalized Expo managed workflow decision (`D-006`) in `docs/DECISIONS.md`.
 - Initialized Expo SDK 58 (`expo ~58.1.0`), React Native `0.88.1`, and React `19.3.0` with `react-native-safe-area-context ~5.11.1`.

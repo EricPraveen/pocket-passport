@@ -1,14 +1,15 @@
 import React from 'react';
-import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { InitialScreen } from './src/app/InitialScreen';
+import { InitialScreen } from '@/app/InitialScreen';
+import { ThemeProvider } from '@/theme';
 
 export default function App(): React.JSX.Element {
   return (
     <SafeAreaProvider>
-      <InitialScreen />
-      <StatusBar style="dark" />
+      <ThemeProvider>
+        <InitialScreen />
+      </ThemeProvider>
     </SafeAreaProvider>
   );
 }

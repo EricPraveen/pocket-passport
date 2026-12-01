@@ -68,3 +68,14 @@ This log documents key technical decisions, rationale, alternatives considered, 
 - **Status:** Pending Confirmation (Issue `#8` / `#9`)
 - **Context:** Both are explicitly permitted by the assignment for Login and Register validation.
 - **Action Required:** Choose the cleanest TypeScript-compatible approach when building auth forms.
+
+### D-010 – Design Tokens, UI Primitives & Icon Library (`@expo/vector-icons`)
+- **Status:** Accepted (Issue `#3`)
+- **Context:** Pocket Passport requires centralized theme tokens, Feather icons, responsive layouts, and $\ge 48\text{ dp}$ touch targets without introducing a heavy third-party UI kit.
+- **Decision:**
+  - **Color Palette:** Semantic light palette anchored on travel blue (`#2563EB` / `#1D4ED8`), `#F8FAFC` background, `#FFFFFF` surfaces, `#0F172A` / `#64748B` text hierarchy, and `#16A34A` / `#D97706` / `#DC2626` semantic status colors.
+  - **Typography & Spacing:** Typed `typography` variants (`largeHeading` through `caption`/`button`), 4px-based `spacing` scale (`xs`–`2xl` plus `touchTargetMin: 48`), `radius`, and cross-platform `shadows` exposed via `@/theme` (`tsconfig.json` `@/*` alias) and `ThemeProvider`.
+  - **UI Primitives (`src/components/ui/`):** Small, typed primitives (`AppScreen`, `AppCard`, `AppText`, `AppButton`, `AppInput`, `AppIcon`, `AppLoader`, `AppDivider`, `AppErrorState`, `AppEmptyState`) built directly on React Native `StyleSheet` and `react-native-safe-area-context`.
+  - **Icons:** `@expo/vector-icons` (`^15.0.2`) using `Feather` wrapped by `AppIcon` with strict `React.ComponentProps<typeof Feather>['name']` typing.
+- **Alternatives Considered:** Installing a third-party UI library (e.g., React Native Paper / Tamagui) or standalone `react-native-vector-icons`.
+- **Consequence:** Zero extra styling dependencies, full TypeScript safety for icon names, and consistent accessible touch targets across all upcoming feature screens.
