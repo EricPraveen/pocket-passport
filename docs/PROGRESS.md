@@ -2,6 +2,19 @@
 
 Keep entries chronological. Record only verified work, commands actually executed, and actual outcomes.
 
+## 2026-12-01 – Issue #8: Validated Login screen implemented
+- Extended `AppInput` (`src/components/ui/AppInput.tsx`) with optional `inputRef` (`React.Ref<React.ComponentRef<typeof TextInput>>`) for keyboard next-field focus.
+- Created decoupled pure login validation in `src/features/auth/validation/loginValidation.ts` (`validateLoginUsername`, `validateLoginPassword`, `validateLoginForm`) without mutating credentials.
+- Built responsive, keyboard-aware `LoginScreen` (`src/features/auth/screens/LoginScreen.tsx`) reusing `AppScreen`, `AppCard`, `AppInput`, `AppButton`, `AppText`, `AppIcon`, `AppDivider`, and `@/theme`.
+- Integrated with `useAuth()` (`login`, `isLoggingIn`, `error`, `restorationErrorType`, `restoreSession`, `clearError`), password visibility toggle (`eye`/`eye-off`), and typed navigation to `Register`.
+- Added 13 Jest tests across `__tests__/loginValidation.test.ts` (5 tests) and `__tests__/loginScreen.test.ts` (8 tests).
+- Updated `docs/ARCHITECTURE.md`, `docs/FOLDER_STRUCTURE.md`, `docs/TEST_PLAN.md`, `TASKS.md` (`AUTH-03` marked `Completed`), and `README.md`.
+- **Validation Results:**
+  - `npm test -- --ci`: Passed (5 suites, 36/36 tests passed).
+  - `npm run typecheck` (`tsc --noEmit`): Passed (0 errors).
+  - `npm run lint` (`expo lint .`) & `npx eslint __tests__/*.ts`: Passed (0 errors).
+  - **Limitation:** Unit/UI tests mock `useAuth()`; live DummyJSON login and interactive mobile keyboard testing on physical iOS/Android hardware were not executed in this environment.
+
 ## 2026-12-01 – Issue #7: DummyJSON authentication & session restoration integrated
 - Verified live DummyJSON auth documentation (`POST /auth/login`, `GET /auth/me`, `accessToken`/`refreshToken` fields).
 - Created typed DummyJSON and `AuthenticatedUser` / `AuthState` models in `src/features/auth/types/auth.types.ts` (zero tokens in Redux state).

@@ -5,7 +5,7 @@ Update statuses only after implementation and verification are actually complete
 
 **Status Key:** `Not Started` · `In Progress` · `Completed` · `Blocked`
 
-> **Current Status:** Documentation (`#1`), Expo TypeScript setup (`#2`), theme/UI (`#3`), Redux/RTK Query (`#4`), navigation (`#5`), secure token storage (`#6`), and DummyJSON auth/session restoration (`#7`) are complete. Login/Register form UI, Country API, Favourites, and Smart Search remain **Not Started**.
+> **Current Status:** Documentation (`#1`), Expo TypeScript setup (`#2`), theme/UI (`#3`), Redux/RTK Query (`#4`), navigation (`#5`), secure token storage (`#6`), DummyJSON auth/session restoration (`#7`), and validated Login screen (`#8`) are complete. Registration, Country API, Favourites, and Smart Search remain **Not Started**.
 
 ---
 
@@ -47,7 +47,7 @@ Update statuses only after implementation and verification are actually complete
 | `NAV-01` | Create typed navigation (`AuthStack`, `MainStack`, `BottomTabNavigator`, `HomeStack`, `RootNavigator`) and placeholder screens | Completed | `UI-01`, `STATE-01` | `#5` |
 | `AUTH-01` | Implement platform-secure token storage adapter (`src/services/storage/`) via Expo SecureStore with unit tests | Completed | `SETUP-01` | `#6` |
 | `AUTH-02` | Integrate DummyJSON login/me endpoints, `authSlice`, `authSession` startup restoration, `useAuth`, and logout cleanup | Completed | `STATE-02`, `NAV-01`, `AUTH-01` | `#7` |
-| `AUTH-03` | Build Login screen with form validation, field errors, and authenticated user display in header/profile | Not Started | `UI-03`, `AUTH-02` | `#8` |
+| `AUTH-03` | Build Login screen (`LoginScreen.tsx`, `loginValidation.ts`) with form validation, password toggle, loading/error states, and `Register` link | Completed | `UI-03`, `AUTH-02` | `#8` |
 | `AUTH-04` | Build Register screen with validation and simulated registration (`POST /users/add`) redirecting to Login | Not Started | `UI-03`, `AUTH-02` | `#9` |
 
 ## Phase 5: Country Discovery and API Integration

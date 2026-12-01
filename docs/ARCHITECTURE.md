@@ -104,7 +104,13 @@ Pocket Passport follows a **feature-based, layered client architecture** with st
 - **Security & Error Boundary:** Rejects empty/whitespace tokens, wraps storage failures in `SecureStorageError` without exposing token values or raw credentials, and never logs tokens. Future authentication modules (`Issue #7`) will invoke `secureTokenStorage` instead of importing `expo-secure-store` directly.
 - **Strict Separation from Ordinary Persistence:** Auth tokens must never use `AsyncStorage` or `MMKV`; ordinary non-sensitive app persistence (e.g., favourites) stays strictly separate.
 
-## 9. Related Documents
+## 9. Login Screen & Auth Hook Integration
+
+- **Login Screen (`src/features/auth/screens/LoginScreen.tsx`):** Composes `@/components/ui` primitives (`AppScreen`, `AppCard`, `AppInput`, `AppButton`, `AppText`, `AppIcon`, `AppDivider`) and `@/theme` tokens inside a keyboard-aware scrollable layout.
+- **Form Validation (`src/features/auth/validation/loginValidation.ts`):** Pure validation helpers check required username (non-empty/non-whitespace) and non-empty password without mutating or trimming user credentials before submission.
+- **Session & Navigation Coupling:** `LoginScreen` interacts solely with `useAuth()` (`login`, `isLoggingIn`, `error`, `restorationErrorType`, `restoreSession`, `clearError`) and never touches DummyJSON, Redux internals, or `SecureStore` directly. On successful login, `authSlice` transitions to `authenticated` and `RootNavigator` automatically switches to `MainStack`.
+
+## 10. Related Documents
 
 - Directory mapping: [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md)
 - API rules and error handling: [API_INTEGRATION.md](API_INTEGRATION.md)
