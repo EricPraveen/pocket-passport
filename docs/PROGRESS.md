@@ -2,6 +2,20 @@
 
 Keep entries chronological. Record only verified work, commands actually executed, and actual outcomes.
 
+## 2026-12-02 – Issue #12: Country Details screen fetched by country code implemented
+- Verified live REST Countries v5 payload keys (`assets`, `coordinates`, `links`) against official docs (`coatOfArms` is absent in the default v5 object schema).
+- Extended `AppScreen` (`src/components/ui/AppScreen.tsx`) with optional `refreshControl` support for scrollable screens without altering existing screens.
+- Extended `CountryDetails` (`country.types.ts`) and `mapRestCountryToDetails` (`countryMappers.ts`) with optional `coatOfArmsUrl` and `coordinates` extraction, plus pure detail formatters and error classification in `src/features/countries/utils/countryDetailsUtils.ts`.
+- Created `DetailInfoRow` (`src/features/countries/components/DetailInfoRow.tsx`) and implemented `CountryDetailsScreen` (`src/features/countries/screens/CountryDetailsScreen.tsx`) consuming `useGetCountryByCodeQuery(route.params.countryCode)`, rendering Country Header (flag + URL-keyed fallback), Overview, Languages, Currencies, Time Zones, Geography & Maps (using `Linking` only with API-returned URLs), Coat of Arms (with fallback when unavailable), `AppLoader`, differentiated not-found (`404`) vs. network error states with retry, `RefreshControl` pull-to-refresh, and `navigation.goBack()`.
+- Added 13 Jest tests across `__tests__/countryDetailsUtils.test.ts` (5 tests) and `__tests__/countryDetailsScreen.test.ts` (7 tests) plus coat-of-arms/coordinates coverage in `__tests__/countryMappers.test.ts` (1 added test).
+- Updated `docs/ARCHITECTURE.md`, `docs/API_INTEGRATION.md`, `docs/FOLDER_STRUCTURE.md`, `docs/TEST_PLAN.md`, `TASKS.md` (`CTRY-03` marked `Completed`), `AI_USAGE.md`, and `README.md`.
+- **Validation Results:**
+  - `npm test -- --ci`: Passed (15 suites, 93/93 tests passed).
+  - `npm run typecheck` (`tsc --noEmit`): Passed (0 errors).
+  - `npm run lint` (`expo lint .`) & `npx eslint __tests__/*.ts`: Passed (0 errors).
+  - `npx expo export --platform ios`: Bundled `index.ts` (938 modules) cleanly.
+  - **Limitation:** Jest tests mock `useGetCountryByCodeQuery` and `Linking`; live device scrolling and live REST Countries v5 requests require running Expo with a local `.env` API key.
+
 ## 2026-12-01 – Issue #11: Home country discovery list implemented
 - Implemented pure list/display utilities in `src/features/countries/utils/countryListUtils.ts` (`sortCountriesAlphabetically`, `filterCountriesByName`, `formatPopulation`, `getCountryDisplayCapital`, `getCountryDisplayRegion`, `resolveCountryFlagImageUrl`).
 - Created isolated controlled search bar component `CountrySearchBar` (`src/features/countries/components/CountrySearchBar.tsx`) built on `AppInput` (`Search countries...`, Feather `search` leading icon, `x` clear action), structured cleanly for Issue `#14` extension.

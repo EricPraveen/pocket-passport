@@ -1,6 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
 import React from 'react';
 import {
+  type RefreshControlProps,
   ScrollView,
   StyleSheet,
   View,
@@ -18,6 +19,7 @@ export interface AppScreenProps {
   edges?: readonly Edge[];
   backgroundColor?: string;
   statusBarStyle?: 'auto' | 'dark' | 'light' | 'inverted';
+  refreshControl?: React.ReactElement<RefreshControlProps>;
   style?: StyleProp<ViewStyle>;
   contentContainerStyle?: StyleProp<ViewStyle>;
 }
@@ -29,6 +31,7 @@ export function AppScreen({
   edges = ['top', 'bottom', 'left', 'right'],
   backgroundColor = colors.background,
   statusBarStyle = 'dark',
+  refreshControl,
   style,
   contentContainerStyle,
 }: AppScreenProps): React.JSX.Element {
@@ -50,6 +53,7 @@ export function AppScreen({
           ]}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
+          refreshControl={refreshControl}
         >
           {children}
         </ScrollView>
