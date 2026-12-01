@@ -2,6 +2,20 @@
 
 Keep entries chronological. Record only verified work, commands actually executed, and actual outcomes.
 
+## 2026-12-01 – Issue #4: Redux Toolkit store and RTK Query base API configured
+- Installed `@reduxjs/toolkit` (`^2.16.0`) and `react-redux` (`^9.3.1`) via `npx expo install`.
+- Created shared RTK Query `baseApi` in `src/services/api/baseApi.ts` with `fetchBaseQuery({ baseUrl: '' })` wrapper and `API_TAG_TYPES` (`Auth`, `Countries`, `CountryDetails`) supporting multi-origin `injectEndpoints`.
+- Configured Redux store in `src/store/index.ts` registering `baseApi.reducer` and `baseApi.middleware`, plus typed `RootState`, `AppDispatch`, and `AppStore`.
+- Added React Redux `.withTypes()` hooks (`useAppDispatch`, `useAppSelector`, `useAppStore`) in `src/store/hooks.ts`.
+- Created `ReduxProvider` (`src/app/providers/ReduxProvider.tsx`) and integrated it at the root in `App.tsx`.
+- Added temporary `devVerificationSlice` and wired `InitialScreen.tsx` to verify `useAppSelector`, `useAppDispatch`, and RTK Query `'api'` reducer registration.
+- Updated `docs/ARCHITECTURE.md`, `docs/FOLDER_STRUCTURE.md`, `docs/DECISIONS.md` (`D-002`), and `TASKS.md` (`STATE-01`–`STATE-02` marked `Completed`).
+- **Validation Results:**
+  - `npm run typecheck` (`tsc --noEmit`): Passed (0 errors).
+  - `npm run lint` (`expo lint .`): Passed (0 errors).
+  - `npx expo start --port 8081 --non-interactive`: Metro started and compiled iOS JS bundle (`HTTP 200`).
+  - **Scope Note:** No DummyJSON or REST Countries endpoints or network requests were implemented in this issue.
+
 ## 2026-12-01 – Issue #3: Shared theme tokens and reusable UI primitives
 - Configured `@/*` import path alias (`./src/*`) in `tsconfig.json`.
 - Installed SDK 58-compatible `@expo/vector-icons` (`^15.0.2`) for typed Feather icons.

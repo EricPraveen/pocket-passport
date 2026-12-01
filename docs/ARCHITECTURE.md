@@ -33,7 +33,7 @@ Pocket Passport follows a **feature-based, layered client architecture** with st
 ## 2. Core Architectural Principles
 
 1. **Decoupled Layers:** Screen components compose UI and call feature hooks; raw `fetch` calls and storage SDK imports never appear inside screen components.
-2. **RTK Query for Remote State:** Server responses, loading flags, error states, and caching live in RTK Query (`src/api/` and feature `api/` slices).
+2. **RTK Query for Remote State:** Server responses, loading flags, error states, and caching live in RTK Query (`src/services/api/baseApi.ts`, extended by future feature APIs via `injectEndpoints`).
 3. **Redux Slices for Client State:** Client-owned state (authenticated session metadata, favourite country codes, optional theme preference) lives in typed Redux slices.
 4. **Strict Storage Isolation:**
    - Sensitive credentials (auth token) go exclusively through `src/services/secureTokenStorage.ts` (Keychain/Keystore).
@@ -76,7 +76,14 @@ Pocket Passport follows a **feature-based, layered client architecture** with st
 - **Reusable UI Primitives (`src/components/ui/`):** Domain-agnostic primitives (`AppScreen`, `AppCard`, `AppText`, `AppButton`, `AppInput`, `AppIcon`, `AppLoader`, `AppDivider`, `AppErrorState`, `AppEmptyState`) consume `@/theme` tokens directly and enforce accessible roles, labels, and minimum touch targets.
 - **Screen Consumption Rule:** Feature screens must compose `@/components/ui` primitives and `@/theme` tokens rather than duplicating raw hex colors, arbitrary spacing numbers, or inline typography definitions.
 
-## 6. Related Documents
+## 6. State Management & RTK Query Architecture
+
+- **Store Organization (`src/store/`):** `src/store/index.ts` configures the single Redux store with `combineReducers` (registering `baseApi.reducer` under `baseApi.reducerPath` = `'api'`), attaches `baseApi.middleware` while preserving Redux Toolkit's default middleware, and exports `RootState`, `AppDispatch`, and `AppStore`.
+- **Typed Hooks (`src/store/hooks.ts`):** Exports `useAppDispatch`, `useAppSelector`, and `useAppStore` using React Redux 9's `.withTypes<...>()` API so components never duplicate store type annotations.
+- **Root Provider (`src/app/providers/ReduxProvider.tsx`):** Wraps the React Native root in `App.tsx` with `react-redux`'s `Provider`.
+- **Shared Base API & Multi-Origin Extension (`src/services/api/baseApi.ts`):** Uses `createApi` with a `fetchBaseQuery({ baseUrl: '' })` wrapper and shared `tagTypes` (`Auth`, `Countries`, `CountryDetails`). Future feature APIs (`authApi.ts` for DummyJSON and `countriesApi.ts` for REST Countries) will call `baseApi.injectEndpoints(...)` with their own verified service URLs so multiple external API origins share one Redux cache without coupling unrelated base URLs.
+
+## 7. Related Documents
 
 - Directory mapping: [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md)
 - API rules and error handling: [API_INTEGRATION.md](API_INTEGRATION.md)

@@ -11,11 +11,25 @@ import {
   AppScreen,
   AppText,
 } from '@/components/ui';
+import { baseApi } from '@/services/api/baseApi';
+import {
+  incrementVerificationDispatch,
+  resetVerificationDispatch,
+} from '@/store/devVerificationSlice';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { colors, radius, spacing } from '@/theme';
 
 export function InitialScreen(): React.JSX.Element {
   const [sampleText, setSampleText] = useState('');
   const [showErrorPreview, setShowErrorPreview] = useState(false);
+
+  const dispatch = useAppDispatch();
+  const dispatchCount = useAppSelector(
+    (state) => state.devVerification.dispatchCount,
+  );
+  const isApiRegistered = useAppSelector((state) =>
+    Boolean(state[baseApi.reducerPath]),
+  );
 
   return (
     <AppScreen scrollable contentContainerStyle={styles.screenContent}>
@@ -28,9 +42,37 @@ export function InitialScreen(): React.JSX.Element {
             <AppText variant="heading">Pocket Passport</AppText>
           </View>
           <AppText variant="body" color={colors.textSecondary}>
-            Shared theme tokens and reusable UI primitives showcase.
+            Shared theme tokens, reusable UI primitives, and Redux foundation.
           </AppText>
         </View>
+
+        <AppCard style={styles.card}>
+          <AppText variant="subtitle" color={colors.textPrimary}>
+            Redux & RTK Query Status
+          </AppText>
+          <AppText variant="body" color={colors.textSecondary}>
+            RTK Query reducer ({baseApi.reducerPath}):{' '}
+            {isApiRegistered ? 'Registered' : 'Not registered'}
+          </AppText>
+          <AppText variant="body" color={colors.textSecondary}>
+            Verified dispatches: {dispatchCount}
+          </AppText>
+          <View style={styles.buttonGroup}>
+            <AppButton
+              title="Verify Redux Dispatch"
+              variant="primary"
+              leadingIcon="check-circle"
+              onPress={() => dispatch(incrementVerificationDispatch())}
+            />
+            <AppButton
+              title="Reset Dispatch Count"
+              variant="outline"
+              leadingIcon="rotate-ccw"
+              disabled={dispatchCount === 0}
+              onPress={() => dispatch(resetVerificationDispatch())}
+            />
+          </View>
+        </AppCard>
 
         <AppCard style={styles.card}>
           <AppText variant="subtitle" color={colors.textPrimary}>
