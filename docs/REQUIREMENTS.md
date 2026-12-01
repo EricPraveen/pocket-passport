@@ -1,33 +1,56 @@
-# Requirements Traceability
+# Requirements Specification & Traceability
 
-| ID | Requirement | Source | Planned implementation | Verification |
-|---|---|---|---|---|
-| R01 | React Native discovery app | Assignment objective | React Native app | App builds and runs |
-| R02 | Sign in | Core requirement | DummyJSON login | Successful/failed login tests |
-| R03 | Registration with validation | Core requirement | Validated form; simulated DummyJSON registration | Validation tests |
-| R04 | Secure auth token storage | Core requirement | Keychain/Keystore | Inspect storage implementation; no token in AsyncStorage/MMKV |
-| R05 | Separate auth flow | Navigation | Typed auth navigator | Manual navigation test |
-| R06 | Bottom tabs: Home and Favourites | Navigation | Bottom tab navigator | Manual navigation test |
-| R07 | Home → Details stack | Navigation | Typed stack | Details receives ID/code only |
-| R08 | Country list from public API | Home screen | Country API endpoint | API integration test/manual check |
-| R09 | Loading, error/retry, empty states | Home screen | Reusable state components | Test each state |
-| R10 | Details fetches its own data by ID | Details screen | Country detail endpoint | Verify route params and request |
-| R11 | Favourite toggle in Details | Details screen | Favourite state | Add/remove test |
-| R12 | Redux Toolkit async state management | State management | RTK Query preferred | README decision and tests |
-| R13 | Favourites persist across restarts | Favourites | AsyncStorage/MMKV | Restart persistence test |
-| R14 | Theme tokens and Feather icons | Styling | Theme + Feather | UI review |
-| R15 | Responsive and touch targets ≥48 dp | Styling | Responsive layouts | Device review |
-| R16 | TypeScript throughout | Code quality | TypeScript | `tsc --noEmit` |
-| R17 | Feature-based structure | Code quality | `src/features/*` | Structure review |
-| R18 | ESLint no errors | Code quality | ESLint | lint command |
-| R19 | At least 3 meaningful tests | Testing | Jest and/or Maestro | Test report |
-| R20 | Debounced search | Twist for index 234163 | Debounce utility/hook | Unit test: no early filtering/request |
-| R21 | Filter chips | Twist | Region chips | UI/logic test |
-| R22 | Empty state when no matches | Twist | Empty-state component | UI test/manual check |
-| R23 | README and AI_USAGE | Deliverables | Root Markdown files | Submission review |
-| R24 | Demo video ≤3 min | Deliverables | Narrated demo | Duration and content review |
+This document tracks mandatory assignment requirements, non-functional constraints, and optional bonus work for **Pocket Passport** (IN3210 Assignment 2, Index `234163`).
 
-## Assignment mapping
-- Index: `234163`
-- Last digit `3`: Travel & Countries
-- Second-last digit `6`: Smart Search
+## 1. Assignment Identity Mapping
+
+- **Last digit (`3`):** Travel & Countries domain (REST Countries API)
+- **Second-last digit (`6`):** Smart Search twist (debounced search + filter chips + clear empty state)
+
+---
+
+## 2. Functional Requirements (Mandatory)
+
+| ID | Category | Requirement | Planned Verification |
+|---|---|---|---|
+| `FR-01` | Authentication | User login via DummyJSON with form input validation and clear field-level errors | Validation unit tests + manual login flow |
+| `FR-02` | Authentication | Registration screen with validation; simulated via DummyJSON `POST /users/add`, redirecting to Login | Validation unit tests + manual registration flow |
+| `FR-03` | Authentication | Display authenticated user's name in header or profile; support logout clearing session | Manual session & logout verification |
+| `FR-04` | Security | Persist auth tokens strictly in platform-secure Keychain/Keystore storage (e.g., Expo SecureStore); never `AsyncStorage` or `MMKV` | Code inspection + restart session check |
+| `FR-05` | Navigation | Separate unauthenticated (`Auth`) and authenticated (`Main`) navigation flows using React Navigation | Manual navigation flow test |
+| `FR-06` | Navigation | Bottom tab navigator with at least **Home** and **Favourites** tabs | Manual tab navigation check |
+| `FR-07` | Navigation | **Home → Details** stack with strictly typed route parameters; Details receives country ID/code only | TypeScript check (`tsc --noEmit`) + route param review |
+| `FR-08` | Discovery | Home screen fetches country summary items from REST Countries API and displays cards (flag/image, name, capital/region) | API integration + UI inspection |
+| `FR-09` | Discovery | Explicit `loading`, `error` (with retry button), and `empty` states on data-driven views | State simulation / offline retry test |
+| `FR-10` | Details | Country Details screen loads its own full country data by identifier/code and handles missing optional fields safely | Network inspection + edge-case country test |
+| `FR-11` | Favourites | Add/remove favourite countries from both the country list and Details screen; view saved items on the Favourites tab | Reducer tests + UI sync verification |
+| `FR-12` | Favourites | Persist favourites locally across app restarts (`AsyncStorage` or `MMKV`) without duplicate entries | Storage unit tests + app restart test |
+| `FR-13` | Smart Search | Debounced text search so filtering/API calls do not execute on every keystroke | Debounce unit test + UI verification |
+| `FR-14` | Smart Search | Region filter chips combined accurately with text search, plus a clear empty state and reset control when no matches exist | Filter unit tests + empty-state check |
+
+---
+
+## 3. Non-Functional Requirements (Mandatory)
+
+| ID | Category | Requirement | Planned Verification |
+|---|---|---|---|
+| `NFR-01` | State Management | Redux Toolkit with RTK Query (or documented Redux async alternative) managing server state and caching | Store code review + `README.md` explanation |
+| `NFR-02` | Type Safety | Strict TypeScript across application and test files | `tsc --noEmit` with zero errors |
+| `NFR-03` | Code Quality | Feature-based folder structure (`src/features/*`) and ESLint passing with zero errors | `npm run lint` + directory inspection |
+| `NFR-04` | UI & Design | Centralized theme tokens (`colors`, `spacing`, `typography`) and consistent **Feather** icons throughout | Theme & UI audit |
+| `NFR-05` | Accessibility | Responsive layout across screen sizes with minimum touch target size of **48 dp / 44 pt** | Component style audit + device check |
+| `NFR-06` | Testing | At least **three meaningful automated tests** using Jest (and/or Maestro) | Jest / Maestro test execution |
+| `NFR-07` | Deliverables | Public GitHub repo with feature-based commits, complete `README.md`, `AI_USAGE.md`, screenshots, and narrated demo video ($\le 3$ min) | Pre-submission review via [ASSIGNMENT_CHECKLIST.md](ASSIGNMENT_CHECKLIST.md) |
+
+---
+
+## 4. Optional Bonus Features *(Not Mandatory)*
+
+Up to **+5 bonus marks** (choose at most one **after** all mandatory requirements are verified):
+- Remembered dark mode toggle persisted across app restarts (Issue `#16`).
+- Smooth Reanimated interaction (e.g., animated favourite button or swipe-to-remove).
+- Component tests with React Native Testing Library beyond the three required tests.
+
+## 5. Explicitly Out of Scope
+
+- Custom backend server (e.g., Spring Boot), PostgreSQL database, cloud sync, community reviews/likes, social feeds, or booking/payment features.

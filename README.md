@@ -2,117 +2,112 @@
 
 **Your world, in your pocket.**
 
-Pocket Passport is a React Native country-discovery app for IN3210 Mobile Applications Development – Assignment 2. It lets users sign in, explore countries from a public API, inspect country details, and save favourites. The assigned twist is **Smart Search**.
+Pocket Passport is a cross-platform React Native mobile discovery app built for **IN3210 – Mobile Applications Development (Assignment 2)**. It enables users to authenticate securely, browse countries from a public API, inspect detailed country profiles, save personal favourites across sessions, and filter destinations efficiently with **Smart Search**.
 
-> **Important:** This repository is a project scaffold and planning workspace. It is not a completed assignment. Implement and test each task before marking it complete.
+> **Current Development Status:** **Documentation and planning phase only.** The React Native/Expo runtime has not been initialized yet, and no application screens, state logic, or API integrations have been implemented.
 
-## Assignment identity
+---
 
-- Module: IN3210 – Mobile Applications Development
-- Assessment: Assignment 2 – Build Your Own Discovery App
-- Index number: `234163`
-- Last digit: `3` → **Travel & Countries** domain
-- Second-last digit: `6` → **Smart search** twist
-- App name: **Pocket Passport**
-- Suggested repository: `pocket-passport`
-- Deadline stated in the assignment PDF: **13 December 2026, 11:59 PM**
+## Problem Statement & Purpose
 
-## Required behaviour
+Travellers, students, and geography enthusiasts often need a lightweight mobile companion to explore essential country information—such as capitals, regions, populations, currencies, and languages—and keep a personal shortlist of destinations without bloated travel-booking workflows. Pocket Passport provides a focused, responsive country-discovery experience backed by clean client-side state management, secure credential handling, and fast local search filtering.
 
-1. Register and log in using DummyJSON. Registration may be simulated with `POST /users/add`, followed by login.
-2. Validate authentication form inputs.
-3. Store the authentication token securely with Keychain/Keystore. **Do not store auth tokens in AsyncStorage or MMKV.**
-4. Use React Navigation (or Expo Router) with a separate auth flow, bottom tabs (at least Home and Favourites), and a Home → Details stack. Type route params.
-5. Browse country items from a public API.
-6. Country Details receives a country ID/code, fetches its own data, and supports a favourite toggle.
-7. Use Redux Toolkit with RTK Query, thunks, or Redux-Saga for asynchronous logic. Explain the choice in README.
-8. Persist favourites across app restarts using AsyncStorage or MMKV.
-9. Implement the assigned Smart Search twist:
-   - Debounced search: do not filter/call the API on every keystroke.
-   - Filter chips.
-   - Clear empty state when there are no matches.
-10. Use TypeScript throughout, a feature-based structure, Feather icons, theme tokens, and responsive touch targets (at least 48 dp).
-11. ESLint must pass with no errors.
-12. Include at least three meaningful Jest unit tests and/or Maestro E2E tests.
-13. Include `AI_USAGE.md`, screenshots, architecture overview, setup instructions, Key decisions, and a narrated demo video no longer than three minutes.
+## Assignment Identity
 
-## Proposed implementation stack
+- **Module:** IN3210 – Mobile Applications Development
+- **Assessment:** Assignment 2 – Build Your Own Discovery App
+- **Index Number:** `234163`
+  - **Last digit (`3`):** **Travel & Countries** domain
+  - **Second-last digit (`6`):** **Smart Search** twist
+- **Deadline:** 13 December 2026, 11:59 PM
 
-- React Native + TypeScript
-- Expo is permitted by the assignment; React Native CLI is also permitted. Confirm the selected workflow and native-module compatibility before installing packages.
-- React Navigation
-- Redux Toolkit + RTK Query
-- DummyJSON authentication
-- REST Countries public API for country data
-- `react-native-keychain` (or a compatible Expo-supported secure-storage solution) for secure token storage
-- AsyncStorage or MMKV for non-sensitive persisted favourites
-- Feather icons
-- Jest; optionally Maestro
+---
 
-The assignment permits Expo or React Native CLI. This scaffold does not force either choice. See `docs/DECISIONS.md`.
+## Core Assignment Features (Planned)
 
-## Important architecture boundary
+1. **Authentication & Validation**
+   - Login and simulated registration (`POST /users/add`) integrated with DummyJSON.
+   - Client-side form validation with field-level feedback.
+   - Secure auth token persistence using platform-secure Keychain/Keystore storage (never `AsyncStorage` or `MMKV`).
+   - Authenticated user identity shown in the header/profile and clean session logout.
+2. **Typed Navigation**
+   - React Navigation separating unauthenticated (`Auth`) and authenticated (`Main`) flows.
+   - Bottom tabs including **Home** and **Favourites** (at minimum).
+   - **Home → Details** stack passing only a typed country identifier/code.
+3. **Country Discovery & Details**
+   - Country list cards displaying flag, common name, capital, and region.
+   - Explicit loading, error-with-retry, and empty states.
+   - Country Details screen fetching its own country data by country code and handling optional fields gracefully.
+4. **Favourites & Local Persistence**
+   - Add/remove favourite countries from both the country list and Details screen.
+   - Dedicated Favourites tab persisted across app restarts via `AsyncStorage` or `MMKV`.
+5. **Smart Search (Assigned Twist)**
+   - Debounced search input (preventing filtering or API requests on every keystroke).
+   - Region filter chips combined cleanly with text search.
+   - Clear empty state and reset control when no countries match.
+6. **UI, Quality & Testing**
+   - TypeScript throughout, feature-based architecture, centralized theme tokens, Feather icons, and responsive touch targets ($\ge 48\text{ dp}$ / $44\text{ pt}$).
+   - Zero ESLint errors and at least three meaningful automated tests (Jest and/or Maestro).
 
-**No custom application backend is required for the assignment phase.** The app consumes DummyJSON and the country API directly through a dedicated API/data layer. Local persistence is used for favourites. Do not add a Spring Boot server or PostgreSQL database to the required scope.
+---
 
-A future Spring Boot + PostgreSQL backend may be considered after the assignment is complete for cloud-synchronised trips, reviews, reactions, and multi-device accounts. Those are optional future extensions, not assignment requirements.
+## Planned Technology Stack
 
-## Folder guide
+| Layer | Planned Technology | Purpose / Notes |
+|---|---|---|
+| Mobile Framework | React Native with **Expo** (preferred) | Cross-platform UI and managed native tooling; see [DECISIONS.md](docs/DECISIONS.md) |
+| Language | TypeScript | Strict static typing across screens, API models, state, and navigation |
+| State & API | Redux Toolkit + RTK Query | Centralized async request lifecycle, caching, and client state |
+| Navigation | React Navigation | Typed Auth stack, Bottom Tabs, and Home → Details stack |
+| Authentication API | DummyJSON Auth API | Login and simulated registration (`POST /users/add`) |
+| Country Data API | REST Countries API | Public country summary and detail data |
+| Secure Token Storage | Expo SecureStore (`Keychain` / `Keystore`) | Encrypted storage strictly for authentication tokens |
+| Favourites Persistence | `AsyncStorage` or `MMKV` | Non-sensitive local persistence for favourite country codes |
+| Icons & Styling | Feather Icons + Centralized Theme Tokens | Consistent colours, spacing, and typography |
+| Testing & Quality | Jest (and optionally Maestro), ESLint | Unit/integration testing and static code checks |
 
-```text
-src/
-  app/             app providers and root composition
-  api/             RTK Query base API and API configuration
-  features/
-    auth/          login, registration, session handling
-    countries/     country list, country details, search and filters
-    favourites/    saved country management and persistence
-  navigation/      typed navigators and route definitions
-  components/      reusable UI components
-  hooks/           shared hooks
-  store/           Redux store and typed hooks
-  services/        secure token and local persistence adapters
-  theme/           colours, spacing, typography
-  types/           shared domain and API types
-  utils/           pure utility functions
-```
+> **Scope Boundary:** No custom backend server (e.g., Spring Boot or PostgreSQL) is required or included for the assignment phase.
 
-See `docs/ARCHITECTURE.md` and `docs/FOLDER_STRUCTURE.md`.
+---
 
-## Project status
+## External APIs
 
-Track work in `TASKS.md`. Record significant technical decisions in `docs/DECISIONS.md`. Keep `AI_USAGE.md` accurate. Never mark a task complete just because an agent generated code; run the relevant checks and inspect the result.
+- **DummyJSON (`https://dummyjson.com/docs/auth`):** Provides demo authentication and simulated user registration. Used strictly as the assignment auth provider; tokens are stored in platform-secure storage.
+- **REST Countries (`https://restcountries.com/`):** Public REST API providing country flags, names, capitals, regions, populations, currencies, languages, and borders.
 
-## Getting started
+See [docs/API_INTEGRATION.md](docs/API_INTEGRATION.md) for integration boundaries and verification guidelines.
 
-This scaffold intentionally does not include a generated Expo/React Native native project or installed dependencies. First complete the setup decisions in `docs/ROADMAP.md`, then initialise the chosen React Native workflow and merge its generated files into this structure.
+---
 
-Suggested initial repository setup:
+## Project Documentation
 
-```bash
-git init
-git add .
-git commit -m "chore: add Pocket Passport project plan and scaffold"
-```
+| Document | Description |
+|---|---|
+| [AGENTS.md](AGENTS.md) | Coding standards, architecture guardrails, and workflow rules for AI agents and developers |
+| [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) | Full product context, user flows, functional/non-functional requirements, and scope boundaries |
+| [TASKS.md](TASKS.md) | Phase-by-phase implementation tracker mapped to GitHub issues |
+| [AI_USAGE.md](AI_USAGE.md) | Responsible AI disclosure, review obligations, and usage log |
+| [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | Requirements traceability matrix (mandatory vs. optional bonus) |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | High-level system architecture, layer separation, and state ownership |
+| [docs/FOLDER_STRUCTURE.md](docs/FOLDER_STRUCTURE.md) | Feature-based directory layout for `src/` and tests |
+| [docs/API_INTEGRATION.md](docs/API_INTEGRATION.md) | DummyJSON and REST Countries integration rules and error handling |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Architectural Decision Records (ADRs) and unresolved technical choices |
+| [docs/PROGRESS.md](docs/PROGRESS.md) | Chronological log of project milestones and verified checks |
+| [docs/TEST_PLAN.md](docs/TEST_PLAN.md) | Unit, component, and E2E testing strategy |
+| [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md) | Branching, Conventional Commits, PR workflow, and `main` protection rules |
+| [docs/ASSIGNMENT_CHECKLIST.md](docs/ASSIGNMENT_CHECKLIST.md) | Pre-submission verification checklist for code, docs, screenshots, and demo video |
 
-## API and security notes
+---
 
-- DummyJSON is the assignment-specified authentication service. Treat its sample/demo nature as an assignment constraint, not production identity infrastructure.
-- The country API is public and does not require a custom backend for basic country browsing.
-- Only request country fields needed by each screen where the chosen API endpoint supports field selection.
-- Never place secrets in the repository.
-- Do not log passwords, access tokens, or refresh tokens.
-- Favourites are non-sensitive app data; auth tokens are sensitive credentials and require secure storage.
+## Setup Instructions *(Pending Implementation)*
 
-## Deliverables checklist
+Setup commands and environment instructions will be added here once the React Native/Expo project is initialized (tracked under Issue `#2` in [TASKS.md](TASKS.md)).
 
-- [ ] Public GitHub repository
-- [ ] `README.md` with setup, screenshots, architecture, state-management choice, and at least three Key decisions
-- [ ] `AI_USAGE.md`
-- [ ] Screenshots: Login, Home, Details, Favourites, Smart Search
-- [ ] Demo video (≤ 3 minutes): app flow (~1 minute) and narrated code walkthrough (~2 minutes)
-- [ ] Optional release APK
+## Architecture Overview & Key Decisions *(Pending Implementation)*
 
-## Source of requirements
+- See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the planned architecture.
+- See [docs/DECISIONS.md](docs/DECISIONS.md) for recorded and pending decisions; final "Key decisions" (at least three explained in the developer's own words) will be summarized here upon implementation.
 
-The assignment PDF supplied by the user: `IN3210_Assignment_2_React_Native.pdf` (3 pages). The requirements in this README are transcribed and organised from that document. If this README and the assignment PDF ever conflict, follow the assignment PDF and update this document.
+## Screenshots & Demo Video *(Pending Implementation)*
+
+Genuine screenshots (`login.png`, `home.png`, `details.png`, `favourites.png`, `smart-search.png`) will be stored in `assets/screenshots/` and embedded here once features are implemented, alongside the final narrated demo video ($\le 3$ minutes).

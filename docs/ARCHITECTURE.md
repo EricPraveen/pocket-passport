@@ -1,59 +1,77 @@
-# Architecture
+# Architecture Overview
 
-## High-level design
+## 1. High-Level Architecture
+
+Pocket Passport follows a **feature-based, layered client architecture** with strict separation between UI presentation, navigation, Redux/RTK Query state management, external API definitions, and local/secure persistence adapters.
 
 ```text
-React Native UI
-  ├── Authentication screens
-  ├── Home / Country list
-  ├── Country Details
-  └── Favourites
-        |
-        v
-Navigation (typed routes)
-        |
-        v
-Feature hooks / RTK Query hooks
-        |
-        v
-Redux Toolkit store
-  ├── RTK Query API cache
-  └── Client feature state
-        |
-        +--------------------+
-        |                    |
-        v                    v
-DummyJSON API          Country public API
-(auth only)            (country information)
-
-Local persistence adapters
-  ├── Secure token storage: Keychain/Keystore
-  └── Favourites: AsyncStorage or MMKV
++-------------------------------------------------------------------+
+|                        React Native UI Layer                      |
+|  Auth Screens  |  Home (Explore)  |  Country Details  | Favourites|
++-------------------------------------------------------------------+
+                                  |
+                                  v
++-------------------------------------------------------------------+
+|                     Typed Navigation Layer                        |
+|   RootNavigator (Auth vs Main) -> MainTabNavigator & Stack        |
++-------------------------------------------------------------------+
+                                  |
+                                  v
++-------------------------------------------------------------------+
+|               Feature Hooks & State Management Layer              |
+|     Redux Toolkit Store: RTK Query Cache + Feature Slices         |
++-------------------------------------------------------------------+
+         |                                           |
+         v                                           v
++---------------------------+       +-------------------------------+
+|     External API Layer    |       |     Persistence Adapters      |
+|  - DummyJSON (Auth)       |       |  - SecureStore (Auth Tokens)  |
+|  - REST Countries (Data)  |       |  - AsyncStorage/MMKV (Favs)   |
++---------------------------+       +-------------------------------+
 ```
 
-## Architectural rules
+## 2. Core Architectural Principles
 
-- Screens render state and compose components; they should not contain raw fetch logic.
-- API definitions live in the API/data layer.
-- RTK Query owns server response caching and request lifecycle.
-- Redux slices are for client-owned state not better represented by RTK Query.
-- Secure token storage is separate from favourites persistence.
-- Country Details receives a stable identifier (prefer a country code) and fetches its own details.
-- Search and filter logic should be isolated and testable.
-- Avoid duplicating the same country dataset in multiple stores.
+1. **Decoupled Layers:** Screen components compose UI and call feature hooks; raw `fetch` calls and storage SDK imports never appear inside screen components.
+2. **RTK Query for Remote State:** Server responses, loading flags, error states, and caching live in RTK Query (`src/api/` and feature `api/` slices).
+3. **Redux Slices for Client State:** Client-owned state (authenticated session metadata, favourite country codes, optional theme preference) lives in typed Redux slices.
+4. **Strict Storage Isolation:**
+   - Sensitive credentials (auth token) go exclusively through `src/services/secureTokenStorage.ts` (Keychain/Keystore).
+   - Non-sensitive data (favourite country codes) go through `src/services/favouritesStorage.ts` (`AsyncStorage` or `MMKV`).
+5. **Identifier-Only Route Params:** Navigating from **Home** to **Country Details** passes only a country code (`cca3` or `cca2`); the Details screen triggers its own RTK Query detail request.
+6. **Isolated Pure Logic:** Form validation, API normalization, Smart Search debouncing/filtering, and deduplicated favourites updates are written as pure functions for straightforward unit testing.
 
-## Suggested state ownership
+## 3. Data Flows
 
-| State | Owner |
-|---|---|
-| Country API results/cache | RTK Query |
-| Auth request lifecycle | RTK Query or auth thunk |
-| Auth token | Secure storage + minimal session state |
-| Favourite country codes | Redux slice + persistence adapter |
-| Search text | Local screen state |
-| Debounced search term | Hook/local derived state |
-| Selected region chip | Local screen state |
+### Authentication & Session Restoration
+1. On launch, `AppProviders` / session bootstrap reads the token from `secureTokenStorage`.
+2. If a token exists, session state hydrates and `RootNavigator` mounts `MainTabNavigator`.
+3. Otherwise, `AuthNavigator` renders `Login` (with navigation to `Register`).
+4. Login sends credentials via DummyJSON auth endpoint, persists the returned token via `secureTokenStorage`, and updates auth state. Logout clears `secureTokenStorage` and resets auth state.
 
-## Future backend boundary
+### Country Discovery & Smart Search
+1. Home subscribes to the country summary RTK Query hook.
+2. User search input updates local `searchQuery` immediately for responsive typing; `useDebounce` delays the derived `debouncedQuery`.
+3. A pure filter utility combines `debouncedQuery` and `selectedRegion` against the cached country list without firing API requests per keystroke.
 
-A later backend can replace local travel data persistence or add social features. Keep repository interfaces/adapters separate so UI components do not depend directly on storage implementation. This is a future extension only; no custom backend is needed for the assignment.
+### Country Details & Favourites
+1. Tapping a card navigates to `CountryDetails` with `{ countryCode }`.
+2. `CountryDetailsScreen` invokes the RTK Query `useGetCountryByCodeQuery(countryCode)` hook.
+3. Toggling a favourite dispatches an action to the favourites slice, which persists the updated list of country codes via `favouritesStorage`.
+
+## 4. State Ownership Matrix
+
+| State | Owner | Persistence |
+|---|---|---|
+| Country list & detail responses | RTK Query cache | In-memory cache |
+| Auth request lifecycle | RTK Query mutation / thunk | Transient |
+| Auth token | `secureTokenStorage` + auth slice | Keychain / Keystore (Expo SecureStore) |
+| Authenticated user summary | Auth slice | Hydrated on login/session check |
+| Favourite country codes | Favourites slice + `favouritesStorage` | `AsyncStorage` or `MMKV` |
+| Search text & region chip | Local screen / hook state | Transient UI state |
+
+## 5. Related Documents
+
+- Directory mapping: [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md)
+- API rules and error handling: [API_INTEGRATION.md](API_INTEGRATION.md)
+- Architectural decisions: [DECISIONS.md](DECISIONS.md)

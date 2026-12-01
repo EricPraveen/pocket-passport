@@ -1,111 +1,98 @@
-# Task Tracker
+# Implementation Task Tracker
 
-Update this file as work progresses. A task is complete only after implementation and verification.
+Centralized tracker for **Pocket Passport** (IN3210 Assignment 2).
+Update statuses only after implementation and verification are actually completed.
 
-Status key: `[ ]` not started · `[-]` in progress · `[x]` implemented and verified · `[!]` blocked
+**Status Key:** `Not Started` · `In Progress` · `Completed` · `Blocked`
 
-## 0. Project setup
-- [ ] Decide Expo vs React Native CLI and record why
-- [ ] Initialise React Native + TypeScript project
-- [ ] Add lint, formatting, and TypeScript configuration
-- [ ] Add navigation dependencies compatible with chosen workflow
-- [ ] Add Redux Toolkit and RTK Query
-- [ ] Add Feather icon package compatible with chosen workflow
-- [ ] Create feature-based source folders
-- [ ] Verify clean initial app build/run
+> **Current Status:** Documentation and guidance setup (Issue `#1`) is in progress on branch `docs/issue-1-project-guidance`. All application implementation tasks below remain **Not Started**.
 
-## 1. App foundation
-- [ ] Create app theme tokens (colours, spacing, typography)
-- [ ] Create reusable loading, error, empty-state components
-- [ ] Configure Redux store and typed hooks
-- [ ] Configure RTK Query base API
-- [ ] Add app providers and root entry point
-- [ ] Add ESLint scripts and verify no errors
+---
 
-## 2. Authentication
-- [ ] Build Login screen
-- [ ] Build Register screen
-- [ ] Add form validation and clear field-level errors
-- [ ] Integrate DummyJSON login endpoint
-- [ ] Implement simulated registration via DummyJSON users/add
-- [ ] Add secure token storage (Keychain/Keystore)
-- [ ] Restore session securely on app launch
-- [ ] Implement logout and clear secure session
-- [ ] Show authenticated user's name in header/profile
-- [ ] Test invalid credentials and validation cases
+## Documentation Foundation
 
-## 3. Navigation
-- [ ] Create typed root navigation params
-- [ ] Create separate unauthenticated/authenticated flows
-- [ ] Create Home → Details stack
-- [ ] Create bottom tabs with Home and Favourites at minimum
-- [ ] Verify Details route passes country ID/code only
+| Task ID | Task Description | Status | Dependencies | GitHub Issue |
+|---|---|---|---|---|
+| `DOC-01` | Establish root guidance (`README.md`, `AGENTS.md`, `PROJECT_CONTEXT.md`, `TASKS.md`, `AI_USAGE.md`) and `docs/` planning suite | In Progress | None | `#1` |
 
-## 4. Country API
-- [ ] Verify current official REST Countries API documentation and endpoint/version
-- [ ] Define CountrySummary and CountryDetails TypeScript types from actual response
-- [ ] Create country API endpoints
-- [ ] Fetch only required summary fields for Home where supported
-- [ ] Fetch country details by identifier/code on Details screen
-- [ ] Add loading, error + retry, and empty states
-- [ ] Handle missing optional fields safely
-- [ ] Add API response mapping/normalisation if needed
+---
 
-## 5. Home and Details UI
-- [ ] Build country card component
-- [ ] Build Home country list
-- [ ] Show flag, name, capital/region or other selected summary fields
-- [ ] Build Country Details screen
-- [ ] Display available details without assuming every country has every field
-- [ ] Add favourite toggle on Details screen
-- [ ] Check responsive layout and 48 dp touch targets
+## Phase 1: Project Setup and Configuration
 
-## 6. Smart Search – assigned twist
-- [ ] Implement debounced search input
-- [ ] Ensure filter/API work is not triggered on every keystroke
-- [ ] Add region filter chips
-- [ ] Combine text search and selected region correctly
-- [ ] Add clear empty state for no matches
-- [ ] Add clear/reset search and filter behaviour
-- [ ] Test debounce and filter logic
+| Task ID | Task Description | Status | Dependencies | GitHub Issue |
+|---|---|---|---|---|
+| `SETUP-01` | Finalize Expo vs. bare React Native CLI decision in `docs/DECISIONS.md` and initialize TypeScript project | Not Started | `DOC-01` | `#2` |
+| `SETUP-02` | Configure ESLint, Prettier, strict `tsconfig.json`, and Jest test runner | Not Started | `SETUP-01` | `#2` |
+| `SETUP-03` | Install core dependencies (React Navigation, Redux Toolkit, `@expo/vector-icons` Feather, SecureStore, AsyncStorage/MMKV) and verify initial app run | Not Started | `SETUP-01` | `#2` |
 
-## 7. Favourites and persistence
-- [ ] Choose AsyncStorage or MMKV for non-sensitive favourites
-- [ ] Implement favourites storage adapter
-- [ ] Add/remove favourites from list and Details
-- [ ] Build Favourites tab
-- [ ] Restore favourites after app restart
-- [ ] Handle duplicate entries and storage errors
+## Phase 2: Shared UI and Theme Foundation
 
-## 8. Testing and quality
-- [ ] Add test for form validation
-- [ ] Add test for Smart Search debounce/filter utility
-- [ ] Add test for favourites reducer/storage logic
-- [ ] Add additional meaningful tests as appropriate
-- [ ] Run Jest suite
-- [ ] Run ESLint with no errors
-- [ ] Run TypeScript check
-- [ ] Verify app on at least one emulator/device
-- [ ] Check loading, error, retry, empty, and persistence flows
+| Task ID | Task Description | Status | Dependencies | GitHub Issue |
+|---|---|---|---|---|
+| `UI-01` | Define centralized theme tokens (`colors`, `spacing`, `typography`) in `src/theme/` | Not Started | `SETUP-01` | `#3` |
+| `UI-02` | Build reusable `LoadingState`, `ErrorState` (with retry), and `EmptyState` components using Feather icons | Not Started | `UI-01` | `#3` |
+| `UI-03` | Build reusable accessible button/input primitives enforcing $\ge 48\text{ dp}$ touch targets | Not Started | `UI-01` | `#3` |
 
-## 9. Documentation and submission
-- [ ] Complete README setup instructions
-- [ ] Add architecture overview
-- [ ] Add at least three Key decisions in README
-- [ ] Add screenshots: Login, Home, Details, Favourites, Smart Search
-- [ ] Complete AI_USAGE.md honestly
-- [ ] Review Git history for feature-based commits
-- [ ] Record demo script and technical walkthrough
-- [ ] Record demo video (maximum 3 minutes)
-- [ ] Verify public GitHub repository
-- [ ] Final check against assignment PDF
-- [ ] Submit before 13 December 2026, 11:59 PM
+## Phase 3: Redux Toolkit and RTK Query Setup
 
-## Optional future extensions – not assignment requirements
-- [ ] Travel wishlist / planned / in-progress / visited status
-- [ ] Personal travel journal and photos
-- [ ] Trip planner
-- [ ] Travel budget tracker
-- [ ] World travel map
-- [ ] Community likes/dislikes/reviews with a real backend
-- [ ] Spring Boot + PostgreSQL backend and account-based cloud sync
+| Task ID | Task Description | Status | Dependencies | GitHub Issue |
+|---|---|---|---|---|
+| `STATE-01` | Configure Redux store, typed `useAppDispatch` / `useAppSelector` hooks, and root `AppProviders` | Not Started | `SETUP-03` | `#4` |
+| `STATE-02` | Configure RTK Query `baseApi` and cache tag definitions | Not Started | `STATE-01` | `#4` |
+
+## Phase 4: Authentication and Secure Session Management
+
+| Task ID | Task Description | Status | Dependencies | GitHub Issue |
+|---|---|---|---|---|
+| `NAV-01` | Create typed root, `AuthNavigator`, `MainTabNavigator` (Home, Favourites), and `CountriesNavigator` (Home → Details) | Not Started | `UI-01`, `STATE-01` | `#5` |
+| `AUTH-01` | Implement platform-secure token storage adapter (Keychain/Keystore via Expo SecureStore) with zero `AsyncStorage`/`MMKV` token usage | Not Started | `SETUP-03` | `#6` |
+| `AUTH-02` | Integrate DummyJSON login endpoint, auth session slice, startup session restoration, and logout cleanup | Not Started | `STATE-02`, `NAV-01`, `AUTH-01` | `#7` |
+| `AUTH-03` | Build Login screen with form validation, field errors, and authenticated user display in header/profile | Not Started | `UI-03`, `AUTH-02` | `#8` |
+| `AUTH-04` | Build Register screen with validation and simulated registration (`POST /users/add`) redirecting to Login | Not Started | `UI-03`, `AUTH-02` | `#9` |
+
+## Phase 5: Country Discovery and API Integration
+
+| Task ID | Task Description | Status | Dependencies | GitHub Issue |
+|---|---|---|---|---|
+| `CTRY-01` | Verify live REST Countries API docs/version, define `CountrySummary` & `CountryDetails` TypeScript types, and create RTK Query endpoints | Not Started | `STATE-02` | `#10` |
+| `CTRY-02` | Build reusable `CountryCard` component and Home country discovery list with loading, error+retry, and empty states | Not Started | `UI-02`, `NAV-01`, `CTRY-01` | `#11` |
+
+## Phase 6: Country Details
+
+| Task ID | Task Description | Status | Dependencies | GitHub Issue |
+|---|---|---|---|---|
+| `CTRY-03` | Build Country Details screen receiving only `countryCode` route param, fetching its own detail data, and safely rendering optional fields | Not Started | `NAV-01`, `CTRY-01` | `#12` |
+
+## Phase 7: Favourites and Persistence
+
+| Task ID | Task Description | Status | Dependencies | GitHub Issue |
+|---|---|---|---|---|
+| `FAV-01` | Implement `AsyncStorage` or `MMKV` favourites persistence adapter and Redux favourites slice (no duplicates, error handling) | Not Started | `STATE-01` | `#13` |
+| `FAV-02` | Connect favourite toggle on CountryCard and Country Details screen, and build persistent Favourites tab | Not Started | `CTRY-02`, `CTRY-03`, `FAV-01` | `#13` |
+
+## Phase 8: Smart Search (Assigned Twist)
+
+| Task ID | Task Description | Status | Dependencies | GitHub Issue |
+|---|---|---|---|---|
+| `SRCH-01` | Implement reusable `useDebounce` hook and pure Smart Search filtering utility | Not Started | `CTRY-01` | `#14` |
+| `SRCH-02` | Build SearchBar, region filter chips, combined search+region filtering, and empty-state reset on Home | Not Started | `CTRY-02`, `SRCH-01` | `#14` |
+
+## Phase 9: Testing and Quality Assurance
+
+| Task ID | Task Description | Status | Dependencies | GitHub Issue |
+|---|---|---|---|---|
+| `QA-01` | Write meaningful automated tests covering auth validation, Smart Search debounce/filtering, and favourites reducer/persistence | Not Started | `AUTH-03`, `FAV-01`, `SRCH-01` | `#15` |
+| `QA-02` | Run full Jest suite, ESLint (`0` errors), `tsc --noEmit`, and manual emulator/device verification across all flows | Not Started | `QA-01` | `#15` |
+
+## Phase 10: Documentation and Submission Preparation
+
+| Task ID | Task Description | Status | Dependencies | GitHub Issue |
+|---|---|---|---|---|
+| `SUB-01` | Finalize `README.md` (setup, architecture, state choice, $\ge 3$ Key decisions), `AI_USAGE.md`, and genuine screenshots in `assets/screenshots/` | Not Started | `QA-02` | `#17` |
+| `SUB-02` | Record narrated demo video ($\le 3$ minutes) and run final verification against `docs/ASSIGNMENT_CHECKLIST.md` | Not Started | `SUB-01` | `#17` |
+
+## Phase 11: Optional Bonus Features *(Implement Only After Phases 1–10 Are Complete)*
+
+| Task ID | Task Description | Status | Dependencies | GitHub Issue |
+|---|---|---|---|---|
+| `BONUS-01` | Implement dark mode toggle persisted across app restarts | Not Started | `UI-01`, `QA-02` | `#16` |
