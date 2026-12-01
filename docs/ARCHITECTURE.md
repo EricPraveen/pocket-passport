@@ -26,18 +26,18 @@ Pocket Passport follows a **feature-based, layered client architecture** with st
 +---------------------------+       +-------------------------------+
 |     External API Layer    |       |     Persistence Adapters      |
 |  - DummyJSON (Auth)       |       |  - SecureStore (Auth Tokens)  |
-|  - REST Countries (Data)  |       |  - AsyncStorage/MMKV (Favs)   |
+|  - REST Countries v5      |       |  - AsyncStorage (Favs/Theme)  |
 +---------------------------+       +-------------------------------+
 ```
 
 ## 2. Core Architectural Principles
 
 1. **Decoupled Layers:** Screen components compose UI and call feature hooks; raw `fetch` calls and storage SDK imports never appear inside screen components.
-2. **RTK Query for Remote State:** Server responses, loading flags, error states, and caching live in RTK Query (`src/services/api/baseApi.ts`, extended by future feature APIs via `injectEndpoints`).
-3. **Redux Slices for Client State:** Client-owned state (authenticated session metadata, favourite country codes, optional theme preference) lives in typed Redux slices.
+2. **RTK Query for Remote State:** Server responses, loading flags, error states, and caching live in RTK Query (`src/services/api/baseApi.ts`, extended by `authApi.ts` and `countriesApi.ts` via `injectEndpoints`).
+3. **Redux Slices for Client State:** Client-owned state (authenticated session metadata, favourite country codes, remembered theme preference) lives in typed Redux slices.
 4. **Strict Storage Isolation:**
    - Sensitive credentials (auth token) go exclusively through `src/services/storage/secureStorage.ts` (`Expo SecureStore` → iOS Keychain / Android Keystore).
-   - Non-sensitive data (favourite country codes) go through `src/services/favouritesStorage.ts` (`AsyncStorage` or `MMKV`).
+   - Non-sensitive data (favourite country codes and Light/Dark theme mode) go through `src/features/favourites/storage/favouritesStorage.ts` and `src/theme/themeStorage.ts` (`AsyncStorage`).
 5. **Identifier-Only Route Params:** Navigating from **Home** to **Country Details** passes only a country code (`cca3` or `cca2`); the Details screen triggers its own RTK Query detail request.
 6. **Isolated Pure Logic:** Form validation, API normalization, Smart Search debouncing/filtering, and deduplicated favourites updates are written as pure functions for straightforward unit testing.
 
@@ -72,7 +72,8 @@ Pocket Passport follows a **feature-based, layered client architecture** with st
 | Auth request lifecycle | RTK Query mutation / thunk | Transient |
 | Auth token | `secureTokenStorage` + auth slice | Keychain / Keystore (Expo SecureStore) |
 | Authenticated user summary | Auth slice | Hydrated on login/session check |
-| Favourite country codes | Favourites slice + `favouritesStorage` | `AsyncStorage` or `MMKV` |
+| Favourite country codes | Favourites slice + `favouritesStorage` | `AsyncStorage` |
+| Theme preference (`'light' \| 'dark'`) | Theme slice + `themeStorage` | `AsyncStorage` |
 | Search text & region chip | Local screen / hook state | Transient UI state |
 
 ## 5. Design System & UI Foundation
@@ -86,7 +87,7 @@ Pocket Passport follows a **feature-based, layered client architecture** with st
 - **Store Organization (`src/store/`):** `src/store/index.ts` configures the single Redux store with `combineReducers` (registering `baseApi.reducer` under `baseApi.reducerPath` = `'api'`), attaches `baseApi.middleware` while preserving Redux Toolkit's default middleware, and exports `RootState`, `AppDispatch`, and `AppStore`.
 - **Typed Hooks (`src/store/hooks.ts`):** Exports `useAppDispatch`, `useAppSelector`, and `useAppStore` using React Redux 9's `.withTypes<...>()` API so components never duplicate store type annotations.
 - **Root Provider (`src/app/providers/ReduxProvider.tsx`):** Wraps the React Native root in `App.tsx` with `react-redux`'s `Provider`.
-- **Shared Base API & Multi-Origin Extension (`src/services/api/baseApi.ts`):** Uses `createApi` with a `fetchBaseQuery({ baseUrl: '' })` wrapper and shared `tagTypes` (`Auth`, `Countries`, `CountryDetails`). Future feature APIs (`authApi.ts` for DummyJSON and `countriesApi.ts` for REST Countries) will call `baseApi.injectEndpoints(...)` with their own verified service URLs so multiple external API origins share one Redux cache without coupling unrelated base URLs.
+- **Shared Base API & Multi-Origin Extension (`src/services/api/baseApi.ts`):** Uses `createApi` with a `fetchBaseQuery({ baseUrl: '' })` wrapper and shared `tagTypes` (`Auth`, `Countries`, `CountryDetails`). Feature APIs (`authApi.ts` for DummyJSON and `countriesApi.ts` for REST Countries v5) call `baseApi.injectEndpoints(...)` with their own verified service URLs so multiple external API origins share one Redux cache without coupling unrelated base URLs.
 
 ## 7. Navigation Architecture
 
@@ -101,7 +102,7 @@ Pocket Passport follows a **feature-based, layered client architecture** with st
 
 - **Storage Service (`src/services/storage/`):** Isolates all access token persistence behind `saveAuthToken`, `getAuthToken`, and `removeAuthToken` (`secureTokenStorage`), backed by `expo-secure-store` (iOS Keychain / Android Keystore).
 - **Centralized Keys (`src/services/storage/storageKeys.ts`):** Defines `SECURE_STORAGE_KEYS.authAccessToken` (`pocket_passport.auth.access_token`) in one module to avoid scattered key literals and obey native SecureStore key character constraints.
-- **Security & Error Boundary:** Rejects empty/whitespace tokens, wraps storage failures in `SecureStorageError` without exposing token values or raw credentials, and never logs tokens. Future authentication modules (`Issue #7`) will invoke `secureTokenStorage` instead of importing `expo-secure-store` directly.
+- **Security & Error Boundary:** Rejects empty/whitespace tokens, wraps storage failures in `SecureStorageError` without exposing token values or raw credentials, and never logs tokens. Authentication modules invoke `secureTokenStorage` instead of importing `expo-secure-store` directly.
 - **Strict Separation from Ordinary Persistence:** Auth tokens must never use `AsyncStorage` or `MMKV`; ordinary non-sensitive app persistence (e.g., favourites) stays strictly separate.
 
 ## 9. Login Screen & Auth Hook Integration

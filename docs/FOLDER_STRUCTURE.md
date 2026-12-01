@@ -1,30 +1,27 @@
 # Folder Structure
 
-Target feature-based project layout for **Pocket Passport** once the React Native/Expo project is initialized (tracked in Issue `#2`).
+Feature-based project layout for **Pocket Passport** reflecting the implemented repository structure (`#1`–`#17`).
 
 ```text
 pocket-passport/
 ├── .github/
-│   ├── workflows/                 # CI & security checks (if configured)
+│   ├── workflows/                 # CI Pipeline & Security/Secret Scanning workflows
 │   └── dependabot.yml
-├── __tests__/                     # Shared/integration Jest tests (unit tests may also sit beside features)
+├── __tests__/                     # 21 Jest unit, component & multi-flow integration suites
 ├── assets/
-│   ├── fonts/
-│   ├── images/
-│   └── screenshots/               # Required submission screenshots
-├── docs/                          # Project planning, architecture, API, and QA documentation
+│   ├── fonts/                     # Placeholder (.gitkeep)
+│   ├── images/                    # Placeholder (.gitkeep)
+│   └── screenshots/               # Target directory for submission screenshots (pending capture)
+├── docs/                          # Architecture, API, ADR, test plan, progress & submission docs
 ├── src/
+│   ├── api/                       # Placeholder (.gitkeep)
 │   ├── app/
 │   │   ├── providers/
 │   │   │   └── ReduxProvider.tsx  # React Redux Provider wrapping the root store
-│   │   ├── InitialScreen.tsx      # Temporary design-system & Redux verification screen
-│   │   ├── AppProviders.tsx       # Future unified providers composition
-│   │   └── RootNavigator.tsx      # Future AuthNavigator vs MainTabNavigator switcher
-│   ├── api/
-│   │   ├── baseApi.ts             # RTK Query createApi configuration
-│   │   └── apiTags.ts             # Cache tag constants
+│   │   ├── AppShell.tsx           # Startup theme gate, StatusBar & NavigationContainer shell
+│   │   └── InitialScreen.tsx      # Legacy setup verification screen retained in repository
 │   ├── components/
-│   │   └── ui/                    # Reusable, domain-agnostic UI primitives
+│   │   └── ui/                    # Theme-reactive UI primitives + ThemeToggleButton
 │   │       ├── AppButton.tsx
 │   │       ├── AppCard.tsx
 │   │       ├── AppDivider.tsx
@@ -35,34 +32,37 @@ pocket-passport/
 │   │       ├── AppLoader.tsx
 │   │       ├── AppScreen.tsx
 │   │       ├── AppText.tsx
+│   │       ├── ThemeToggleButton.tsx
 │   │       └── index.ts
-│   ├── constants/                 # Shared application constants
+│   ├── constants/                 # Placeholder (.gitkeep)
 │   ├── features/
 │   │   ├── auth/
 │   │   │   ├── api/               # DummyJSON RTK Query endpoints (authApi.ts)
-│   │   │   ├── components/
+│   │   │   ├── components/        # Placeholder (.gitkeep)
 │   │   │   ├── hooks/             # useAuth.ts
 │   │   │   ├── screens/           # LoginScreen, RegisterScreen
-│   │   │   ├── services/          # authSession.ts (login, restore, logout)
+│   │   │   ├── services/          # authSession.ts (login, restore, logout, register)
 │   │   │   ├── state/             # authSlice.ts (status, non-sensitive user)
 │   │   │   ├── types/             # auth.types.ts
 │   │   │   └── validation/        # loginValidation.ts & registerValidation.ts
 │   │   ├── countries/
 │   │   │   ├── api/               # countriesApi.ts (REST Countries v5 RTK Query endpoints)
 │   │   │   ├── components/        # CountryCard, CountrySearchBar, DetailInfoRow, RegionFilterChips
-│   │   │   ├── hooks/             # useCountriesSearch
+│   │   │   ├── hooks/             # useCountriesSearch.ts
 │   │   │   ├── screens/           # HomeScreen, CountryDetailsScreen
 │   │   │   ├── types/             # country.types.ts (RestCountryV5, CountrySummary, CountryDetails)
 │   │   │   └── utils/             # countryMappers.ts, countryListUtils.ts, countryDetailsUtils.ts
 │   │   └── favourites/
 │   │       ├── components/        # FavouriteButton, FavouritesErrorBanner
-│   │       ├── hooks/             # useFavourites
+│   │       ├── hooks/             # useFavourites.ts
 │   │       ├── screens/           # FavouritesScreen
 │   │       ├── services/          # favouritesSession.ts (startup restore & rollback sync)
 │   │       ├── state/             # favouritesSlice.ts
 │   │       ├── storage/           # favouritesStorage.ts (AsyncStorage adapter)
 │   │       ├── types/             # favourite.types.ts
 │   │       └── utils/             # favouritesUtils.ts (code normalization & resolver)
+│   ├── hooks/
+│   │   └── useDebounce.ts         # Reusable 300ms debounce hook for Smart Search
 │   ├── navigation/
 │   │   ├── types/
 │   │   │   └── navigation.types.ts # Typed param lists & composite screen props
@@ -76,43 +76,45 @@ pocket-passport/
 │   ├── services/
 │   │   ├── api/
 │   │   │   └── baseApi.ts         # Shared RTK Query baseApi (injectEndpoints target)
-│   │   ├── storage/
-│   │   │   ├── secureStorage.ts   # Expo SecureStore token adapter (Keychain/Keystore)
-│   │   │   ├── storageKeys.ts     # Centralized secure storage keys
-│   │   │   └── index.ts           # Public secure storage exports
-│   │   └── favouritesStorage.ts   # Future AsyncStorage or MMKV adapter
+│   │   └── storage/
+│   │       ├── secureStorage.ts   # Expo SecureStore token adapter (Keychain/Keystore)
+│   │       ├── storageKeys.ts     # Centralized secure storage keys
+│   │       └── index.ts           # Public secure storage exports
 │   ├── store/
-│   │   ├── index.ts               # Redux Toolkit store (API reducer + middleware)
+│   │   ├── index.ts               # Redux Toolkit store (baseApi, auth, favourites, theme, devVerification)
 │   │   ├── hooks.ts               # Typed useAppDispatch, useAppSelector, useAppStore
-│   │   └── devVerificationSlice.ts # Temporary Issue #4 Redux smoke-check slice
-│   ├── hooks/
-│   │   └── useDebounce.ts         # Reusable debounced value hook (300ms Smart Search)
-│   ├── app/
-│   │   ├── providers/             # ReduxProvider.tsx
-│   │   ├── AppShell.tsx           # Startup theme restoration & themed NavigationContainer shell
-│   │   └── InitialScreen.tsx      # Legacy setup verification screen
-│   ├── components/
-│   │   └── ui/                    # Theme-reactive UI primitives & ThemeToggleButton
-│   │   ├── colors.ts
+│   │   └── devVerificationSlice.ts # Early Redux smoke-check slice retained in store
+│   ├── theme/
+│   │   ├── colors.ts              # Light & dark semantic color tokens
 │   │   ├── radius.ts
 │   │   ├── shadows.ts
 │   │   ├── spacing.ts
 │   │   ├── typography.ts
-│   │   ├── ThemeProvider.tsx
-│   │   └── index.ts
-│   ├── types/                     # Shared app-wide TypeScript types
-│   └── utils/                     # Pure generic utilities
+│   │   ├── themeSlice.ts          # Redux theme mode & initialization state
+│   │   ├── themeStorage.ts        # AsyncStorage light/dark preference adapter
+│   │   ├── themeSession.ts        # Startup restore & toggle persistence helpers
+│   │   ├── useThemePreference.ts  # Theme toggle hook
+│   │   ├── ThemeProvider.tsx      # Dynamic theme context & useTheme() hook
+│   │   └── index.ts               # Public pure theme token/provider exports
+│   ├── types/                     # Placeholder (.gitkeep)
+│   └── utils/                     # Placeholder (.gitkeep)
+├── .env.example                   # Template for REST Countries v5 env variables
 ├── AGENTS.md
 ├── AI_USAGE.md
+├── App.tsx
 ├── PROJECT_CONTEXT.md
 ├── README.md
-└── TASKS.md
+├── TASKS.md
+├── app.json
+├── eslint.config.js
+├── jest.config.js
+├── jest.setup.js                  # AsyncStorage Jest mock bootstrap
+├── package.json
+└── tsconfig.json
 ```
 
 ## Structural Guidelines
 
-- **Feature Isolation:** Keep auth, country discovery/search, and favourites logic inside their respective `src/features/*` folders.
-- **No Cross-Feature Tight Coupling:** Features communicate through Redux state, navigation params, or shared components in `src/components/`.
-- **Co-Located or Mirrored Tests:** Pure utility/validation/reducer tests live in `__tests__/` or alongside their modules (`*.test.ts`).
-
-> **Note:** `src/theme/`, `src/components/ui/`, `src/store/`, `src/services/api/baseApi.ts`, `src/services/storage/`, `src/app/providers/ReduxProvider.tsx`, `src/navigation/`, and placeholder screens under `src/features/{auth,countries,favourites}/screens/` are implemented (`#2`–`#6`). Remaining feature logic, API endpoints, and favourites storage remain placeholders until their respective issues are implemented.
+- **Feature Isolation:** Auth, country discovery/search, and favourites logic remain separated inside their `src/features/*` modules.
+- **No Cross-Feature Tight Coupling:** Features communicate through Redux state, typed navigation params, or shared primitives in `src/components/ui/`.
+- **Co-Located or Mirrored Tests:** Automated unit, component, and integration tests live in `__tests__/*.test.ts`.

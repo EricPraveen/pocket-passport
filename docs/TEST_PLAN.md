@@ -2,7 +2,7 @@
 
 Minimum assignment target: **at least three meaningful automated tests** using Jest and/or Maestro, alongside zero ESLint errors and clean TypeScript compilation.
 
-> **Current Status:** Jest (`jest-expo` + `jest`) is configured (`jest.config.js`, `npm test`, `npm run test:watch`, `npm run test:coverage`). All core assignment unit, component, and integration flows (`#6`–`#15`) are covered across `20` Jest suites (`114` passing tests, `83.92%` statements / `84.5%` lines coverage). Real physical device/emulator E2E walkthroughs remain for Issue `#17`.
+> **Current Status:** Jest (`jest-expo` + `jest`) is configured (`jest.config.js`, `jest.setup.js`, `npm test`, `npm run test:watch`, `npm run test:coverage`). All core assignment flows (`#6`–`#15`) and the Dark Mode bonus (`#16`) are covered across `21` Jest suites (`121` passing tests, `84.91%` statements / `85.42%` lines coverage). Real physical device/emulator E2E walkthroughs remain for final submission (`QA-02`).
 
 ---
 

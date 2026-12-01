@@ -35,9 +35,9 @@ This log documents key technical decisions, rationale, alternatives considered, 
 - **Consequence:** Credentials remain encrypted at rest, isolated behind a testable service interface, and cleanly separated from future favourites storage.
 
 ### D-004 – Local Persistence for Favourites
-- **Status:** Accepted (library choice pending in D-008)
+- **Status:** Accepted (Implemented via `AsyncStorage` in Issue `#13`; see `D-008`)
 - **Context:** Favourite countries are non-sensitive user data that must survive app restarts.
-- **Decision:** Store persisted favourite country codes locally via `AsyncStorage` or `MMKV` behind a `favouritesStorage` adapter interface.
+- **Decision:** Store persisted favourite country codes locally via `AsyncStorage` (`@react-native-async-storage/async-storage`) behind a `favouritesStorage` adapter interface.
 - **Consequence:** UI and Redux slice remain decoupled from the underlying storage library.
 
 ### D-005 – Debounced Local Filtering for Smart Search
@@ -49,7 +49,7 @@ This log documents key technical decisions, rationale, alternatives considered, 
 
 ---
 
-## Unresolved / Pending Decisions (To Confirm During Implementation)
+## Implementation & Feature Decisions
 
 ### D-006 – Expo Managed Workflow, SDK Version, TypeScript & Initial Structure
 - **Status:** Accepted (Issue `#2`)
@@ -85,10 +85,12 @@ This log documents key technical decisions, rationale, alternatives considered, 
 - **Alternatives Considered:** `react-native-mmkv` (requires native dev-client setup), `redux-persist`, or storing full `CountrySummary` snapshots in AsyncStorage.
 - **Consequence:** Fast Expo Go compatibility, tiny serializable storage footprint, single source of truth via Redux + RTK Query, and guaranteed rollback consistency if local storage writes fail.
 
-### D-009 – Form Validation Approach (`react-hook-form` + `zod` vs. Custom Hooks)
-- **Status:** Pending Confirmation (Issue `#8` / `#9`)
-- **Context:** Both are explicitly permitted by the assignment for Login and Register validation.
-- **Action Required:** Choose the cleanest TypeScript-compatible approach when building auth forms.
+### D-009 – Form Validation Approach (`Custom Pure Validation Modules`)
+- **Status:** Accepted (Issues `#8` & `#9`)
+- **Context:** Both external schema libraries (`react-hook-form` + `zod`) and decoupled pure validation helpers are permitted by the assignment for Login and Register validation.
+- **Decision:** Use lightweight, dependency-free pure TypeScript validation functions in `src/features/auth/validation/loginValidation.ts` and `registerValidation.ts` paired with controlled screen state.
+- **Alternatives Considered:** Adding `react-hook-form` and `zod` packages.
+- **Consequence:** Zero extra form dependencies, direct Jest unit testability without form-wrapper boilerplate, and clean per-field error messages while keeping user passwords untouched/untrimmed.
 
 ### D-010 – Design Tokens, UI Primitives & Icon Library (`@expo/vector-icons`)
 - **Status:** Accepted (Issue `#3`)

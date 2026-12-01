@@ -5,7 +5,7 @@ Update statuses only after implementation and verification are actually complete
 
 **Status Key:** `Not Started` · `In Progress` · `Completed` · `Blocked`
 
-> **Current Status:** Documentation (`#1`), Expo TypeScript setup (`#2`), theme/UI (`#3`), Redux/RTK Query (`#4`), navigation (`#5`), secure token storage (`#6`), DummyJSON auth/session restoration (`#7`), Login screen (`#8`), and simulated registration (`#9`) are complete. Country API, Favourites, and Smart Search remain **Not Started**.
+> **Current Status:** All mandatory code & test phases (`#1`–`#15`), optional Dark Mode bonus (`#16`), and core written documentation (`README.md`, `AI_USAGE.md`, `docs/ASSIGNMENT_SUBMISSION_GUIDE.md` in `#17`) are implemented on the repository. **Pending before final submission:** interactive physical device/simulator QA walkthrough (`QA-02`), genuine screenshots (`assets/screenshots/*.png`), and narrated demo video ($\le 3$ minutes, `SUB-02`).
 
 ---
 
@@ -23,7 +23,7 @@ Update statuses only after implementation and verification are actually complete
 |---|---|---|---|---|
 | `SETUP-01` | Finalize Expo vs. bare React Native CLI decision in `docs/DECISIONS.md` and initialize Expo TypeScript project with minimal safe-area screen | Completed | `DOC-01` | `#2` |
 | `SETUP-02` | Configure strict `tsconfig.json`, Expo ESLint (`eslint.config.js`), and npm scripts (`start`, `android`, `ios`, `web`, `lint`, `typecheck`) | Completed | `SETUP-01` | `#2` |
-| `SETUP-03` | Install feature dependencies incrementally in their respective issues (Redux Toolkit, React Navigation, Feather icons, SecureStore, AsyncStorage/MMKV, Jest) | Not Started | `SETUP-01` | `#3`–`#15` |
+| `SETUP-03` | Install feature dependencies incrementally in their respective issues (Redux Toolkit, React Navigation, Feather icons, SecureStore, AsyncStorage, Jest) | Completed | `SETUP-01` | `#3`–`#16` |
 
 ## Phase 2: Shared UI and Theme Foundation
 
@@ -88,7 +88,7 @@ Update statuses only after implementation and verification are actually complete
 
 | Task ID | Task Description | Status | Dependencies | GitHub Issue |
 |---|---|---|---|---|
-| `SUB-01` | Finalize `README.md` (setup, architecture, state choice, $\ge 3$ Key decisions), `AI_USAGE.md`, and genuine screenshots in `assets/screenshots/` | Not Started | `QA-02` | `#17` |
+| `SUB-01` | Finalize `README.md` (setup, architecture, state choice, $\ge 3$ Key decisions), `AI_USAGE.md`, `docs/ASSIGNMENT_SUBMISSION_GUIDE.md`, and genuine screenshots in `assets/screenshots/` | In Progress (written docs finalized in `#17`; screenshots pending capture) | `QA-02` | `#17` |
 | `SUB-02` | Record narrated demo video ($\le 3$ minutes) and run final verification against `docs/ASSIGNMENT_CHECKLIST.md` | Not Started | `SUB-01` | `#17` |
 
 ## Phase 11: Optional Bonus Features *(Implement Only After Phases 1–10 Are Complete)*

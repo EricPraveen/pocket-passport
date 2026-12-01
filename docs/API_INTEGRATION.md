@@ -20,7 +20,7 @@ This document defines how **Pocket Passport** integrates external public APIs. N
    - **Handling:** Invoked with `{ track: false }` so tokens are never cached in Redux mutation state; `accessToken` is saved strictly to `Expo SecureStore`, while only non-sensitive `AuthenticatedUser` fields (`id`, `username`, `email`, `firstName`, `lastName`, `gender`, `image`) are stored in `authSlice`.
 2. **Current Authenticated User (`GET https://dummyjson.com/auth/me`)**
    - **Headers:** `Authorization: Bearer <accessToken>`
-   - **Behavior:** Opts into `AUTH_REQUIRED_HEADER` (`X-Requires-Auth: 'true'`), which causes `baseApi`'s `prepareHeaders` to read the token from `secureTokenStorage`, attach `Authorization: Bearer <token>`, and strip the internal marker header. Public endpoints (such as future REST Countries calls) never include this marker and never receive DummyJSON credentials.
+   - **Behavior:** Opts into `AUTH_REQUIRED_HEADER` (`X-Requires-Auth: 'true'`), which causes `baseApi`'s `prepareHeaders` to read the token from `secureTokenStorage`, attach `Authorization: Bearer <token>`, and strip the internal marker header. Separate endpoints (such as REST Countries calls) never include this marker and never receive DummyJSON credentials.
    - **Session Restoration:** Called on app startup whenever a saved token exists in `SecureStore`. HTTP `401`/`403` clears the invalid token; transient network errors preserve the token and report a network error state for retry.
 3. **Simulated User Registration (`POST https://dummyjson.com/users/add`)**
    - **Headers:** `Content-Type: application/json`
@@ -55,7 +55,7 @@ This document defines how **Pocket Passport** integrates external public APIs. N
    - Omits bulky `names.translations` via `response_fields_omit=names.translations`, preserves RTK Query caching across revisited countries, and normalizes available detail fields (official name, flag URLs & alt description, all capitals, region & subregion, continents, population, area km², coordinates, currencies, languages, time zones, borders, UN/independence status, optional coat of arms, and maps links) into `CountryDetails` with safe UI fallbacks whenever optional fields are omitted by v5 payloads.
 
 ### Smart Search Strategy
-- Because `getAllCountries` caches the complete `CountrySummary[]` dataset in RTK Query, **Smart Search** (Issue `#14`) will debounce user input (`~300–400 ms`) and filter the cached summary list locally in combination with selected region filter chips—avoiding redundant API calls on every keystroke.
+- Because `getAllCountries` caches the complete `CountrySummary[]` dataset in RTK Query, **Smart Search** (`useDebounce` at `300 ms` + `useCountriesSearch`) debounces user input and filters the cached summary list locally in combination with selected region filter chips (`All`, `Africa`, `Americas`, `Asia`, `Europe`, `Oceania`)—avoiding redundant API calls on every keystroke.
 
 ---
 
