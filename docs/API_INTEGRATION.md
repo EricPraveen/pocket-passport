@@ -34,27 +34,28 @@ This document defines how **Pocket Passport** integrates external public APIs. N
 
 ---
 
-## 2. Country Data API — REST Countries
+## 2. Country Data API — REST Countries v5
 
-- **Official Documentation:** `https://restcountries.com/`
-- **Role in App:** Supplies country summary data for Home discovery and detailed country profiles for Country Details.
+- **Official Documentation:** `https://restcountries.com/docs/countries`
+- **Active Base URL:** `https://api.restcountries.com/countries/v5` (overrideable via `EXPO_PUBLIC_REST_COUNTRIES_BASE_URL`; legacy `v3.1` endpoints now return HTTP `301` → `countries.version_deprecated`).
+- **Authentication Header:** `Authorization: Bearer <EXPO_PUBLIC_REST_COUNTRIES_API_KEY>` read at runtime from local `.env` (never stored in source control, `SecureStore`, `AsyncStorage`, or `MMKV`, and strictly isolated from DummyJSON tokens via explicit headers in `countriesApi.ts`).
+- **Role in App:** Supplies normalized country summary data for Home discovery and detailed country profiles for Country Details.
 
-### Planned Data Needs & Overfetching Control
+### Implemented Endpoints & Overfetching Control (`src/features/countries/api/countriesApi.ts`)
 
-1. **Home / Country List (`CountrySummary`):**
-   - Request only the minimal fields required for summary cards and Smart Search filtering (where the endpoint supports field selection, e.g. `?fields=...`):
-     - Stable identifier/code (e.g., `cca3` / `cca2`)
-     - Common name
-     - Flag image / emoji
-     - Capital (optional — may be absent for some territories)
-     - Region
-     - Population (optional summary metric)
-2. **Country Details (`CountryDetails`):**
-   - Triggered independently when the Details screen mounts using only the `countryCode` navigation parameter.
-   - Displays available detail fields (official name, flag & coat of arms, capital & coordinates, region & subregion, population, area, currencies, languages, time zones, borders, maps links) with safe fallbacks whenever optional fields are missing.
+1. **Country List (`getAllCountries` → `GET /countries/v5?limit=100&offset=...&response_fields=...`):**
+   - Requests only compact projection fields via `response_fields`: `names.common,names.official,codes.alpha_2,codes.alpha_3,capitals,region,population,flag.emoji,flag.url_png,flag.url_svg,flag.description`.
+   - Automatically pages through `data.meta.more` (`limit=100`, safe page limit guard) so complete country datasets load on both free and paid plans, then caches the result in RTK Query (`Countries` tags, `keepUnusedDataFor: 300`).
+2. **Name Search (`searchCountriesByName` → `GET /countries/v5/name?q={query}&limit=100&response_fields=...`):**
+   - Encodes query strings safely with `encodeURIComponent`, skips empty/whitespace queries with zero network requests, and maps HTTP `404` empty matches cleanly to `[]`.
+3. **Region Filter (`getCountriesByRegion` → `GET /countries/v5/region/{region}?limit=100&offset=...&response_fields=...`):**
+   - Supports the six REST Countries regions (`Africa`, `Americas`, `Asia`, `Europe`, `Oceania`, `Antarctic`) and paginates via `data.meta.more`.
+4. **Country Details (`getCountryByCode` → `GET /countries/v5/codes.alpha_2/{code}` or `/codes.alpha_3/{code}?response_fields_omit=names.translations`):**
+   - Triggered using only a normalized country code (`cca2` / `cca3`) and omits bulky `names.translations` via `response_fields_omit=names.translations`.
+   - Normalizes available detail fields (official name, flag URLs & alt description, all capitals, region & subregion, continents, population, area km², currencies, languages, time zones, borders, calling codes, TLDs, UN/independence status, and maps links) into `CountryDetails` with safe fallbacks whenever optional fields are missing.
 
 ### Smart Search Strategy
-- Because the Home country list is finite and cached by RTK Query, **Smart Search** debounces user input (`~300–400 ms`) and filters the cached summary list locally in combination with selected region filter chips—avoiding redundant API calls on every keystroke.
+- Because `getAllCountries` caches the complete `CountrySummary[]` dataset in RTK Query, **Smart Search** (Issue `#14`) will debounce user input (`~300–400 ms`) and filter the cached summary list locally in combination with selected region filter chips—avoiding redundant API calls on every keystroke.
 
 ---
 

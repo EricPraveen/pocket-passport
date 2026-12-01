@@ -62,10 +62,16 @@ This log documents key technical decisions, rationale, alternatives considered, 
 - **Alternatives Considered:** Bare React Native CLI (requires local Xcode and Android Studio toolchains).
 - **Consequence:** Clean, fast iteration via Expo Go and Metro bundler; feature dependencies (Redux Toolkit, React Navigation, SecureStore, AsyncStorage, Jest) will be installed incrementally in their dedicated issues.
 
-### D-007 – Exact REST Countries API Version & Field Selection
-- **Status:** Pending Verification (Issue `#10`)
-- **Context:** REST Countries API versions and `?fields=` requirements can change over time.
-- **Action Required:** Verify live official documentation at `https://restcountries.com/` before defining endpoints and `CountrySummary` / `CountryDetails` TypeScript types.
+### D-007 – REST Countries v5 Migration, Field Selection & Pagination
+- **Status:** Accepted (Issue `#10`)
+- **Context:** Live verification during Issue `#10` showed that legacy `https://restcountries.com/v3.1/*` endpoints now return HTTP `301` with `countries.version_deprecated`, directing clients to REST Countries **v5** (`https://api.restcountries.com/countries/v5`). The v5 API wraps payloads in `data.objects` + `meta`, requires `Authorization: Bearer <API_KEY>`, defaults to `limit=25` (capped at `100` on free plans across ~249 countries), and uses `response_fields` / `response_fields_omit` instead of `v3.1` `?fields=`.
+- **Decision:**
+  - Target `https://api.restcountries.com/countries/v5` (overrideable via `EXPO_PUBLIC_REST_COUNTRIES_BASE_URL`), reading the API key from local `.env` (`EXPO_PUBLIC_REST_COUNTRIES_API_KEY`) without committing any secret or touching `SecureStore`.
+  - Define strict raw v5 payload types (`RestCountryV5`, `RestCountriesV5Response`) alongside normalized domain types (`CountrySummary`, `CountryDetails`) and pure defensive mappers (`src/features/countries/utils/countryMappers.ts`).
+  - Use `response_fields` projection for summary/search/region endpoints, `response_fields_omit=names.translations` on `getCountryByCode` (`codes.alpha_2` / `codes.alpha_3`), and a shared `queryFn` pagination loop (`limit=100` while `meta.more === true`) in `countriesApi.ts`.
+  - Pass an explicit REST Countries `Authorization` header (without `X-Requires-Auth`) so `baseApi`'s `prepareHeaders` never reads `SecureStore` or forwards DummyJSON user tokens.
+- **Alternatives Considered:** Relying on deprecated `v3.1` endpoints or hardcoding a demo API key in source control.
+- **Consequence:** Resilient v5 compliance, complete cached country coverage despite free-plan `limit=100` caps, compact payloads, and strict credential isolation between DummyJSON and REST Countries.
 
 ### D-008 – `AsyncStorage` vs. `MMKV` for Favourites Persistence
 - **Status:** Pending Confirmation (Issue `#2` / `#13`)

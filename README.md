@@ -4,7 +4,7 @@
 
 Pocket Passport is a cross-platform React Native mobile discovery app built for **IN3210 – Mobile Applications Development (Assignment 2)**. It enables users to authenticate securely, browse countries from a public API, inspect detailed country profiles, save personal favourites across sessions, and filter destinations efficiently with **Smart Search**.
 
-> **Current Development Status:** **Core foundation & full authentication flow complete (`#1`–`#9`).** Expo TypeScript app, theme/UI primitives, Redux Toolkit + RTK Query, typed React Navigation, Expo SecureStore token storage, DummyJSON login/session restoration, validated Login screen, and simulated Registration screen (`POST /users/add`) are implemented. Note: DummyJSON simulates user creation and does not persist new accounts for subsequent login. REST Countries discovery/details, Favourites, and Smart Search are not implemented yet.
+> **Current Development Status:** **Foundation, authentication, and typed REST Countries v5 API layer complete (`#1`–`#10`).** Expo TypeScript app, theme/UI primitives, Redux Toolkit + RTK Query, typed React Navigation, Expo SecureStore token storage, DummyJSON login/session restoration, validated Login screen, simulated Registration screen (`POST /users/add`), and typed REST Countries v5 discovery/details RTK Query endpoints + mappers are implemented. Country list UI, Country Details UI, Favourites persistence, and Smart Search UI are upcoming.
 
 ---
 
@@ -73,7 +73,7 @@ Travellers, students, and geography enthusiasts often need a lightweight mobile 
 ## External APIs
 
 - **DummyJSON (`https://dummyjson.com/docs/auth`):** Provides demo authentication and simulated user registration. Used strictly as the assignment auth provider; tokens are stored in platform-secure storage.
-- **REST Countries (`https://restcountries.com/`):** Public REST API providing country flags, names, capitals, regions, populations, currencies, languages, and borders.
+- **REST Countries v5 (`https://restcountries.com/docs/countries`):** Public REST API (`https://api.restcountries.com/countries/v5`) providing country flags, names, capitals, regions, populations, currencies, languages, and borders via an API key supplied in local `.env` (`EXPO_PUBLIC_REST_COUNTRIES_API_KEY`).
 
 See [docs/API_INTEGRATION.md](docs/API_INTEGRATION.md) for integration boundaries and verification guidelines.
 
@@ -108,6 +108,8 @@ See [docs/API_INTEGRATION.md](docs/API_INTEGRATION.md) for integration boundarie
 ### Installation
 ```bash
 npm install
+cp .env.example .env
+# Add your REST Countries v5 key to .env as EXPO_PUBLIC_REST_COUNTRIES_API_KEY=...
 ```
 
 ### Starting the Development Server

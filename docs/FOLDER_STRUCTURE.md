@@ -48,12 +48,12 @@ pocket-passport/
 │   │   │   ├── types/             # auth.types.ts
 │   │   │   └── validation/        # loginValidation.ts & registerValidation.ts
 │   │   ├── countries/
-│   │   │   ├── api/               # REST Countries RTK Query endpoints & normalizers
+│   │   │   ├── api/               # countriesApi.ts (REST Countries v5 RTK Query endpoints)
 │   │   │   ├── components/        # RegionFilterChips, CountryDetailRow, etc.
 │   │   │   ├── hooks/             # useDebounce, useCountriesSearch
 │   │   │   ├── screens/           # HomeScreen, CountryDetailsScreen
-│   │   │   ├── types/             # CountrySummary, CountryDetails
-│   │   │   └── utils/             # Pure Smart Search filter & formatting helpers
+│   │   │   ├── types/             # country.types.ts (RestCountryV5, CountrySummary, CountryDetails)
+│   │   │   └── utils/             # countryMappers.ts (normalizers, error extractor) & Smart Search helpers
 │   │   └── favourites/
 │   │       ├── components/
 │   │       ├── screens/           # FavouritesScreen

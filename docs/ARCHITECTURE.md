@@ -116,7 +116,13 @@ Pocket Passport follows a **feature-based, layered client architecture** with st
 - **Registration Form & Validation (`RegisterScreen.tsx`, `registerValidation.ts`):** Validates `firstName`, `lastName`, `username`, `email`, `password`, and client-only `confirmPassword` before submitting `{ firstName, lastName, username, email, password }` (never sending `confirmPassword`).
 - **Submission & Navigation Behavior (`authSession.ts`, `useAuth.ts`):** `registerSimulatedUser` executes the mutation with `{ track: false }` so registration passwords are never stored in Redux state, does **not** authenticate the user or persist tokens, clears sensitive form fields on success, explains DummyJSON's simulated-registration limitation, and offers a direct action to return to `Login`.
 
-## 11. Related Documents
+## 11. Country Discovery API Layer (`src/features/countries/`)
+
+- **Domain Models (`src/features/countries/types/country.types.ts`):** Separates raw REST Countries v5 response contracts (`RestCountryV5`, `RestCountriesV5Response`, `RestCountriesV5ErrorResponse`) from normalized app models (`CountrySummary`, `CountryDetails`, `CountryRegion`).
+- **Defensive Normalization (`src/features/countries/utils/countryMappers.ts`):** Pure helpers (`mapRestCountryToSummary`, `mapRestCountryToDetails`, `mapRestCountriesResponseToSummaries`, `extractRestCountriesErrorMessage`) prioritize primary capitals, safely handle missing optional fields (such as Antarctica omitting capitals, currencies, languages, borders, or maps), and normalize HTTP/network errors.
+- **RTK Query Endpoints (`src/features/countries/api/countriesApi.ts`):** Extends `baseApi` via `injectEndpoints` with 5-minute caching (`keepUnusedDataFor: 300`) and `Countries` / `CountryDetails` cache tags for `getAllCountries`, `searchCountriesByName`, `getCountriesByRegion`, and `getCountryByCode`. Summary endpoints project fields via `response_fields` and paginate `meta.more` (`limit=100`), while `getCountryByCode` selects `codes.alpha_2` or `codes.alpha_3` and omits `names.translations`. Requests attach `Authorization: Bearer <EXPO_PUBLIC_REST_COUNTRIES_API_KEY>` without `X-Requires-Auth`, preserving strict isolation from DummyJSON SecureStore tokens.
+
+## 12. Related Documents
 
 - Directory mapping: [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md)
 - API rules and error handling: [API_INTEGRATION.md](API_INTEGRATION.md)
