@@ -83,7 +83,16 @@ Pocket Passport follows a **feature-based, layered client architecture** with st
 - **Root Provider (`src/app/providers/ReduxProvider.tsx`):** Wraps the React Native root in `App.tsx` with `react-redux`'s `Provider`.
 - **Shared Base API & Multi-Origin Extension (`src/services/api/baseApi.ts`):** Uses `createApi` with a `fetchBaseQuery({ baseUrl: '' })` wrapper and shared `tagTypes` (`Auth`, `Countries`, `CountryDetails`). Future feature APIs (`authApi.ts` for DummyJSON and `countriesApi.ts` for REST Countries) will call `baseApi.injectEndpoints(...)` with their own verified service URLs so multiple external API origins share one Redux cache without coupling unrelated base URLs.
 
-## 7. Related Documents
+## 7. Navigation Architecture
+
+- **Root Navigation Gate (`src/navigation/RootNavigator.tsx`):** Separates unauthenticated (`AuthStack`) and authenticated (`MainStack`) flows. In Issue `#5`, `RootNavigator` uses a temporary local React state (`DevAuthFlowProvider`) solely to verify switching between both flows; in Issues `#6`–`#7`, this condition will read the authenticated Redux session selector (`useAppSelector`).
+- **Authentication Stack (`src/navigation/stacks/AuthStack.tsx`):** Native stack containing `Login` (`LoginScreen`) and `Register` (`RegisterScreen`).
+- **Main Application Stack (`src/navigation/stacks/MainStack.tsx`):** Wraps `BottomTabNavigator` (`MainTabs`) so future modal/main-level screens can extend cleanly without restructuring tabs.
+- **Bottom Tab Navigation (`src/navigation/tabs/BottomTabNavigator.tsx`):** Hosts `HomeTab` (`HomeStack`) and `FavouritesTab` (`FavouritesScreen`) using `@/theme` colors and Feather icons (`AppIcon`).
+- **Home Stack (`src/navigation/stacks/HomeStack.tsx`):** Native stack containing `Home` (`HomeScreen`) and `CountryDetails` (`CountryDetailsScreen`), passing only `{ countryCode: string }` in route parameters.
+- **Centralized Navigation Types (`src/navigation/types/navigation.types.ts`):** Defines `AuthStackParamList`, `HomeStackParamList`, `BottomTabParamList`, `MainStackParamList`, and composite screen prop helpers using React Navigation's `NavigatorScreenParams` and `CompositeScreenProps`.
+
+## 8. Related Documents
 
 - Directory mapping: [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md)
 - API rules and error handling: [API_INTEGRATION.md](API_INTEGRATION.md)

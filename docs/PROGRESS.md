@@ -2,6 +2,19 @@
 
 Keep entries chronological. Record only verified work, commands actually executed, and actual outcomes.
 
+## 2026-12-01 – Issue #5: Typed authentication and tab navigation implemented
+- Installed SDK 58-compatible React Navigation packages (`@react-navigation/native ^7.5.2`, `@react-navigation/native-stack ^7.21.1`, `@react-navigation/bottom-tabs ^7.22.0`, `react-native-screens ~4.30.1`).
+- Created centralized typed navigation params and screen prop helpers in `src/navigation/types/navigation.types.ts` (`AuthStackParamList`, `HomeStackParamList`, `BottomTabParamList`, `MainStackParamList`).
+- Implemented `AuthStack`, `HomeStack`, `BottomTabNavigator` (`Home` + `Favourites` with Feather icons and `@/theme` colors), `MainStack`, and `RootNavigator` (with temporary `DevAuthFlowProvider`).
+- Created placeholder screens (`LoginScreen`, `RegisterScreen`, `HomeScreen`, `CountryDetailsScreen`, `FavouritesScreen`) verifying `Login` ↔ `Register`, flow switching, and `Home` → `CountryDetails` passing `{ countryCode: 'LKA' }`.
+- Integrated `NavigationContainer` (with `@/theme` colors) and `RootNavigator` in `App.tsx` while preserving `ReduxProvider`.
+- Updated `docs/ARCHITECTURE.md`, `docs/FOLDER_STRUCTURE.md`, `docs/DECISIONS.md` (`D-011`), and `TASKS.md` (`NAV-01` marked `Completed`).
+- **Validation Results:**
+  - `npm run typecheck` (`tsc --noEmit`): Passed (0 errors).
+  - `npm run lint` (`expo lint .`): Passed (0 errors).
+  - `npx expo start --port 8081 --non-interactive`: Metro started and compiled iOS JS bundle (`HTTP 200`).
+  - **Platform Limitation:** Interactive tapping in iOS Simulator / Android Emulator was not run locally because full Xcode and Android SDK are not installed on this host.
+
 ## 2026-12-01 – Issue #4: Redux Toolkit store and RTK Query base API configured
 - Installed `@reduxjs/toolkit` (`^2.16.0`) and `react-redux` (`^9.3.1`) via `npx expo install`.
 - Created shared RTK Query `baseApi` in `src/services/api/baseApi.ts` with `fetchBaseQuery({ baseUrl: '' })` wrapper and `API_TAG_TYPES` (`Auth`, `Countries`, `CountryDetails`) supporting multi-origin `injectEndpoints`.

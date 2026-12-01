@@ -5,7 +5,7 @@ Update statuses only after implementation and verification are actually complete
 
 **Status Key:** `Not Started` · `In Progress` · `Completed` · `Blocked`
 
-> **Current Status:** Documentation (`#1`), Expo TypeScript initialization (`#2`), theme/UI primitives (`#3`), and Redux Toolkit/RTK Query foundation (`#4`) are complete. All feature implementation tasks below remain **Not Started**.
+> **Current Status:** Documentation (`#1`), Expo TypeScript initialization (`#2`), theme/UI primitives (`#3`), Redux Toolkit/RTK Query (`#4`), and typed navigation (`#5`) are complete. Auth, Country API, Favourites, Smart Search, and Tests remain **Not Started**.
 
 ---
 
@@ -44,7 +44,7 @@ Update statuses only after implementation and verification are actually complete
 
 | Task ID | Task Description | Status | Dependencies | GitHub Issue |
 |---|---|---|---|---|
-| `NAV-01` | Create typed root, `AuthNavigator`, `MainTabNavigator` (Home, Favourites), and `CountriesNavigator` (Home → Details) | Not Started | `UI-01`, `STATE-01` | `#5` |
+| `NAV-01` | Create typed navigation (`AuthStack`, `MainStack`, `BottomTabNavigator`, `HomeStack`, `RootNavigator`) and placeholder screens | Completed | `UI-01`, `STATE-01` | `#5` |
 | `AUTH-01` | Implement platform-secure token storage adapter (Keychain/Keystore via Expo SecureStore) with zero `AsyncStorage`/`MMKV` token usage | Not Started | `SETUP-03` | `#6` |
 | `AUTH-02` | Integrate DummyJSON login endpoint, auth session slice, startup session restoration, and logout cleanup | Not Started | `STATE-02`, `NAV-01`, `AUTH-01` | `#7` |
 | `AUTH-03` | Build Login screen with form validation, field errors, and authenticated user display in header/profile | Not Started | `UI-03`, `AUTH-02` | `#8` |
