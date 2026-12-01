@@ -14,11 +14,15 @@ This log documents key technical decisions, rationale, alternatives considered, 
 - **Consequence:** Keeps focus strictly on mobile engineering rubric criteria; cloud sync and social features remain deferred post-assignment extensions.
 
 ### D-002 – Redux Toolkit + RTK Query for State & API Management
-- **Status:** Accepted
+- **Status:** Accepted (Implemented in Issue `#4`)
 - **Context:** Assignment requires Redux Toolkit with RTK Query, thunks, or Redux-Saga, and an explanation of the choice in `README.md`.
-- **Decision:** Prefer **RTK Query** for remote API fetching, caching, loading/error states, and refetching; use standard Redux Toolkit slices for client-owned state (auth session state, favourites, optional dark mode).
-- **Alternatives Considered:** Async thunks alone, Redux-Saga.
-- **Consequence:** Eliminates boilerplate request/cache state while maintaining a single Redux store.
+- **Decision:**
+  - Use **Redux Toolkit** (`@reduxjs/toolkit ^2.16.0`) and **React Redux** (`react-redux ^9.3.1`) as the centralized state container (`src/store/index.ts`), with typed `.withTypes()` hooks (`src/store/hooks.ts`) and `ReduxProvider` (`src/app/providers/ReduxProvider.tsx`).
+  - Use **RTK Query** (`src/services/api/baseApi.ts`) for remote API fetching, caching, loading/error states, and tag-based invalidation (`API_TAG_TYPES`: `Auth`, `Countries`, `CountryDetails`).
+  - Configure `fetchBaseQuery({ baseUrl: '' })` inside `baseApi` so future feature APIs (`DummyJSON` auth and `REST Countries` discovery/details) extend a single store via `baseApi.injectEndpoints(...)` using their own distinct service URLs.
+  - Keep client-owned state (auth session metadata, favourites, optional dark mode) in focused Redux Toolkit slices rather than duplicating server responses.
+- **Alternatives Considered:** Async thunks alone, Redux-Saga, or separate `createApi` instances per external service.
+- **Consequence:** Eliminates manual request/cache boilerplate, keeps server state separate from client state, and avoids coupling DummyJSON and REST Countries base URLs.
 
 ### D-003 – Platform-Secure Token Storage Only
 - **Status:** Required / Accepted

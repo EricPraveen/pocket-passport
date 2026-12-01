@@ -15,8 +15,10 @@ pocket-passport/
 ├── docs/                          # Project planning, architecture, API, and QA documentation
 ├── src/
 │   ├── app/
-│   │   ├── InitialScreen.tsx      # Temporary design-system showcase screen
-│   │   ├── AppProviders.tsx       # Future Redux Provider, SafeAreaProvider, NavigationContainer
+│   │   ├── providers/
+│   │   │   └── ReduxProvider.tsx  # React Redux Provider wrapping the root store
+│   │   ├── InitialScreen.tsx      # Temporary design-system & Redux verification screen
+│   │   ├── AppProviders.tsx       # Future unified providers composition
 │   │   └── RootNavigator.tsx      # Future AuthNavigator vs MainTabNavigator switcher
 │   ├── api/
 │   │   ├── baseApi.ts             # RTK Query createApi configuration
@@ -62,11 +64,14 @@ pocket-passport/
 │   │   ├── MainTabNavigator.tsx
 │   │   └── CountriesNavigator.tsx # Home -> CountryDetails stack
 │   ├── services/
-│   │   ├── secureTokenStorage.ts  # Keychain/Keystore adapter (Expo SecureStore)
-│   │   └── favouritesStorage.ts   # AsyncStorage or MMKV adapter
+│   │   ├── api/
+│   │   │   └── baseApi.ts         # Shared RTK Query baseApi (injectEndpoints target)
+│   │   ├── secureTokenStorage.ts  # Future Keychain/Keystore adapter (Expo SecureStore)
+│   │   └── favouritesStorage.ts   # Future AsyncStorage or MMKV adapter
 │   ├── store/
-│   │   ├── index.ts               # Redux store setup
-│   │   └── hooks.ts               # Typed useAppDispatch & useAppSelector
+│   │   ├── index.ts               # Redux Toolkit store (API reducer + middleware)
+│   │   ├── hooks.ts               # Typed useAppDispatch, useAppSelector, useAppStore
+│   │   └── devVerificationSlice.ts # Temporary Issue #4 Redux smoke-check slice
 │   ├── hooks/                     # Shared custom hooks
 │   ├── theme/                     # Centralized design tokens & ThemeProvider
 │   │   ├── colors.ts
@@ -91,4 +96,4 @@ pocket-passport/
 - **No Cross-Feature Tight Coupling:** Features communicate through Redux state, navigation params, or shared components in `src/components/`.
 - **Co-Located or Mirrored Tests:** Pure utility/validation/reducer tests live in `__tests__/` or alongside their modules (`*.test.ts`).
 
-> **Note:** `src/theme/`, `src/components/ui/`, and `src/app/InitialScreen.tsx` are implemented (`#2`–`#3`). Remaining `src/` feature/store/navigation/service directories contain placeholders until their respective issues are implemented.
+> **Note:** `src/theme/`, `src/components/ui/`, `src/store/`, `src/services/api/baseApi.ts`, `src/app/providers/ReduxProvider.tsx`, and `src/app/InitialScreen.tsx` are implemented (`#2`–`#4`). Remaining `src/` feature/navigation/storage directories contain placeholders until their respective issues are implemented.

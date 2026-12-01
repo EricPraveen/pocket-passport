@@ -5,7 +5,7 @@ Update statuses only after implementation and verification are actually complete
 
 **Status Key:** `Not Started` · `In Progress` · `Completed` · `Blocked`
 
-> **Current Status:** Documentation (`#1`), Expo TypeScript initialization (`#2`), and theme/UI primitives (`#3`) are complete. All feature implementation tasks below remain **Not Started**.
+> **Current Status:** Documentation (`#1`), Expo TypeScript initialization (`#2`), theme/UI primitives (`#3`), and Redux Toolkit/RTK Query foundation (`#4`) are complete. All feature implementation tasks below remain **Not Started**.
 
 ---
 
@@ -37,8 +37,8 @@ Update statuses only after implementation and verification are actually complete
 
 | Task ID | Task Description | Status | Dependencies | GitHub Issue |
 |---|---|---|---|---|
-| `STATE-01` | Configure Redux store, typed `useAppDispatch` / `useAppSelector` hooks, and root `AppProviders` | Not Started | `SETUP-03` | `#4` |
-| `STATE-02` | Configure RTK Query `baseApi` and cache tag definitions | Not Started | `STATE-01` | `#4` |
+| `STATE-01` | Configure Redux store (`src/store/index.ts`), typed `.withTypes()` hooks (`src/store/hooks.ts`), and `ReduxProvider` | Completed | `SETUP-01` | `#4` |
+| `STATE-02` | Configure shared RTK Query `baseApi` (`src/services/api/baseApi.ts`) and cache tag definitions (`API_TAG_TYPES`) | Completed | `STATE-01` | `#4` |
 
 ## Phase 4: Authentication and Secure Session Management
 
