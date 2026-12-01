@@ -1,32 +1,46 @@
 # Git Workflow
 
-Use small, feature-focused commits rather than one final bulk commit.
+Pocket Passport follows a feature-branch and Pull Request workflow to maintain clean, incremental Git history—as required by the IN3210 assignment rubric (single bulk commits will lose marks).
 
-Suggested branch names:
-- `chore/project-setup`
-- `feat/auth-screens`
-- `feat/dummyjson-auth`
-- `feat/secure-session`
-- `feat/navigation`
-- `feat/countries-api`
-- `feat/country-home`
-- `feat/country-details`
-- `feat/smart-search`
-- `feat/favourites`
-- `test/core-flows`
-- `docs/submission`
+---
 
-Suggested commit messages:
-- `chore: initialise React Native TypeScript app`
-- `feat: add typed authentication navigation`
-- `feat: integrate DummyJSON login`
-- `feat: persist favourites locally`
-- `feat: add debounced country search`
-- `test: cover search and favourites logic`
-- `docs: add setup and architecture guide`
+## 1. Branch Naming Conventions
 
-Before each commit:
-1. Review `git diff`.
-2. Run relevant tests and lint.
-3. Ensure no secrets or local environment files are staged.
-4. Update task/progress documentation.
+Always branch off an up-to-date `main` branch. Never commit or push directly to `main`.
+
+| Prefix | Usage | Example |
+|---|---|---|
+| `docs/` | Documentation and planning updates | `docs/issue-1-project-guidance` |
+| `chore/` | Project setup, tooling, dependencies | `chore/issue-2-expo-setup` |
+| `feat/` | New application features | `feat/issue-6-secure-token-storage` |
+| `fix/` | Bug fixes | `fix/country-missing-capital` |
+| `test/` | Additional automated tests | `test/issue-15-core-flows` |
+
+---
+
+## 2. Commit Conventions
+
+Use **Conventional Commits** with concise, descriptive messages focused on a single task or feature:
+
+- `docs: add Pocket Passport project guidance`
+- `chore: initialize Expo TypeScript project`
+- `feat: configure Redux Toolkit store and RTK Query base API`
+- `feat: implement DummyJSON auth with SecureStore`
+- `feat: add debounced Smart Search and region chips`
+- `test: add Jest tests for validation, search, and favourites`
+
+---
+
+## 3. Pull Request & Main Branch Protection Expectations
+
+1. **One Issue per Branch/PR:** Implement one GitHub issue independently per branch and link the issue in the PR description.
+2. **Pre-PR Verification:** Before pushing or opening a PR:
+   - Inspect `git status` and `git diff`.
+   - Confirm no secrets, `.env` files, keystores, or build artefacts are staged.
+   - Run applicable lint, typecheck, and automated test commands.
+   - Update [../TASKS.md](../TASKS.md), [PROGRESS.md](PROGRESS.md), and [DECISIONS.md](DECISIONS.md) where relevant.
+3. **`main` Branch Protection Expectations:**
+   - Require Pull Requests before merging into `main`.
+   - Require passing CI status checks (`CI Pipeline` and `Security & Secret Scanning`) before merging.
+   - Restrict direct pushes and force pushes to `main`.
+   - Review changes thoroughly before merging; never merge failing PRs.

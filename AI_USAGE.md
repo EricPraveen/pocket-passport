@@ -1,26 +1,43 @@
-# AI Usage Log
+# AI Usage Disclosure – Pocket Passport
 
-The assignment requires an AI_USAGE.md file describing AI use and at least one example where AI output was corrected or changed, with the reason.
+## 1. Purpose of AI Assistance
 
-Keep this document truthful and update it throughout development. Do not invent usage or claim an AI suggestion was corrected unless that happened.
+This document transparently records how AI coding tools are used during the design and development of **Pocket Passport** for IN3210 – Mobile Applications Development (Assignment 2), in accordance with the assignment's academic integrity guidelines.
 
-## Tools used
-- Tool: [Fill in actual tool/model]
-- Purpose: [Explain the actual use: planning, debugging, code explanation, test ideas, etc.]
+## 2. Permitted Areas of AI Assistance
 
-## AI-assisted work log
+AI tools (such as coding assistants or LLMs) may be used to support:
+- Organizing project documentation and task breakdowns.
+- Reviewing architectural patterns (e.g., Redux Toolkit / RTK Query setup, typed React Navigation).
+- Drafting TypeScript interfaces, boilerplate components, and unit test scaffolding.
+- Debugging build, lint, or type errors.
 
-| Date | Task | AI tool | What was used | What I verified or changed |
+## 3. Developer Responsibilities
+
+The student remains fully accountable for every line of code, configuration, and documentation submitted:
+1. **Review & Comprehension:** Inspect and understand all AI-generated output thoroughly; be able to explain every module during the narrated demo walkthrough.
+2. **Verification Against Official Sources:** Verify all external API endpoints, query parameters, and response schemas (DummyJSON and REST Countries) against current official documentation rather than trusting AI memory.
+3. **Testing & Validation:** Run ESLint, TypeScript checks, automated Jest/Maestro tests, and real device/emulator verification before accepting any AI-assisted change.
+4. **Truthful Correction Logging:** Document at least one real instance where an AI suggestion was modified or corrected, explaining why and how the fix was verified. Never fabricate usage or corrections.
+
+---
+
+## 4. AI Usage Log
+
+> **Status:** **Pending.** No application implementation AI usage has occurred yet. Entries will be recorded chronologically below as development progresses.
+
+| Date | Task / Issue | AI Tool | AI Contribution | Developer Review / Verification / Correction |
 |---|---|---|---|---|
-| 2026-11-23 | Initial project planning | ChatGPT | Organised assignment requirements into project context, architecture, and task tracker | Verify all implementation decisions against assignment PDF before coding |
+| *Pending* | *To be recorded during implementation* | — | — | — |
 
-## Example of a correction (must be completed with a real example)
+---
 
-- AI suggestion/output: [Paste or summarise a real suggestion]
-- What I changed: [Describe the actual correction]
-- Why: [Explain technical or assignment-specific reason]
-- How I verified it: [Test, documentation, or manual check]
+## 5. Documented Example of Correcting AI Output
 
-## Student responsibility
+> **Status:** **Pending.** To be completed with an authentic correction encountered during application development or API integration.
 
-I am responsible for understanding, reviewing, testing, and being able to explain every line of code submitted. AI-generated code is not accepted as verified until I have inspected and tested it.
+- **Task / Context:** *Pending*
+- **AI Suggestion / Output:** *Pending*
+- **What Was Changed:** *Pending*
+- **Reason for Change:** *Pending*
+- **Verification Method:** *Pending*

@@ -1,89 +1,91 @@
 # Project Context – Pocket Passport
 
-## One-sentence description
+## 1. Project Name & Purpose
 
-Pocket Passport is a React Native mobile discovery app where users authenticate, browse countries, view country details, save favourites, and use a debounced Smart Search with region filter chips.
+**Pocket Passport** (*"Your world, in your pocket"*) is a cross-platform React Native mobile discovery application developed for **IN3210 – Mobile Applications Development (Assignment 2)**. It allows users to sign in, explore countries worldwide via a public API, inspect rich country profiles, save personal favourites persistently across restarts, and quickly narrow results using Smart Search.
 
-## User's assignment mapping
+## 2. Target Users & Use Cases
 
-Index number: **234163**
+- **Curious Travellers & Trip Planners:** Browse countries by region, compare basic demographics (capital, population, currencies, languages), and bookmark destinations for future trips.
+- **Students & Geography Learners:** Quickly search countries by name, filter by geographic region, and inspect structured country profiles on mobile.
 
-| Index digit | Value | Assignment mapping |
-|---|---:|---|
-| Last digit | 3 | Travel & Countries domain |
-| Second-last digit | 6 | Smart Search twist |
+## 3. Assignment Context
 
-The domain and twist are selected independently using the last and second-last digits respectively.
+- **Module:** IN3210 – Mobile Applications Development
+- **Assessment:** Assignment 2 – Build Your Own Discovery App
+- **Deadline:** 13 December 2026, 11:59 PM
+- **Student Index Number:** `234163`
+  - **Last digit (`3`):** **Travel & Countries** domain
+  - **Second-last digit (`6`):** **Smart Search** twist
 
-## Product goals
+## 4. Application Concept
 
-- Make country discovery easy and visually clear.
-- Show a useful lightweight country summary in the Home list.
-- Load detailed country information on the Details screen.
-- Let users save and revisit favourite countries.
-- Make country discovery efficient through debounced search and region filters.
-- Demonstrate sound mobile engineering: navigation, state management, API integration, persistence, validation, testing, and maintainable structure.
+Users begin at an authentication flow (Login or simulated Registration) backed by DummyJSON. Once authenticated, the app transitions to a bottom-tabbed workspace featuring **Home (Explore)** and **Favourites**. From Home, users browse country summary cards, apply debounced search and region filter chips, and tap any country card to open **Country Details**, which loads full country information by country code and allows toggling favourite status.
 
-## Core user journeys
+## 5. Functional Requirements
 
-### Authentication
-1. User opens app.
-2. User chooses Login or Register.
-3. Inputs are validated.
-4. Login calls DummyJSON.
-5. Successful session token is stored securely.
-6. User enters the authenticated app.
-7. User can log out; secure session is cleared.
+### Mandatory Assignment Features
+1. **User Authentication:**
+   - Login and Registration screens with client-side input validation and field-level error messages.
+   - Simulated registration via DummyJSON `POST /users/add`, redirecting to Login.
+   - Login via DummyJSON authentication endpoint; display the authenticated user's name in the header or profile.
+   - Secure auth token persistence and session restoration on launch; clear secure session on logout.
+2. **Navigation:**
+   - Separate unauthenticated (`Auth`) and authenticated (`Main`) navigation stacks.
+   - Bottom tab navigator containing at least **Home** and **Favourites**.
+   - **Home → Details** stack navigation with strictly typed route parameters (Details receives only the country code/ID).
+3. **Country Discovery (Home Screen):**
+   - Fetch country summary records from REST Countries API.
+   - Render cards with flag, common name, capital (with safe fallback), and region.
+   - Display explicit loading, error-with-retry, and empty states.
+4. **Country Details Screen:**
+   - Receive country identifier/code from route params and fetch country details independently.
+   - Display available fields (official name, flag/coat of arms, capital, region/subregion, population, area, currencies, languages, time zones, borders, maps link) while safely handling missing optional fields.
+   - Include a favourite toggle synchronized with app state and local storage.
+5. **Favourites:**
+   - Toggle favourite status from both the country list and Details screen.
+   - Display saved countries in the **Favourites** tab.
+   - Persist favourites locally across app restarts without duplicates.
+6. **Smart Search (Assigned Twist):**
+   - Debounced text search input so filtering/API work does not fire on every keystroke.
+   - Region filter chips (`All`, `Africa`, `Americas`, `Asia`, `Europe`, `Oceania`, etc.) that combine cleanly with search text.
+   - Clear empty state and reset option when no countries match.
 
-Registration is allowed to be simulated using DummyJSON `POST /users/add`, then redirecting the user to Login, as described by the assignment.
+## 6. Non-Functional Requirements
 
-### Country discovery
-1. Home loads countries from the selected public country API.
-2. Cards show a small set of fields (for example flag, common name, capital, region).
-3. Loading, error/retry, and empty states are visible.
-4. User taps a card.
-5. Details screen receives only the country identifier/code and fetches its own country data.
+- **Type Safety:** TypeScript throughout application and test code.
+- **Security:** Auth tokens stored strictly in platform-secure storage (iOS Keychain / Android Keystore via Expo SecureStore); never stored in `AsyncStorage` or `MMKV`, never logged, and never committed.
+- **Performance:** Debounced Smart Search (~300–400 ms) operating locally on cached country data; RTK Query caching and field-filtered API calls where supported to avoid overfetching.
+- **UI/UX & Accessibility:** Consistent centralized theme tokens, Feather icons across the app, responsive layouts across screen widths, and minimum touch target size of **48 dp / 44 pt**.
+- **Maintainability & Testing:** Feature-based folder structure, ESLint with zero errors, and at least three meaningful automated tests (Jest and/or Maestro).
 
-### Smart Search
-1. User types a country name.
-2. Search waits for a debounce interval before filtering or requesting.
-3. User can select a region filter chip.
-4. Search and region filter work together.
-5. If there are no matches, a clear empty state is displayed.
+## 7. Core User Flows
 
-### Favourites
-1. User toggles a favourite from a country card or details screen.
-2. The Favourites tab shows saved countries.
-3. Favourite state persists after app restart.
+### Authentication Flow
+`App Launch` → Check secure token storage → If valid session exists, enter `Main Tabs`; otherwise show `Login` (with link to `Register`) → Validate inputs → Call DummyJSON → Store token in SecureStore → Navigate to `Home`. Logout clears SecureStore and resets session state.
 
-## Data ownership
+### Country Discovery & Smart Search Flow
+`Home` loads summary list via RTK Query → User types in SearchBar → `useDebounce` delays update → Combined text + selected region chip filters loaded dataset → Displays matching cards or explicit Empty State with reset button.
 
-| Data | Source / persistence |
-|---|---|
-| Country names, flags, capitals, population, region, etc. | Public country API |
-| Login response and demo auth token | DummyJSON |
-| Auth token | Secure Keychain/Keystore storage |
-| Favourites | Local AsyncStorage or MMKV |
-| Search text and selected region | UI/client state |
-| Optional travel journal/trip ideas | Not in mandatory assignment scope |
+### Country Details & Favourites Flow
+User taps a country card → Navigates to `Details` with `{ countryCode }` → Details screen queries REST Countries by code → Renders profile with safe fallbacks → User taps favourite icon → Redux favourites slice updates and persists country code to `AsyncStorage`/`MMKV` → Reflected immediately in `Home`, `Details`, and `Favourites` tab across restarts.
 
-## Explicitly out of scope for assignment phase
+## 8. API Integration & Technology Stack
 
-- Custom backend server
-- PostgreSQL database
-- Cloud synchronisation
-- Community likes/dislikes
-- Public user reviews and ratings
-- Social feed
-- Real booking/payment functionality
+- **Stack:** React Native, **Expo** (preferred), TypeScript, Redux Toolkit + RTK Query, React Navigation, Expo SecureStore, AsyncStorage (or MMKV), Feather Icons (`@expo/vector-icons`), Jest.
+- **APIs:** DummyJSON (authentication) and REST Countries (country discovery/details). See [docs/API_INTEGRATION.md](docs/API_INTEGRATION.md).
 
-These can be considered after assignment delivery as a separate product extension. Do not implement them ahead of mandatory marks.
+## 9. Constraints & Assumptions
 
-## Quality principles
+- **No Custom Backend:** No Spring Boot, PostgreSQL, or custom server exists or is permitted in assignment scope.
+- **DummyJSON Simulated Registration:** `POST /users/add` simulates user creation and returns a mock response; it does not persist a real login account on DummyJSON servers. Users must log in using valid DummyJSON credentials after simulated registration (or handle demo flow clearly in UI/docs).
+- **REST Countries Optional Fields:** Some territories lack capitals, borders, or currencies; UI must never assume every field exists.
+- **Unresolved Decisions:** Exact choices (Expo confirmation, REST Countries endpoint/field list, `AsyncStorage` vs `MMKV`) are tracked in [docs/DECISIONS.md](docs/DECISIONS.md).
 
-- Prefer simple, testable functions.
-- Keep network calls out of screen components.
-- Keep API response types explicit.
-- Keep secure credentials separate from ordinary app data.
-- Provide accessible touch targets and readable states.
-- Document any deviation from the assignment.
+## 10. Scope Boundary: Mandatory vs. Optional
+
+| Category | Scope | Examples |
+|---|---|---|
+| **Mandatory Assignment** | Required for 100 base marks | Auth + SecureStore, Typed Navigation, REST Countries Home & Details, RTK Query, Persistent Favourites, Smart Search, Theme + Feather icons, $\ge 3$ tests, README, `AI_USAGE.md`, Demo video ($\le 3$ min) |
+| **Optional Bonus (+5 marks)** | Pick at most one **after** mandatory items are done | Dark mode toggle remembered across restarts (Issue `#16`), Reanimated interaction, or extra RNTL component tests |
+| **Out of Scope (Future Only)** | Not part of IN3210 Assignment 2 | Spring Boot + PostgreSQL backend, cloud trip sync, travel journal/photos, budget tracker, community reviews/likes |
