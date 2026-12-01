@@ -27,3 +27,6 @@ export type { AppScreenProps } from './AppScreen';
 
 export { AppText } from './AppText';
 export type { AppTextProps, AppTextVariant } from './AppText';
+
+export { ThemeToggleButton } from './ThemeToggleButton';
+export type { ThemeToggleButtonProps } from './ThemeToggleButton';

@@ -39,7 +39,7 @@ import {
   resolveCountryFlagImageUrl,
 } from '@/features/countries/utils/countryListUtils';
 import type { HomeStackScreenProps } from '@/navigation/types/navigation.types';
-import { colors, radius, spacing } from '@/theme';
+import { radius, spacing, useTheme } from '@/theme';
 
 type Props = HomeStackScreenProps<'CountryDetails'>;
 
@@ -47,6 +47,7 @@ export function CountryDetailsScreen({
   route,
   navigation,
 }: Props): React.JSX.Element {
+  const { colors } = useTheme();
   const { countryCode } = route.params;
   const { persistenceError, clearPersistenceError } = useFavourites();
   const { data, isLoading, isFetching, isError, error, refetch } =
@@ -193,12 +194,26 @@ export function CountryDetailsScreen({
             message="Showing saved details while the connection could not be refreshed."
             retryLabel="Retry"
             onRetry={handleRetry}
-            style={styles.inlineErrorCard}
+            style={[
+              styles.inlineErrorCard,
+              {
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+              },
+            ]}
           />
         ) : null}
 
         <AppCard style={styles.sectionCard}>
-          <View style={styles.flagFrame}>
+          <View
+            style={[
+              styles.flagFrame,
+              {
+                borderColor: colors.border,
+                backgroundColor: colors.surfaceMuted,
+              },
+            ]}
+          >
             {showFlagImage && flagImageUrl ? (
               <Image
                 source={{ uri: flagImageUrl }}
@@ -232,21 +247,36 @@ export function CountryDetailsScreen({
           <View style={styles.headerMetaRow}>
             <View style={styles.headerBadgesGroup}>
               {codeLabels.length > 0 ? (
-                <View style={styles.badge}>
+                <View
+                  style={[
+                    styles.badge,
+                    { backgroundColor: colors.primaryLight },
+                  ]}
+                >
                   <AppText variant="caption" color={colors.primaryDark}>
                     {codeLabels.join(' • ')}
                   </AppText>
                 </View>
               ) : null}
               {data.unMember === true ? (
-                <View style={styles.neutralBadge}>
+                <View
+                  style={[
+                    styles.neutralBadge,
+                    { backgroundColor: colors.surfaceMuted },
+                  ]}
+                >
                   <AppText variant="caption" color={colors.textSecondary}>
                     UN Member
                   </AppText>
                 </View>
               ) : null}
               {data.independent === true ? (
-                <View style={styles.neutralBadge}>
+                <View
+                  style={[
+                    styles.neutralBadge,
+                    { backgroundColor: colors.surfaceMuted },
+                  ]}
+                >
                   <AppText variant="caption" color={colors.textSecondary}>
                     Independent
                   </AppText>
@@ -330,7 +360,16 @@ export function CountryDetailsScreen({
           {data.languages.length > 0 ? (
             <View style={styles.chipContainer}>
               {data.languages.map((language) => (
-                <View key={language} style={styles.chip}>
+                <View
+                  key={language}
+                  style={[
+                    styles.chip,
+                    {
+                      backgroundColor: colors.surfaceMuted,
+                      borderColor: colors.border,
+                    },
+                  ]}
+                >
                   <AppText variant="caption" color={colors.textPrimary}>
                     {language}
                   </AppText>
@@ -398,7 +437,16 @@ export function CountryDetailsScreen({
           {data.timezones.length > 0 ? (
             <View style={styles.chipContainer}>
               {data.timezones.map((timezone) => (
-                <View key={timezone} style={styles.chip}>
+                <View
+                  key={timezone}
+                  style={[
+                    styles.chip,
+                    {
+                      backgroundColor: colors.surfaceMuted,
+                      borderColor: colors.border,
+                    },
+                  ]}
+                >
                   <AppText variant="caption" color={colors.textPrimary}>
                     {timezone}
                   </AppText>
@@ -498,7 +546,15 @@ export function CountryDetailsScreen({
             Coat of Arms
           </AppText>
           {showCoatOfArmsImage && coatOfArmsUrl ? (
-            <View style={styles.coatOfArmsFrame}>
+            <View
+              style={[
+                styles.coatOfArmsFrame,
+                {
+                  borderColor: colors.border,
+                  backgroundColor: colors.surfaceMuted,
+                },
+              ]}
+            >
               <Image
                 source={{ uri: coatOfArmsUrl }}
                 resizeMode="contain"
@@ -510,7 +566,12 @@ export function CountryDetailsScreen({
             </View>
           ) : (
             <View style={styles.coatFallbackRow}>
-              <View style={styles.coatFallbackBadge}>
+              <View
+                style={[
+                  styles.coatFallbackBadge,
+                  { backgroundColor: colors.surfaceMuted },
+                ]}
+              >
                 <AppIcon
                   name="shield"
                   size={20}
@@ -562,9 +623,7 @@ const styles = StyleSheet.create({
   inlineErrorCard: {
     padding: spacing.md,
     borderRadius: radius.lg,
-    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: colors.border,
   },
   sectionCard: {
     gap: spacing.sm,
@@ -576,8 +635,6 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     borderRadius: radius.lg,
     borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surfaceMuted,
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
@@ -615,13 +672,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     paddingVertical: 4,
     borderRadius: radius.full,
-    backgroundColor: colors.primaryLight,
   },
   neutralBadge: {
     paddingHorizontal: spacing.sm,
     paddingVertical: 4,
     borderRadius: radius.full,
-    backgroundColor: colors.surfaceMuted,
   },
   titleGroup: {
     gap: spacing.xs,
@@ -640,9 +695,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.xs,
     borderRadius: radius.md,
-    backgroundColor: colors.surfaceMuted,
     borderWidth: 1,
-    borderColor: colors.border,
   },
   listStack: {
     gap: spacing.xs,
@@ -667,8 +720,6 @@ const styles = StyleSheet.create({
     padding: spacing.sm,
     borderRadius: radius.lg,
     borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surfaceMuted,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -686,7 +737,6 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: radius.md,
-    backgroundColor: colors.surfaceMuted,
     alignItems: 'center',
     justifyContent: 'center',
   },

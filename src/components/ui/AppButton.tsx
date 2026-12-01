@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-import { colors, radius, spacing, typography } from '@/theme';
+import { radius, spacing, typography, useTheme, type Colors } from '@/theme';
 
 import { AppIcon, type FeatherIconName } from './AppIcon';
 import { AppText } from './AppText';
@@ -37,32 +37,36 @@ interface VariantPalette {
   textColor: string;
 }
 
-const variantPalettes: Record<AppButtonVariant, VariantPalette> = {
-  primary: {
-    background: colors.primary,
-    pressedBackground: colors.primaryDark,
-    borderColor: colors.primary,
-    textColor: colors.textInverse,
-  },
-  secondary: {
-    background: colors.primaryLight,
-    pressedBackground: colors.border,
-    borderColor: colors.primaryLight,
-    textColor: colors.primaryDark,
-  },
-  outline: {
-    background: colors.surface,
-    pressedBackground: colors.surfaceMuted,
-    borderColor: colors.borderStrong,
-    textColor: colors.textPrimary,
-  },
-  ghost: {
-    background: 'transparent',
-    pressedBackground: colors.surfaceMuted,
-    borderColor: 'transparent',
-    textColor: colors.primary,
-  },
-};
+function getVariantPalettes(
+  colors: Colors,
+): Record<AppButtonVariant, VariantPalette> {
+  return {
+    primary: {
+      background: colors.primary,
+      pressedBackground: colors.primaryDark,
+      borderColor: colors.primary,
+      textColor: colors.textInverse,
+    },
+    secondary: {
+      background: colors.primaryLight,
+      pressedBackground: colors.border,
+      borderColor: colors.primaryLight,
+      textColor: colors.primaryDark,
+    },
+    outline: {
+      background: colors.surface,
+      pressedBackground: colors.surfaceMuted,
+      borderColor: colors.borderStrong,
+      textColor: colors.textPrimary,
+    },
+    ghost: {
+      background: 'transparent',
+      pressedBackground: colors.surfaceMuted,
+      borderColor: 'transparent',
+      textColor: colors.primary,
+    },
+  };
+}
 
 export function AppButton({
   title,
@@ -77,8 +81,9 @@ export function AppButton({
   style,
   textStyle,
 }: AppButtonProps): React.JSX.Element {
+  const { colors } = useTheme();
   const isDisabled = disabled || loading;
-  const palette = variantPalettes[variant];
+  const palette = getVariantPalettes(colors)[variant];
   const resolvedTextColor = isDisabled ? colors.disabledText : palette.textColor;
 
   return (

@@ -28,7 +28,7 @@ import {
   type RegisterValidationErrors,
 } from '@/features/auth/validation/registerValidation';
 import type { AuthStackScreenProps } from '@/navigation/types/navigation.types';
-import { colors, radius, spacing } from '@/theme';
+import { radius, spacing, useTheme } from '@/theme';
 
 type Props = AuthStackScreenProps<'Register'>;
 
@@ -38,6 +38,7 @@ const SIMULATED_SUCCESS_MESSAGE =
   'Registration request completed successfully. DummyJSON simulates user creation, so this account may not be available for future login.';
 
 export function RegisterScreen({ navigation }: Props): React.JSX.Element {
+  const { colors } = useTheme();
   const { register, isRegistering } = useAuth();
 
   const [firstName, setFirstName] = React.useState('');
@@ -200,7 +201,9 @@ export function RegisterScreen({ navigation }: Props): React.JSX.Element {
         <View style={styles.container}>
           <View style={styles.header}>
             <View style={styles.brandRow}>
-              <View style={styles.badge}>
+              <View
+                style={[styles.badge, { backgroundColor: colors.primaryLight }]}
+              >
                 <AppIcon name="compass" size={22} color={colors.primary} />
               </View>
               <AppText variant="label" color={colors.primary}>
@@ -216,7 +219,13 @@ export function RegisterScreen({ navigation }: Props): React.JSX.Element {
 
           {successMessage ? (
             <View
-              style={styles.successBanner}
+              style={[
+                styles.successBanner,
+                {
+                  backgroundColor: colors.successBackground,
+                  borderColor: colors.success,
+                },
+              ]}
               accessibilityRole="alert"
               accessibilityLiveRegion="polite"
             >
@@ -237,7 +246,13 @@ export function RegisterScreen({ navigation }: Props): React.JSX.Element {
 
           {apiError ? (
             <View
-              style={styles.errorBanner}
+              style={[
+                styles.errorBanner,
+                {
+                  backgroundColor: colors.errorBackground,
+                  borderColor: colors.error,
+                },
+              ]}
               accessibilityRole="alert"
               accessibilityLiveRegion="polite"
             >
@@ -428,7 +443,6 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: radius.lg,
-    backgroundColor: colors.primaryLight,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -436,9 +450,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: spacing.sm,
-    backgroundColor: colors.successBackground,
     borderWidth: 1,
-    borderColor: colors.success,
     borderRadius: radius.md,
     padding: spacing.md,
   },
@@ -450,9 +462,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    backgroundColor: colors.errorBackground,
     borderWidth: 1,
-    borderColor: colors.error,
     borderRadius: radius.md,
     padding: spacing.md,
   },

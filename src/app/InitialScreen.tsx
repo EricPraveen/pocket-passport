@@ -17,9 +17,10 @@ import {
   resetVerificationDispatch,
 } from '@/store/devVerificationSlice';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { colors, radius, spacing } from '@/theme';
+import { radius, spacing, useTheme } from '@/theme';
 
 export function InitialScreen(): React.JSX.Element {
+  const { colors } = useTheme();
   const [sampleText, setSampleText] = useState('');
   const [showErrorPreview, setShowErrorPreview] = useState(false);
 
@@ -36,7 +37,12 @@ export function InitialScreen(): React.JSX.Element {
       <View style={styles.container}>
         <View style={styles.header}>
           <View style={styles.brandRow}>
-            <View style={styles.logoBadge}>
+            <View
+              style={[
+                styles.logoBadge,
+                { backgroundColor: colors.primaryLight },
+              ]}
+            >
               <AppIcon name="compass" size={22} color={colors.primary} />
             </View>
             <AppText variant="heading">Pocket Passport</AppText>
@@ -157,7 +163,6 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: radius.lg,
-    backgroundColor: colors.primaryLight,
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -2,7 +2,7 @@ import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppIcon, AppText } from '@/components/ui';
-import { colors, radius, spacing } from '@/theme';
+import { radius, spacing, useTheme } from '@/theme';
 
 export interface FavouritesErrorBannerProps {
   message: string | null;
@@ -17,12 +17,23 @@ export function FavouritesErrorBanner({
   message,
   onDismiss,
 }: FavouritesErrorBannerProps): React.JSX.Element | null {
+  const { colors } = useTheme();
+
   if (!message) {
     return null;
   }
 
   return (
-    <View style={styles.banner} accessibilityLiveRegion="polite">
+    <View
+      style={[
+        styles.banner,
+        {
+          backgroundColor: colors.errorBackground,
+          borderColor: colors.error,
+        },
+      ]}
+      accessibilityLiveRegion="polite"
+    >
       <AppIcon name="alert-circle" size={16} color={colors.error} />
       <AppText variant="caption" color={colors.error} style={styles.message}>
         {message}
@@ -47,9 +58,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
     borderRadius: radius.md,
-    backgroundColor: colors.errorBackground,
     borderWidth: 1,
-    borderColor: colors.error,
   },
   message: {
     flex: 1,

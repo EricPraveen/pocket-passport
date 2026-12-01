@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, type StyleProp, type TextProps, type TextStyle } from 'react-native';
 
-import { colors, typography } from '@/theme';
+import { typography, useTheme } from '@/theme';
 
 export type AppTextVariant =
   | 'heading'
@@ -27,15 +27,6 @@ const variantStyleMap: Record<AppTextVariant, TextStyle> = {
   label: typography.label,
 };
 
-const defaultColorMap: Record<AppTextVariant, string> = {
-  heading: colors.textPrimary,
-  title: colors.textPrimary,
-  subtitle: colors.textSecondary,
-  body: colors.textPrimary,
-  caption: colors.textSecondary,
-  label: colors.textPrimary,
-};
-
 export function AppText({
   variant = 'body',
   color,
@@ -44,6 +35,15 @@ export function AppText({
   children,
   ...rest
 }: AppTextProps): React.JSX.Element {
+  const { colors } = useTheme();
+  const defaultColorMap: Record<AppTextVariant, string> = {
+    heading: colors.textPrimary,
+    title: colors.textPrimary,
+    subtitle: colors.textSecondary,
+    body: colors.textPrimary,
+    caption: colors.textSecondary,
+    label: colors.textPrimary,
+  };
   const resolvedColor = color ?? defaultColorMap[variant];
 
   return (

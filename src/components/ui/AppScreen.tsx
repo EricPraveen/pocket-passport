@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
-import { colors, spacing } from '@/theme';
+import { spacing, useTheme } from '@/theme';
 
 export interface AppScreenProps {
   children: React.ReactNode;
@@ -29,20 +29,24 @@ export function AppScreen({
   scrollable = false,
   padded = true,
   edges = ['top', 'bottom', 'left', 'right'],
-  backgroundColor = colors.background,
-  statusBarStyle = 'dark',
+  backgroundColor,
+  statusBarStyle,
   refreshControl,
   style,
   contentContainerStyle,
 }: AppScreenProps): React.JSX.Element {
+  const { mode, colors } = useTheme();
+  const resolvedBackground = backgroundColor ?? colors.background;
+  const resolvedStatusBarStyle =
+    statusBarStyle ?? (mode === 'dark' ? 'light' : 'dark');
   const paddingStyle = padded ? styles.padded : undefined;
 
   return (
     <SafeAreaView
       edges={edges}
-      style={[styles.safeArea, { backgroundColor }, style]}
+      style={[styles.safeArea, { backgroundColor: resolvedBackground }, style]}
     >
-      <StatusBar style={statusBarStyle} />
+      <StatusBar style={resolvedStatusBarStyle} />
       {scrollable ? (
         <ScrollView
           style={styles.flex}

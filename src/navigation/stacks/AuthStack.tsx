@@ -4,11 +4,13 @@ import React from 'react';
 import { LoginScreen } from '@/features/auth/screens/LoginScreen';
 import { RegisterScreen } from '@/features/auth/screens/RegisterScreen';
 import type { AuthStackParamList } from '@/navigation/types/navigation.types';
-import { colors } from '@/theme';
+import { useTheme } from '@/theme';
 
 const Stack = createNativeStackNavigator<AuthStackParamList>();
 
 export function AuthStack(): React.JSX.Element {
+  const { colors } = useTheme();
+
   return (
     <Stack.Navigator
       initialRouteName="Login"

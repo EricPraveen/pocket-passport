@@ -2,6 +2,20 @@
 
 Keep entries chronological. Record only verified work, commands actually executed, and actual outcomes.
 
+## 2026-12-02 – Issue #16 (Optional Assignment Bonus): Remembered Light and Dark Mode implemented
+- Added complete high-contrast Light and Dark color palettes (`lightColors`, `darkColors`, `getColors`, `ThemeMode`) in `src/theme/colors.ts` and dynamic theme builder (`getTheme`, `lightTheme`, `darkTheme`) in `src/theme/ThemeProvider.tsx`.
+- Created Redux Toolkit `themeSlice` (`src/theme/themeSlice.ts`, registered as `theme` in `src/store/index.ts`), `AsyncStorage` persistence adapter (`src/theme/themeStorage.ts` under separate key `pocket_passport_theme_mode_v1`, never touching `SecureStore`), `themeSession.ts` (`restoreThemePreference`, `updateThemePreference`, `toggleThemePreference`), and `useThemePreference` hook (`src/theme/useThemePreference.ts`).
+- Implemented `src/app/AppShell.tsx` to restore the persisted theme preference before mounting `ThemeProvider`, `StatusBar`, `NavigationContainer` (`buildNavigationTheme`), and `RootNavigator`, defaulting safely to Light Mode on missing/invalid data or read failure without blocking indefinitely or overriding user preference with device OS theme.
+- Built accessible `ThemeToggleButton` (`src/components/ui/ThemeToggleButton.tsx`) placed in `LoginScreen` and `HomeScreen` headers (`>= 48` dp target) and converted all shared UI primitives (`src/components/ui/*`), stacks/tabs (`AuthStack`, `HomeStack`, `MainStack`, `BottomTabNavigator`), `LoginScreen`, `RegisterScreen`, `HomeScreen`, `CountryCard`, `RegionFilterChips`, `CountryDetailsScreen`, `DetailInfoRow`, `FavouritesScreen`, `FavouriteButton`, and `FavouritesErrorBanner` to read live colors via `useTheme()`.
+- Added `jest.setup.js` using AsyncStorage's built-in Jest mock and wrote 7 tests in `__tests__/themeDarkMode.test.ts` covering defaults, valid/invalid restores, storage failure fallback, toggle persistence, `AppShell` navigation/status bar theming, UI components in both themes, and auth/favourites state isolation.
+- Updated `TASKS.md` (`BONUS-01` marked `Completed`), `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` (`D-013`), `docs/FOLDER_STRUCTURE.md`, `docs/TEST_PLAN.md`, `AI_USAGE.md`, and `README.md`.
+- **Validation Results:**
+  - `npm run test:coverage -- --ci --coverageReporters="text-summary"`: Passed (**21 suites, 121/121 tests**; Statements `84.91%`, Branches `68.71%`, Functions `76.92%`, Lines `85.42%`).
+  - `npm run typecheck` (`tsc --noEmit`): Passed (0 errors).
+  - `npm run lint` (`expo lint .`) & `npx eslint __tests__/*.ts jest.setup.js`: Passed (0 errors, 0 warnings).
+  - `npx expo export --platform ios`: Bundled `index.ts` (960 modules) cleanly.
+  - **Limitation:** Jest tests mock `@react-native-async-storage/async-storage`, `expo-secure-store`, and `useGetAllCountriesQuery`; interactive visual verification across Light/Dark Mode on a real device/simulator remains for Issue `#17`.
+
 ## 2026-12-02 – Issue #15: Meaningful automated tests for core assignment flows added
 - Audited test infrastructure (`jest.config.js`, `package.json`, existing 19 suites) and identified coverage gaps in `useAuth`, `useFavourites`, `authSlice` selectors, `favouritesSlice` error/pending selectors, `FavouritesErrorBanner`, and multi-step end-to-end flows across modules.
 - Added `test:watch` (`jest --watch`) and `test:coverage` (`jest --coverage`) scripts in `package.json` plus `collectCoverageFrom` rules in `jest.config.js`.

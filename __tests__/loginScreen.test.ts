@@ -10,6 +10,7 @@ import {
 import { useAuth, type UseAuthResult } from '@/features/auth/hooks/useAuth';
 import { LoginScreen } from '@/features/auth/screens/LoginScreen';
 import type { AuthStackScreenProps } from '@/navigation/types/navigation.types';
+import { theme } from '@/theme';
 
 jest.mock('@expo/vector-icons/Feather', () => () => null);
 
@@ -142,6 +143,7 @@ describe('LoginScreen', () => {
     jest.spyOn(React, 'useRef').mockImplementation((initialValue) => ({
       current: initialValue,
     }));
+    jest.spyOn(React, 'useContext').mockReturnValue(theme);
 
     setupAuthMock();
   });

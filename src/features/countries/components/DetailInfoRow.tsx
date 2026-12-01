@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AppIcon, AppText, type FeatherIconName } from '@/components/ui';
-import { colors, spacing } from '@/theme';
+import { spacing, useTheme } from '@/theme';
 
 export interface DetailInfoRowProps {
   label: string;
@@ -18,6 +18,8 @@ export function DetailInfoRow({
   value,
   icon,
 }: DetailInfoRowProps): React.JSX.Element {
+  const { colors } = useTheme();
+
   return (
     <View style={styles.row}>
       <View style={styles.labelGroup}>

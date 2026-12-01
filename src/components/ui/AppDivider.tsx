@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { colors, spacing, type SpacingKey } from '@/theme';
+import { spacing, useTheme, type SpacingKey } from '@/theme';
 
 export interface AppDividerProps {
   spacingSize?: SpacingKey;
@@ -11,16 +11,20 @@ export interface AppDividerProps {
 
 export function AppDivider({
   spacingSize = 'md',
-  color = colors.divider,
+  color,
   style,
 }: AppDividerProps): React.JSX.Element {
+  const { colors } = useTheme();
   const verticalMargin = spacing[spacingSize];
 
   return (
     <View
       style={[
         styles.divider,
-        { marginVertical: verticalMargin, backgroundColor: color },
+        {
+          marginVertical: verticalMargin,
+          backgroundColor: color ?? colors.divider,
+        },
         style,
       ]}
       accessibilityElementsHidden

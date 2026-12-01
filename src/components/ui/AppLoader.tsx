@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-import { colors, spacing } from '@/theme';
+import { spacing, useTheme } from '@/theme';
 
 import { AppText } from './AppText';
 
@@ -22,10 +22,12 @@ export interface AppLoaderProps {
 export function AppLoader({
   message,
   size = 'large',
-  color = colors.primary,
+  color,
   accessibilityLabel,
   style,
 }: AppLoaderProps): React.JSX.Element {
+  const { colors } = useTheme();
+
   return (
     <View
       style={[styles.container, style]}
@@ -34,7 +36,7 @@ export function AppLoader({
       accessibilityLabel={accessibilityLabel ?? message ?? 'Loading'}
       accessibilityLiveRegion="polite"
     >
-      <ActivityIndicator size={size} color={color} />
+      <ActivityIndicator size={size} color={color ?? colors.primary} />
       {message ? (
         <AppText variant="caption" align="center" style={styles.message}>
           {message}

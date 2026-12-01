@@ -15,6 +15,7 @@ import {
   AppInput,
   AppScreen,
   AppText,
+  ThemeToggleButton,
 } from '@/components/ui';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import {
@@ -24,11 +25,12 @@ import {
   type LoginValidationErrors,
 } from '@/features/auth/validation/loginValidation';
 import type { AuthStackScreenProps } from '@/navigation/types/navigation.types';
-import { colors, radius, spacing } from '@/theme';
+import { radius, spacing, useTheme } from '@/theme';
 
 type Props = AuthStackScreenProps<'Login'>;
 
 export function LoginScreen({ navigation }: Props): React.JSX.Element {
+  const { colors } = useTheme();
   const {
     login,
     isLoggingIn,
@@ -102,12 +104,20 @@ export function LoginScreen({ navigation }: Props): React.JSX.Element {
         <View style={styles.container}>
           <View style={styles.header}>
             <View style={styles.brandRow}>
-              <View style={styles.badge}>
-                <AppIcon name="compass" size={22} color={colors.primary} />
+              <View style={styles.brandLeft}>
+                <View
+                  style={[
+                    styles.badge,
+                    { backgroundColor: colors.primaryLight },
+                  ]}
+                >
+                  <AppIcon name="compass" size={22} color={colors.primary} />
+                </View>
+                <AppText variant="label" color={colors.primary}>
+                  Pocket Passport
+                </AppText>
               </View>
-              <AppText variant="label" color={colors.primary}>
-                Pocket Passport
-              </AppText>
+              <ThemeToggleButton />
             </View>
             <AppText variant="heading">Welcome Back</AppText>
             <AppText variant="body" color={colors.textSecondary}>
@@ -117,7 +127,13 @@ export function LoginScreen({ navigation }: Props): React.JSX.Element {
 
           {error ? (
             <View
-              style={styles.errorBanner}
+              style={[
+                styles.errorBanner,
+                {
+                  backgroundColor: colors.errorBackground,
+                  borderColor: colors.error,
+                },
+              ]}
               accessibilityRole="alert"
               accessibilityLiveRegion="polite"
             >
@@ -234,14 +250,19 @@ const styles = StyleSheet.create({
   brandRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
     gap: spacing.sm,
     marginBottom: spacing.xs,
+  },
+  brandLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
   },
   badge: {
     width: 40,
     height: 40,
     borderRadius: radius.lg,
-    backgroundColor: colors.primaryLight,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -249,9 +270,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    backgroundColor: colors.errorBackground,
     borderWidth: 1,
-    borderColor: colors.error,
     borderRadius: radius.md,
     padding: spacing.md,
   },

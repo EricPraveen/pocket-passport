@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-import { colors, radius, shadows, spacing, type SpacingKey } from '@/theme';
+import { radius, shadows, spacing, useTheme, type SpacingKey } from '@/theme';
 
 export interface AppCardProps extends ViewProps {
   children: React.ReactNode;
@@ -25,14 +25,17 @@ export function AppCard({
   style,
   ...rest
 }: AppCardProps): React.JSX.Element {
+  const { colors } = useTheme();
   const resolvedPadding = typeof padding === 'number' ? padding : spacing[padding];
 
   return (
     <View
       style={[
         styles.card,
-        { padding: resolvedPadding },
-        bordered ? styles.bordered : undefined,
+        { backgroundColor: colors.surface, padding: resolvedPadding },
+        bordered
+          ? [styles.bordered, { borderColor: colors.border }]
+          : undefined,
         elevated ? shadows.sm : shadows.none,
         style,
       ]}
@@ -45,11 +48,9 @@ export function AppCard({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: colors.surface,
     borderRadius: radius.xl,
   },
   bordered: {
     borderWidth: 1,
-    borderColor: colors.border,
   },
 });

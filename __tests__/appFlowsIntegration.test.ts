@@ -48,6 +48,7 @@ import { baseApi } from '@/services/api/baseApi';
 import { SECURE_STORAGE_KEYS } from '@/services/storage/storageKeys';
 import { devVerificationReducer } from '@/store/devVerificationSlice';
 import { useAppDispatch, useAppSelector, useAppStore } from '@/store/hooks';
+import { theme, themeReducer } from '@/theme';
 
 jest.mock('@expo/vector-icons/Feather', () => () => null);
 
@@ -93,6 +94,7 @@ function createAppTestStore() {
     [baseApi.reducerPath]: baseApi.reducer,
     auth: authReducer,
     favourites: favouritesReducer,
+    theme: themeReducer,
     devVerification: devVerificationReducer,
   });
 
@@ -336,6 +338,7 @@ describe('Core Assignment Flow Integration Tests', () => {
 
     jest.spyOn(React, 'useMemo').mockImplementation((factory) => factory());
     jest.spyOn(React, 'useCallback').mockImplementation((fn) => fn);
+    jest.spyOn(React, 'useContext').mockReturnValue(theme);
   });
 
   afterEach(async () => {

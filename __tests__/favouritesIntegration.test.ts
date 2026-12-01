@@ -31,6 +31,7 @@ import {
 import { FAVOURITES_STORAGE_KEY } from '@/features/favourites/storage/favouritesStorage';
 import type { FavouritesTabScreenProps } from '@/navigation/types/navigation.types';
 import { baseApi } from '@/services/api/baseApi';
+import { theme } from '@/theme';
 
 jest.mock('@expo/vector-icons/Feather', () => () => null);
 
@@ -137,6 +138,7 @@ describe('Favourites synchronization, FavouriteButton, and FavouritesScreen', ()
     ) as unknown as typeof React.useState);
     jest.spyOn(React, 'useMemo').mockImplementation((factory) => factory());
     jest.spyOn(React, 'useCallback').mockImplementation((fn) => fn);
+    jest.spyOn(React, 'useContext').mockReturnValue(theme);
   });
 
   afterEach(() => {

@@ -13,6 +13,7 @@ import {
   filterCountriesSmartSearch,
 } from '@/features/countries/utils/countryListUtils';
 import { useDebounce } from '@/hooks/useDebounce';
+import { theme } from '@/theme';
 
 jest.mock('@expo/vector-icons/Feather', () => () => null);
 
@@ -177,6 +178,7 @@ describe('Smart Search & Region Filter Chips', () => {
 
     jest.spyOn(React, 'useMemo').mockImplementation((factory) => factory());
     jest.spyOn(React, 'useCallback').mockImplementation((fn) => fn);
+    jest.spyOn(React, 'useContext').mockReturnValue(theme);
   });
 
   afterEach(() => {

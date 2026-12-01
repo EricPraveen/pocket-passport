@@ -10,7 +10,7 @@ import {
   getCountryDisplayRegion,
   resolveCountryFlagImageUrl,
 } from '@/features/countries/utils/countryListUtils';
-import { colors, radius, spacing } from '@/theme';
+import { radius, spacing, useTheme } from '@/theme';
 
 export interface CountryCardProps {
   country: CountrySummary;
@@ -21,6 +21,7 @@ function CountryCardComponent({
   country,
   onPress,
 }: CountryCardProps): React.JSX.Element {
+  const { colors } = useTheme();
   const flagImageUrl = resolveCountryFlagImageUrl(country.flagPngUrl);
   const [failedImageUrl, setFailedImageUrl] = React.useState<string | null>(
     null,
@@ -65,7 +66,15 @@ function CountryCardComponent({
             pressed ? styles.pressed : undefined,
           ]}
         >
-          <View style={styles.flagFrame}>
+          <View
+            style={[
+              styles.flagFrame,
+              {
+                borderColor: colors.border,
+                backgroundColor: colors.surfaceMuted,
+              },
+            ]}
+          >
             {shouldRenderImage && flagImageUrl ? (
               <Image
                 source={{ uri: flagImageUrl }}
@@ -77,7 +86,10 @@ function CountryCardComponent({
               />
             ) : (
               <View
-                style={styles.flagFallback}
+                style={[
+                  styles.flagFallback,
+                  { backgroundColor: colors.surfaceMuted },
+                ]}
                 accessible
                 accessibilityLabel={flagAccessibilityLabel}
               >
@@ -105,7 +117,12 @@ function CountryCardComponent({
               >
                 {country.commonName}
               </AppText>
-              <View style={styles.regionPill}>
+              <View
+                style={[
+                  styles.regionPill,
+                  { backgroundColor: colors.primaryLight },
+                ]}
+              >
                 <AppText
                   variant="caption"
                   color={colors.primaryDark}
@@ -206,8 +223,6 @@ const styles = StyleSheet.create({
     aspectRatio: 3 / 2,
     borderRadius: radius.md,
     borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surfaceMuted,
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
@@ -221,7 +236,6 @@ const styles = StyleSheet.create({
     height: '100%',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.surfaceMuted,
   },
   flagEmoji: {
     fontSize: 26,
@@ -244,7 +258,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     paddingVertical: 2,
     borderRadius: radius.full,
-    backgroundColor: colors.primaryLight,
   },
   metaList: {
     gap: 2,

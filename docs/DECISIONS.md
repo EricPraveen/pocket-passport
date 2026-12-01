@@ -123,3 +123,13 @@ This log documents key technical decisions, rationale, alternatives considered, 
   - **Distinguishing Invalid Tokens vs. Network Failures:** Startup restoration clears the stored token on HTTP `401`/`403` from `/auth/me`, whereas network/5xx errors preserve the token and surface `restorationErrorType: 'network'` for retry.
 - **Alternatives Considered:** Storing tokens in Redux state, or deleting saved tokens on every restoration error regardless of cause.
 - **Consequence:** Zero credential exposure in Redux state or logs, clean separation between DummyJSON and public APIs, and resilient offline startup behavior.
+
+### D-013 – Remembered Light/Dark Theme Architecture (Optional Bonus)
+- **Status:** Accepted (Issue `#16`)
+- **Context:** Pocket Passport requires an optional persistent Light/Dark mode toggle that restores cleanly on startup without flickering, affecting `SecureStore` credentials, or drifting into OS-driven overrides.
+- **Decision:**
+  - Extend `src/theme/colors.ts` and `ThemeProvider.tsx` with centralized `lightColors`/`darkColors` and `getTheme(mode)` consumed via `useTheme()` across every shared UI primitive, navigator, and screen.
+  - Manage theme state in `themeSlice.ts` (`mode`, `isInitialized`, `isLoading`, `persistenceError`), persisting only `'light' | 'dark'` in `AsyncStorage` (`pocket_passport_theme_mode_v1`) via `themeStorage.ts` and `themeSession.ts` (never `SecureStore`), defaulting cleanly to `'light'` on missing, corrupted, or failed reads.
+  - Gate app rendering behind `AppShell` (`src/app/AppShell.tsx`) until `selectThemeIsInitialized` is `true`, keeping `ThemeProvider`, `NavigationContainer`, and `StatusBar` synchronized to the user's saved selection without automatic system-appearance overrides.
+- **Alternatives Considered:** Static `Appearance.getColorScheme()` syncing, duplicating AsyncStorage logic per screen, or building a separate full-screen Settings tab.
+- **Consequence:** Zero theme flicker on cold start, clean contrast in both modes, shared `ThemeToggleButton` accessibility across Login and Home, and untouched auth/favourites state when toggling themes.

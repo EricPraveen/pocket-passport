@@ -5,6 +5,7 @@ import { AppIcon, AppText } from '@/components/ui';
 import { CountryCard } from '@/features/countries/components/CountryCard';
 import type { CountrySummary } from '@/features/countries/types/country.types';
 import { FavouriteButton } from '@/features/favourites/components/FavouriteButton';
+import { theme } from '@/theme';
 
 jest.mock('@expo/vector-icons/Feather', () => () => null);
 
@@ -122,6 +123,7 @@ describe('CountryCard', () => {
         };
         return [stateSlots[currentIndex], setState];
       }) as typeof React.useState);
+    jest.spyOn(React, 'useContext').mockReturnValue(theme);
   });
 
   afterEach(() => {

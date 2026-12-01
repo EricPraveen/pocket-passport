@@ -26,7 +26,7 @@ import { FavouritesErrorBanner } from '@/features/favourites/components/Favourit
 import { useFavourites } from '@/features/favourites/hooks/useFavourites';
 import { resolveFavouriteCountries } from '@/features/favourites/utils/favouritesUtils';
 import type { FavouritesTabScreenProps } from '@/navigation/types/navigation.types';
-import { colors, radius, spacing } from '@/theme';
+import { radius, spacing, useTheme } from '@/theme';
 
 function extractCountryKey(item: CountrySummary): string {
   return item.cca3 || item.cca2 || item.commonName;
@@ -35,6 +35,7 @@ function extractCountryKey(item: CountrySummary): string {
 export function FavouritesScreen({
   navigation,
 }: FavouritesTabScreenProps): React.JSX.Element {
+  const { colors } = useTheme();
   const {
     countryCodes,
     isLoading: isFavouritesLoading,
@@ -155,7 +156,12 @@ export function FavouritesScreen({
                 Your shortlisted destinations stored locally on this device
               </AppText>
             </View>
-            <View style={styles.countBadge}>
+            <View
+              style={[
+                styles.countBadge,
+                { backgroundColor: colors.primaryLight },
+              ]}
+            >
               <AppText variant="label" color={colors.primaryDark}>
                 {countryCodes.length}
               </AppText>
@@ -217,7 +223,12 @@ export function FavouritesScreen({
                           accessibilityLabel={`Open country details for ${code}`}
                           style={styles.fallbackPressable}
                         >
-                          <View style={styles.codeBadge}>
+                          <View
+                            style={[
+                              styles.codeBadge,
+                              { backgroundColor: colors.primaryLight },
+                            ]}
+                          >
                             <AppIcon
                               name="globe"
                               size={18}
@@ -277,7 +288,6 @@ const styles = StyleSheet.create({
     height: 36,
     paddingHorizontal: spacing.sm,
     borderRadius: radius.full,
-    backgroundColor: colors.primaryLight,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -317,7 +327,6 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: radius.md,
-    backgroundColor: colors.primaryLight,
     alignItems: 'center',
     justifyContent: 'center',
   },

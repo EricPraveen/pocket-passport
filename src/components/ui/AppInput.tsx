@@ -10,7 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-import { colors, radius, spacing, typography } from '@/theme';
+import { radius, spacing, typography, useTheme } from '@/theme';
 
 import { AppIcon, type FeatherIconName } from './AppIcon';
 import { AppText } from './AppText';
@@ -62,6 +62,7 @@ export function AppInput({
   onBlur,
   ...rest
 }: AppInputProps): React.JSX.Element {
+  const { colors } = useTheme();
   const [isFocused, setIsFocused] = useState(false);
   const hasError = Boolean(error && error.trim().length > 0);
   const borderColor = hasError
@@ -117,7 +118,7 @@ export function AppInput({
           accessibilityState={{ disabled }}
           style={[
             styles.input,
-            disabled ? styles.disabledInput : undefined,
+            { color: disabled ? colors.disabledText : colors.textPrimary },
           ]}
           onFocus={(event) => {
             setIsFocused(true);
@@ -194,11 +195,7 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: spacing.touchTargetMin,
     ...typography.body,
-    color: colors.textPrimary,
     paddingVertical: spacing.sm,
-  },
-  disabledInput: {
-    color: colors.disabledText,
   },
   accessory: {
     alignItems: 'center',

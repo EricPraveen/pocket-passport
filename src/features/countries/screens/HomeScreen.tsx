@@ -15,6 +15,7 @@ import {
   AppLoader,
   AppScreen,
   AppText,
+  ThemeToggleButton,
 } from '@/components/ui';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import { useGetAllCountriesQuery } from '@/features/countries/api/countriesApi';
@@ -27,7 +28,7 @@ import { extractRestCountriesErrorMessage } from '@/features/countries/utils/cou
 import { FavouritesErrorBanner } from '@/features/favourites/components/FavouritesErrorBanner';
 import { useFavourites } from '@/features/favourites/hooks/useFavourites';
 import type { HomeStackScreenProps } from '@/navigation/types/navigation.types';
-import { colors, radius, spacing } from '@/theme';
+import { radius, spacing, useTheme } from '@/theme';
 
 type Props = HomeStackScreenProps<'Home'>;
 
@@ -45,6 +46,7 @@ function extractCountryKey(item: CountrySummary): string {
 }
 
 export function HomeScreen({ navigation }: Props): React.JSX.Element {
+  const { colors } = useTheme();
   const { user, logout } = useAuth();
   const { persistenceError, clearPersistenceError } = useFavourites();
   const {
@@ -185,10 +187,20 @@ export function HomeScreen({ navigation }: Props): React.JSX.Element {
   return (
     <AppScreen edges={['left', 'right']} padded={false}>
       <View style={styles.container}>
-        <View style={styles.headerSection}>
+        <View
+          style={[
+            styles.headerSection,
+            { backgroundColor: colors.background },
+          ]}
+        >
           <View style={styles.brandRow}>
             <View style={styles.brandLeft}>
-              <View style={styles.brandBadge}>
+              <View
+                style={[
+                  styles.brandBadge,
+                  { backgroundColor: colors.primaryLight },
+                ]}
+              >
                 <AppIcon name="globe" size={16} color={colors.primary} />
               </View>
               <AppText variant="label" color={colors.primaryDark}>
@@ -201,17 +213,26 @@ export function HomeScreen({ navigation }: Props): React.JSX.Element {
               ) : null}
             </View>
 
-            <Pressable
-              onPress={handleLogout}
-              accessibilityRole="button"
-              accessibilityLabel="Sign out"
-              style={({ pressed }) => [
-                styles.logoutButton,
-                pressed ? styles.pressedButton : undefined,
-              ]}
-            >
-              <AppIcon name="log-out" size={18} color={colors.textSecondary} />
-            </Pressable>
+            <View style={styles.headerActions}>
+              <ThemeToggleButton />
+              <Pressable
+                onPress={handleLogout}
+                accessibilityRole="button"
+                accessibilityLabel="Sign out"
+                style={({ pressed }) => [
+                  styles.logoutButton,
+                  pressed
+                    ? { backgroundColor: colors.surfaceMuted }
+                    : undefined,
+                ]}
+              >
+                <AppIcon
+                  name="log-out"
+                  size={18}
+                  color={colors.textSecondary}
+                />
+              </Pressable>
+            </View>
           </View>
 
           <View style={styles.titleBlock}>
@@ -294,7 +315,13 @@ export function HomeScreen({ navigation }: Props): React.JSX.Element {
                       message={getHomeErrorMessage(error)}
                       retryLabel="Retry"
                       onRetry={handleRetry}
-                      style={styles.inlineErrorCard}
+                      style={[
+                        styles.inlineErrorCard,
+                        {
+                          backgroundColor: colors.surface,
+                          borderColor: colors.border,
+                        },
+                      ]}
                     />
                   </View>
                 ) : undefined
@@ -327,7 +354,6 @@ const styles = StyleSheet.create({
     paddingTop: spacing.md,
     paddingBottom: spacing.sm,
     gap: spacing.sm,
-    backgroundColor: colors.background,
   },
   brandRow: {
     flexDirection: 'row',
@@ -341,11 +367,15 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
     flex: 1,
   },
+  headerActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+  },
   brandBadge: {
     width: 30,
     height: 30,
     borderRadius: radius.md,
-    backgroundColor: colors.primaryLight,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -355,9 +385,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radius.md,
-  },
-  pressedButton: {
-    backgroundColor: colors.surfaceMuted,
   },
   titleBlock: {
     gap: 2,
@@ -388,8 +415,6 @@ const styles = StyleSheet.create({
   inlineErrorCard: {
     padding: spacing.md,
     borderRadius: radius.lg,
-    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: colors.border,
   },
 });
