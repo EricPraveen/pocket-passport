@@ -17,6 +17,10 @@ import {
   CountrySearchBar,
   type CountrySearchBarProps,
 } from '@/features/countries/components/CountrySearchBar';
+import {
+  RegionFilterChips,
+  type RegionFilterChipsProps,
+} from '@/features/countries/components/RegionFilterChips';
 import { HomeScreen } from '@/features/countries/screens/HomeScreen';
 import type { CountrySummary } from '@/features/countries/types/country.types';
 import { useFavourites } from '@/features/favourites/hooks/useFavourites';
@@ -128,7 +132,9 @@ const countryFixtures: CountrySummary[] = [
 
 describe('HomeScreen', () => {
   let stateSlots: unknown[] = [];
+  let effectSlots: { deps?: unknown[]; cleanup?: void | (() => void) }[] = [];
   let hookIndex = 0;
+  let effectIndex = 0;
 
   const mockNavigate = jest.fn();
   const mockRefetch = jest.fn();
@@ -185,6 +191,7 @@ describe('HomeScreen', () => {
 
   function renderHome(): React.JSX.Element {
     hookIndex = 0;
+    effectIndex = 0;
     return HomeScreen({ navigation: mockNavigation, route: mockRoute });
   }
 
@@ -196,8 +203,11 @@ describe('HomeScreen', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    jest.useFakeTimers();
     stateSlots = [];
+    effectSlots = [];
     hookIndex = 0;
+    effectIndex = 0;
     mockRefetch.mockResolvedValue({ data: countryFixtures });
 
     jest
@@ -221,6 +231,25 @@ describe('HomeScreen', () => {
         return [stateSlots[currentIndex], setState];
       }) as typeof React.useState);
 
+    jest.spyOn(React, 'useEffect').mockImplementation((effect, deps) => {
+      const idx = effectIndex++;
+      const prev = effectSlots[idx];
+      const changed =
+        !prev ||
+        !deps ||
+        !prev.deps ||
+        deps.length !== prev.deps.length ||
+        deps.some((d, i) => !Object.is(d, prev.deps?.[i]));
+
+      if (changed) {
+        if (typeof prev?.cleanup === 'function') {
+          prev.cleanup();
+        }
+        const cleanup = effect();
+        effectSlots[idx] = { deps: deps ? [...deps] : undefined, cleanup };
+      }
+    });
+
     jest.spyOn(React, 'useMemo').mockImplementation((factory) => factory());
     jest.spyOn(React, 'useCallback').mockImplementation((fn) => fn);
 
@@ -243,6 +272,12 @@ describe('HomeScreen', () => {
   });
 
   afterEach(() => {
+    for (const slot of effectSlots) {
+      if (typeof slot.cleanup === 'function') {
+        slot.cleanup();
+      }
+    }
+    jest.useRealTimers();
     jest.restoreAllMocks();
   });
 
@@ -325,7 +360,7 @@ describe('HomeScreen', () => {
     expect(mockRefetch).toHaveBeenCalledTimes(1);
   });
 
-  it('filters countries by name locally and restores the full list when search is cleared', () => {
+  it('debounces search input by 300ms, combines with region filter chips, and restores results on clear/reset', () => {
     let tree = renderHome();
     const searchBarProps = collectElements(
       tree,
@@ -337,13 +372,46 @@ describe('HomeScreen', () => {
     expect(renderedInput.props.placeholder).toBe('Search countries...');
     expect(renderedInput.props.leadingIcon).toBe('search');
 
+    // Typing does not filter immediately before the 300ms debounce delay
     searchBarProps.onChangeText('sri');
     tree = renderHome();
-
     let listData = collectElements(tree, (el) => el.type === FlatList)[0].props
+      .data as CountrySummary[];
+    expect(listData).toHaveLength(3);
+
+    jest.advanceTimersByTime(300);
+    tree = renderHome();
+
+    listData = collectElements(tree, (el) => el.type === FlatList)[0].props
       .data as CountrySummary[];
     expect(listData.map((c) => c.cca2)).toEqual(['LK']);
     expect(collectTextValues(tree)).toContain('1 of 3');
+    // No extra API call fired while searching
+    expect(mockedUseGetAllCountriesQuery).toHaveBeenCalledTimes(3);
+
+    // Selecting a region chip filters cleanly alongside active search query
+    const regionChipsProps = collectElements(
+      tree,
+      (el) => el.type === RegionFilterChips,
+    )[0].props as unknown as RegionFilterChipsProps;
+    regionChipsProps.onSelectRegion('Americas');
+    tree = renderHome();
+
+    // Combining query 'sri' + region 'Americas' yields an empty state with Reset filters
+    const combinedEmpty = collectElements(
+      tree,
+      (el) => el.type === AppEmptyState,
+    )[0].props as unknown as AppEmptyStateProps;
+    expect(combinedEmpty.title).toBe('No countries found');
+    expect(combinedEmpty.actionLabel).toBe('Reset filters');
+
+    combinedEmpty.onAction?.();
+    jest.advanceTimersByTime(300);
+    tree = renderHome();
+
+    listData = collectElements(tree, (el) => el.type === FlatList)[0].props
+      .data as CountrySummary[];
+    expect(listData).toHaveLength(3);
 
     // Search returning no matches renders clearable empty state
     const updatedSearchBar = collectElements(
@@ -353,6 +421,8 @@ describe('HomeScreen', () => {
     (updatedSearchBar.props.onChangeText as (query: string) => void)(
       'Nonexistentland',
     );
+    tree = renderHome();
+    jest.advanceTimersByTime(300);
     tree = renderHome();
 
     const emptyState = collectElements(

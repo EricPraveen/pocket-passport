@@ -3,6 +3,25 @@ import type { CountrySummary } from '@/features/countries/types/country.types';
 const populationFormatter = new Intl.NumberFormat('en-US');
 
 /**
+ * Ordered region filter chips displayed above the Home discovery list.
+ */
+export const SMART_SEARCH_REGIONS = [
+  'All',
+  'Africa',
+  'Americas',
+  'Asia',
+  'Europe',
+  'Oceania',
+] as const;
+
+export type RegionFilterOption = (typeof SMART_SEARCH_REGIONS)[number];
+
+export interface SmartSearchFilterOptions {
+  query: string;
+  region?: RegionFilterOption;
+}
+
+/**
  * Returns a new array of countries sorted alphabetically by commonName
  * without mutating the source array. Uses base sensitivity so accented
  * names (e.g. Côte d'Ivoire, Åland Islands) sort naturally.
@@ -17,28 +36,74 @@ export function sortCountriesAlphabetically(
   );
 }
 
+function matchesSearchQuery(
+  country: CountrySummary,
+  normalizedQuery: string,
+): boolean {
+  const searchableFields = [
+    country.commonName,
+    country.officialName,
+    country.capital,
+    country.region,
+  ];
+
+  return searchableFields.some(
+    (field) =>
+      typeof field === 'string' &&
+      field.toLowerCase().includes(normalizedQuery),
+  );
+}
+
 /**
- * Filters country summaries by common or official name using a trimmed,
- * case-insensitive comparison. Returns all countries when query is blank.
+ * Filters country summaries cleanly by combining selected region chip and
+ * debounced Smart Search text across common name, official name, capital, and region.
+ * Handles missing optional fields safely without mutating the source array.
+ */
+export function filterCountriesSmartSearch(
+  countries: readonly CountrySummary[],
+  { query, region = 'All' }: SmartSearchFilterOptions,
+): CountrySummary[] {
+  if (!Array.isArray(countries) || countries.length === 0) {
+    return [];
+  }
+
+  const normalizedQuery = query.trim().toLowerCase();
+  const normalizedRegion = region.trim().toLowerCase();
+  const shouldFilterRegion =
+    normalizedRegion.length > 0 && normalizedRegion !== 'all';
+
+  if (normalizedQuery.length === 0 && !shouldFilterRegion) {
+    return [...countries];
+  }
+
+  return countries.filter((country) => {
+    if (shouldFilterRegion) {
+      const countryRegion =
+        typeof country.region === 'string'
+          ? country.region.trim().toLowerCase()
+          : '';
+      if (countryRegion !== normalizedRegion) {
+        return false;
+      }
+    }
+
+    if (normalizedQuery.length > 0) {
+      return matchesSearchQuery(country, normalizedQuery);
+    }
+
+    return true;
+  });
+}
+
+/**
+ * Filters country summaries using a trimmed, case-insensitive comparison
+ * across searchable fields. Returns all countries when query is blank.
  */
 export function filterCountriesByName(
   countries: readonly CountrySummary[],
   query: string,
 ): CountrySummary[] {
-  const normalizedQuery = query.trim().toLowerCase();
-  if (normalizedQuery.length === 0) {
-    return [...countries];
-  }
-
-  return countries.filter((country) => {
-    const commonMatch = country.commonName
-      .toLowerCase()
-      .includes(normalizedQuery);
-    const officialMatch = country.officialName
-      .toLowerCase()
-      .includes(normalizedQuery);
-    return commonMatch || officialMatch;
-  });
+  return filterCountriesSmartSearch(countries, { query, region: 'All' });
 }
 
 /**

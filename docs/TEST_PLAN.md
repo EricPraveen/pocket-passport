@@ -42,12 +42,9 @@ Minimum assignment target: **at least three meaningful automated tests** using J
 - **Mocking Approach:** Pure reducer/selector tests, mocked `@react-native-async-storage/async-storage` storage tests, real Redux store synchronization tests, and mocked `useFavourites` / `useGetAllCountriesQuery` tests for `FavouriteButton` and `FavouritesScreen` (zero live API calls or native storage access).
 - **Cases Covered:** Initial state, adding normalized codes without duplicates, removing codes cleanly, replacing/initializing state, reading/writing/clearing versioned AsyncStorage payloads, missing data, corrupted JSON and invalid shape handling, storage read/write `FavouritesStorageError` handling, startup restoration (`RootNavigator` triggering `loadFavouritesFromStorage`), optimistic rollback and `persistenceError` reporting on write failures, `FavouriteButton` active/inactive rendering and `stopPropagation`, `FavouritesScreen` loading/read-error/empty/saved-list/offline-fallback states, and navigation to `CountryDetails` using `cca2`.
 
-### D. Smart Search (Assigned Twist)
-- Debounce hook/utility does **not** invoke search/filtering before the configured debounce interval elapses.
-- Text search is case-insensitive and matches expected country names.
-- Region chip filters results accurately.
-- Search text and region chip combine cleanly.
-- Empty result state triggers cleanly when no countries match, and reset restores the full list.
+### Implemented: Smart Search & Region Filter Chips (`__tests__/smartSearch.test.ts`, `__tests__/homeScreen.test.ts`)
+- **Mocking Approach:** Jest fake-timer hook tests for `useDebounce` and `useCountriesSearch`, pure unit tests for `filterCountriesSmartSearch`, element-tree assertions for `RegionFilterChips`, and fake-timer integration tests inside `HomeScreen` (with mocked `useGetAllCountriesQuery` and `useFavourites`).
+- **Cases Covered:** `useDebounce` delaying updates by 300ms and cancelling intermediate timers on rapid typing; case-insensitive and whitespace-trimmed filtering across `commonName`, `officialName`, `capital`, and `region` without mutating the source array; safe handling of missing optional fields (`capital: null`); region chip filtering (`All`, `Africa`, `Americas`, `Asia`, `Europe`, `Oceania`); combined search + region chip filtering; clearing search while retaining active region filter; empty states with `Clear search` / `Reset filters`; zero extra `useGetAllCountriesQuery` calls while searching; and preservation of `CountryCard` navigation and `FavouriteButton` behavior.
 
 ---
 

@@ -49,8 +49,8 @@ pocket-passport/
 │   │   │   └── validation/        # loginValidation.ts & registerValidation.ts
 │   │   ├── countries/
 │   │   │   ├── api/               # countriesApi.ts (REST Countries v5 RTK Query endpoints)
-│   │   │   ├── components/        # CountryCard, CountrySearchBar, DetailInfoRow (future RegionFilterChips)
-│   │   │   ├── hooks/             # Future useDebounce, useCountriesSearch
+│   │   │   ├── components/        # CountryCard, CountrySearchBar, DetailInfoRow, RegionFilterChips
+│   │   │   ├── hooks/             # useCountriesSearch
 │   │   │   ├── screens/           # HomeScreen, CountryDetailsScreen
 │   │   │   ├── types/             # country.types.ts (RestCountryV5, CountrySummary, CountryDetails)
 │   │   │   └── utils/             # countryMappers.ts, countryListUtils.ts, countryDetailsUtils.ts
@@ -85,7 +85,8 @@ pocket-passport/
 │   │   ├── index.ts               # Redux Toolkit store (API reducer + middleware)
 │   │   ├── hooks.ts               # Typed useAppDispatch, useAppSelector, useAppStore
 │   │   └── devVerificationSlice.ts # Temporary Issue #4 Redux smoke-check slice
-│   ├── hooks/                     # Shared custom hooks
+│   ├── hooks/
+│   │   └── useDebounce.ts         # Reusable debounced value hook (300ms Smart Search)
 │   ├── theme/                     # Centralized design tokens & ThemeProvider
 │   │   ├── colors.ts
 │   │   ├── radius.ts

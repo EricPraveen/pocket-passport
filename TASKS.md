@@ -74,8 +74,8 @@ Update statuses only after implementation and verification are actually complete
 
 | Task ID | Task Description | Status | Dependencies | GitHub Issue |
 |---|---|---|---|---|
-| `SRCH-01` | Implement reusable `useDebounce` hook and pure Smart Search filtering utility | Not Started | `CTRY-01` | `#14` |
-| `SRCH-02` | Build SearchBar, region filter chips, combined search+region filtering, and empty-state reset on Home | Not Started | `CTRY-02`, `SRCH-01` | `#14` |
+| `SRCH-01` | Implement reusable `useDebounce` hook and pure Smart Search filtering utility | Completed | `CTRY-01` | `#14` |
+| `SRCH-02` | Build SearchBar, region filter chips, combined search+region filtering, and empty-state reset on Home | Completed | `CTRY-02`, `SRCH-01` | `#14` |
 
 ## Phase 9: Testing and Quality Assurance
 

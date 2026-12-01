@@ -38,6 +38,7 @@ export function CountrySearchBar({
       onTrailingPress={hasValue ? onClear : undefined}
       trailingAccessibilityLabel={hasValue ? 'Clear country search' : undefined}
       accessibilityLabel="Search countries"
+      accessibilityHint="Filters cached countries by name, official name, capital, or region"
       returnKeyType="search"
       autoCapitalize="words"
       autoCorrect={false}
