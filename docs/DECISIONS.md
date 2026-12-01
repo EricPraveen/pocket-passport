@@ -43,11 +43,16 @@ This log documents key technical decisions, rationale, alternatives considered, 
 
 ## Unresolved / Pending Decisions (To Confirm During Implementation)
 
-### D-006 – Expo vs. Bare React Native CLI
-- **Status:** Pending Confirmation (Issue `#2`)
-- **Context:** The assignment recommends React Native CLI (as covered in lectures) and explicitly permits Expo. Local environment inspection showed macOS without full Xcode, CocoaPods, or Android SDK installed, making Expo Go / Expo managed workflow strongly advantageous.
-- **Proposed Default:** **Expo** (with TypeScript + React Navigation + `expo-secure-store`), unless full local native build tooling is set up before Issue `#2`.
-- **Verification Required:** Confirm compatibility of React Navigation, Redux Toolkit, Feather icons, `expo-secure-store`, and chosen favourites storage before initializing.
+### D-006 – Expo Managed Workflow, SDK Version, TypeScript & Initial Structure
+- **Status:** Accepted (Issue `#2`)
+- **Context:** The assignment recommends React Native CLI (as covered in lectures) and explicitly permits Expo. Local environment inspection showed macOS without full Xcode, CocoaPods, or Android SDK installed, making Expo Go / Expo managed workflow strongly advantageous for reliable cross-platform development and verification.
+- **Decision:**
+  - Use **Expo SDK 58** (`expo ~58.1.0`) with **React Native `0.88.1`** and **React `19.3.0`** (from Expo's `blank-typescript` template).
+  - Configure strict TypeScript (`strict: true`, `noImplicitAny`, `noUnusedLocals`, `noUnusedParameters`) extending `expo/tsconfig.base`.
+  - Configure Expo's flat ESLint config (`eslint ^9.0.0`, `eslint-config-expo ~58.0.4`).
+  - Use Expo's standard `index.ts` → `App.tsx` entry point rendering a minimal safe-area-aware screen (`src/app/InitialScreen.tsx` using `react-native-safe-area-context ~5.11.1`) while preserving feature directories under `src/` for incremental issues.
+- **Alternatives Considered:** Bare React Native CLI (requires local Xcode and Android Studio toolchains).
+- **Consequence:** Clean, fast iteration via Expo Go and Metro bundler; feature dependencies (Redux Toolkit, React Navigation, SecureStore, AsyncStorage, Jest) will be installed incrementally in their dedicated issues.
 
 ### D-007 – Exact REST Countries API Version & Field Selection
 - **Status:** Pending Verification (Issue `#10`)

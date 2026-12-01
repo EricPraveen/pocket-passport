@@ -2,6 +2,20 @@
 
 Keep entries chronological. Record only verified work, commands actually executed, and actual outcomes.
 
+## 2026-12-01 – Issue #2: Expo React Native TypeScript application initialized
+- Finalized Expo managed workflow decision (`D-006`) in `docs/DECISIONS.md`.
+- Initialized Expo SDK 58 (`expo ~58.1.0`), React Native `0.88.1`, and React `19.3.0` with `react-native-safe-area-context ~5.11.1`.
+- Configured strict TypeScript (`tsconfig.json` extending `expo/tsconfig.base` with `strict`, `noImplicitAny`, `noUnusedLocals`, `noUnusedParameters`) and Expo ESLint flat config (`eslint.config.js` with `eslint ^9.0.0` and `eslint-config-expo ~58.0.4`).
+- Created minimal safe-area-aware initial screen in `src/app/InitialScreen.tsx` wired from `App.tsx` and `index.ts`, plus `src/constants/` and `src/hooks/` folders.
+- Configured npm scripts (`start`, `android`, `ios`, `web`, `lint`, `typecheck`) and updated `.gitignore`.
+- **Validation Results:**
+  - `npm install` & `npx expo install react-native-safe-area-context`: Passed.
+  - `npm run typecheck` (`tsc --noEmit`): Passed (0 errors).
+  - `npm run lint` (`expo lint .`): Passed (0 errors).
+  - `npx expo start --port 8081 --non-interactive`: Metro started cleanly (`packager-status:running`); iOS JS bundle compiled (`HTTP 200`, 4,290,069 bytes).
+  - `npm audit --audit-level=high`: Passed (0 high/critical vulnerabilities; 3 moderate transitive alerts in `@expo/fingerprint`).
+  - **Platform Limitation:** Native iOS Simulator and Android Emulator UI runs were not executed locally because full Xcode and Android SDK are not installed on this host.
+
 ## 2026-12-01 – Issue #1: Project guidance and tracking documentation
 - Created and aligned root guidance documents (`README.md`, `AGENTS.md`, `PROJECT_CONTEXT.md`, `TASKS.md`, `AI_USAGE.md`).
 - Established and aligned supporting `docs/` suite (`REQUIREMENTS.md`, `ARCHITECTURE.md`, `FOLDER_STRUCTURE.md`, `API_INTEGRATION.md`, `DECISIONS.md`, `PROGRESS.md`, `TEST_PLAN.md`, `GIT_WORKFLOW.md`, `ASSIGNMENT_CHECKLIST.md`).

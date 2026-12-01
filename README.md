@@ -4,7 +4,7 @@
 
 Pocket Passport is a cross-platform React Native mobile discovery app built for **IN3210 – Mobile Applications Development (Assignment 2)**. It enables users to authenticate securely, browse countries from a public API, inspect detailed country profiles, save personal favourites across sessions, and filter destinations efficiently with **Smart Search**.
 
-> **Current Development Status:** **Documentation and planning phase only.** The React Native/Expo runtime has not been initialized yet, and no application screens, state logic, or API integrations have been implemented.
+> **Current Development Status:** **Initial Expo TypeScript foundation initialized (Issue `#2`).** A minimal safe-area-aware starter screen is in place. Authentication, navigation, country discovery, favourites, and Smart Search have not been implemented yet.
 
 ---
 
@@ -99,9 +99,65 @@ See [docs/API_INTEGRATION.md](docs/API_INTEGRATION.md) for integration boundarie
 
 ---
 
-## Setup Instructions *(Pending Implementation)*
+## Setup Instructions
 
-Setup commands and environment instructions will be added here once the React Native/Expo project is initialized (tracked under Issue `#2` in [TASKS.md](TASKS.md)).
+### Prerequisites
+- **Node.js:** v20 LTS or newer (verified locally on Node.js `v26.8.1` and npm `11.19.0`)
+- **Expo Go** on a physical iOS or Android device (or local iOS Simulator / Android Emulator if Xcode / Android Studio are installed)
+
+### Installation
+```bash
+npm install
+```
+
+### Starting the Development Server
+```bash
+npm start
+```
+Platform-specific launch commands:
+```bash
+npm run android   # Start Metro and target Android
+npm run ios       # Start Metro and target iOS
+npm run web       # Start Metro and target Web
+```
+
+### Available Development Scripts
+| Script | Command | Purpose |
+|---|---|---|
+| `npm start` | `expo start` | Start the Expo Metro development server |
+| `npm run android` | `expo start --android` | Open on connected Android device/emulator |
+| `npm run ios` | `expo start --ios` | Open on iOS Simulator |
+| `npm run web` | `expo start --web` | Open in web browser |
+| `npm run lint` | `expo lint .` | Run Expo ESLint checks across project files |
+| `npm run typecheck` | `tsc --noEmit` | Run strict TypeScript type checking |
+
+### Current Project Structure
+```text
+pocket-passport/
+├── assets/                 # App icon, adaptive icons, splash, favicon, screenshots/
+├── docs/                   # Architecture, API, decisions, progress, and QA docs
+├── src/
+│   ├── app/                # InitialScreen.tsx and root app wrappers
+│   ├── api/                # Future RTK Query base API
+│   ├── components/         # Future reusable UI primitives
+│   ├── constants/          # Shared constants
+│   ├── features/           # Feature modules (auth, countries, favourites)
+│   ├── hooks/              # Shared custom hooks
+│   ├── navigation/         # Future typed React Navigation setup
+│   ├── services/           # Future storage adapters
+│   ├── store/              # Future Redux store
+│   ├── theme/              # Future theme tokens
+│   ├── types/              # Shared TypeScript definitions
+│   └── utils/              # Pure utility helpers
+├── App.tsx                 # Expo root component
+├── index.ts                # Expo entry point registering App
+├── app.json                # Expo configuration (Pocket Passport / pocket-passport)
+├── eslint.config.js        # Expo ESLint flat configuration
+├── tsconfig.json           # Strict TypeScript configuration extending expo/tsconfig.base
+└── package.json            # Dependencies and development scripts
+```
+
+See [docs/FOLDER_STRUCTURE.md](docs/FOLDER_STRUCTURE.md) for the full target layout.
 
 ## Architecture Overview & Key Decisions *(Pending Implementation)*
 
