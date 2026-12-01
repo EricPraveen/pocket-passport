@@ -5,7 +5,7 @@ Update statuses only after implementation and verification are actually complete
 
 **Status Key:** `Not Started` · `In Progress` · `Completed` · `Blocked`
 
-> **Current Status:** Documentation and guidance setup (Issue `#1`) is in progress on branch `docs/issue-1-project-guidance`. All application implementation tasks below remain **Not Started**.
+> **Current Status:** Documentation foundation (`#1`) and Expo TypeScript app initialization (`#2`) are complete. All feature implementation tasks below remain **Not Started**.
 
 ---
 
@@ -13,7 +13,7 @@ Update statuses only after implementation and verification are actually complete
 
 | Task ID | Task Description | Status | Dependencies | GitHub Issue |
 |---|---|---|---|---|
-| `DOC-01` | Establish root guidance (`README.md`, `AGENTS.md`, `PROJECT_CONTEXT.md`, `TASKS.md`, `AI_USAGE.md`) and `docs/` planning suite | In Progress | None | `#1` |
+| `DOC-01` | Establish root guidance (`README.md`, `AGENTS.md`, `PROJECT_CONTEXT.md`, `TASKS.md`, `AI_USAGE.md`) and `docs/` planning suite | Completed | None | `#1` |
 
 ---
 
@@ -21,9 +21,9 @@ Update statuses only after implementation and verification are actually complete
 
 | Task ID | Task Description | Status | Dependencies | GitHub Issue |
 |---|---|---|---|---|
-| `SETUP-01` | Finalize Expo vs. bare React Native CLI decision in `docs/DECISIONS.md` and initialize TypeScript project | Not Started | `DOC-01` | `#2` |
-| `SETUP-02` | Configure ESLint, Prettier, strict `tsconfig.json`, and Jest test runner | Not Started | `SETUP-01` | `#2` |
-| `SETUP-03` | Install core dependencies (React Navigation, Redux Toolkit, `@expo/vector-icons` Feather, SecureStore, AsyncStorage/MMKV) and verify initial app run | Not Started | `SETUP-01` | `#2` |
+| `SETUP-01` | Finalize Expo vs. bare React Native CLI decision in `docs/DECISIONS.md` and initialize Expo TypeScript project with minimal safe-area screen | Completed | `DOC-01` | `#2` |
+| `SETUP-02` | Configure strict `tsconfig.json`, Expo ESLint (`eslint.config.js`), and npm scripts (`start`, `android`, `ios`, `web`, `lint`, `typecheck`) | Completed | `SETUP-01` | `#2` |
+| `SETUP-03` | Install feature dependencies incrementally in their respective issues (Redux Toolkit, React Navigation, Feather icons, SecureStore, AsyncStorage/MMKV, Jest) | Not Started | `SETUP-01` | `#3`–`#15` |
 
 ## Phase 2: Shared UI and Theme Foundation
 
