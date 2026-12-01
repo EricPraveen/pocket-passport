@@ -39,13 +39,14 @@ pocket-passport/
 │   ├── constants/                 # Shared application constants
 │   ├── features/
 │   │   ├── auth/
-│   │   │   ├── api/               # DummyJSON RTK Query endpoints
+│   │   │   ├── api/               # DummyJSON RTK Query endpoints (authApi.ts)
 │   │   │   ├── components/
-│   │   │   ├── hooks/
+│   │   │   ├── hooks/             # useAuth.ts
 │   │   │   ├── screens/           # LoginScreen, RegisterScreen
-│   │   │   ├── state/             # authSlice (session status, user display name)
-│   │   │   ├── types/
-│   │   │   └── validation/        # Input validation schemas/rules
+│   │   │   ├── services/          # authSession.ts (login, restore, logout)
+│   │   │   ├── state/             # authSlice.ts (status, non-sensitive user)
+│   │   │   ├── types/             # auth.types.ts
+│   │   │   └── validation/        # Future input validation rules
 │   │   ├── countries/
 │   │   │   ├── api/               # REST Countries RTK Query endpoints & normalizers
 │   │   │   ├── components/        # RegionFilterChips, CountryDetailRow, etc.
@@ -67,8 +68,7 @@ pocket-passport/
 │   │   │   └── MainStack.tsx       # Authenticated root stack wrapping MainTabs
 │   │   ├── tabs/
 │   │   │   └── BottomTabNavigator.tsx # HomeTab & FavouritesTab
-│   │   ├── DevAuthFlowContext.tsx  # Temporary Issue #5 flow switcher context
-│   │   └── RootNavigator.tsx       # AuthStack vs MainStack gate
+│   │   └── RootNavigator.tsx       # Redux auth-state gate (initializing/auth/main)
 │   ├── services/
 │   │   ├── api/
 │   │   │   └── baseApi.ts         # Shared RTK Query baseApi (injectEndpoints target)

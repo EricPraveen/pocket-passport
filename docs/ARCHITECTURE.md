@@ -44,10 +44,15 @@ Pocket Passport follows a **feature-based, layered client architecture** with st
 ## 3. Data Flows
 
 ### Authentication & Session Restoration
-1. On launch, `AppProviders` / session bootstrap reads the token from `secureTokenStorage`.
-2. If a token exists, session state hydrates and `RootNavigator` mounts `MainTabNavigator`.
-3. Otherwise, `AuthNavigator` renders `Login` (with navigation to `Register`).
-4. Login sends credentials via DummyJSON auth endpoint, persists the returned token via `secureTokenStorage`, and updates auth state. Logout clears `secureTokenStorage` and resets auth state.
+1. On startup, `RootNavigator` triggers `restoreAuthSession(dispatch)` while rendering an explicit loading screen (`status === 'initializing'`).
+2. `restoreAuthSession` reads `getAuthToken()` from `secureTokenStorage`:
+   - If missing, `authSlice` transitions to `unauthenticated` (`AuthStack`).
+   - If present, `authApi.endpoints.getCurrentUser` calls `GET https://dummyjson.com/auth/me` with `Authorization: Bearer <token>` via `baseApi` `prepareHeaders`.
+   - On success, `authSlice` hydrates non-sensitive `AuthenticatedUser` fields and `RootNavigator` switches to `MainStack`.
+   - On HTTP `401`/`403`, `removeAuthToken()` clears the invalid token and transitions to `unauthenticated`.
+   - On temporary network error, the token stays in `SecureStore` and `restorationErrorType: 'network'` allows retrying restoration without wiping valid credentials.
+3. Login calls DummyJSON `POST /auth/login` (`track: false`), persists `accessToken` via `saveAuthToken`, and sets `authenticated` only after secure storage succeeds.
+4. Logout runs `removeAuthToken()`, dispatches `setUnauthenticated()`, and resets RTK Query cache (`baseApi.util.resetApiState()`).
 
 ### Country Discovery & Smart Search
 1. Home subscribes to the country summary RTK Query hook.
@@ -85,7 +90,7 @@ Pocket Passport follows a **feature-based, layered client architecture** with st
 
 ## 7. Navigation Architecture
 
-- **Root Navigation Gate (`src/navigation/RootNavigator.tsx`):** Separates unauthenticated (`AuthStack`) and authenticated (`MainStack`) flows. In Issue `#5`, `RootNavigator` uses a temporary local React state (`DevAuthFlowProvider`) solely to verify switching between both flows; in Issues `#6`–`#7`, this condition will read the authenticated Redux session selector (`useAppSelector`).
+- **Root Navigation Gate (`src/navigation/RootNavigator.tsx`):** Switches cleanly between the startup loading state (`initializing`), unauthenticated (`AuthStack`), and authenticated (`MainStack`) flows using Redux `selectAuthStatus` (`authSlice`), triggering `restoreAuthSession(dispatch)` on mount.
 - **Authentication Stack (`src/navigation/stacks/AuthStack.tsx`):** Native stack containing `Login` (`LoginScreen`) and `Register` (`RegisterScreen`).
 - **Main Application Stack (`src/navigation/stacks/MainStack.tsx`):** Wraps `BottomTabNavigator` (`MainTabs`) so future modal/main-level screens can extend cleanly without restructuring tabs.
 - **Bottom Tab Navigation (`src/navigation/tabs/BottomTabNavigator.tsx`):** Hosts `HomeTab` (`HomeStack`) and `FavouritesTab` (`FavouritesScreen`) using `@/theme` colors and Feather icons (`AppIcon`).

@@ -99,3 +99,14 @@ This log documents key technical decisions, rationale, alternatives considered, 
   - **Temporary Flow Switch:** Uses a local React context (`DevAuthFlowProvider`) strictly for Issue `#5` flow verification, avoiding premature auth slices or storage adapters before Issues `#6`–`#7`.
 - **Alternatives Considered:** Expo Router file-based routing, or passing full country objects via route params.
 - **Consequence:** Compile-time validation of every `navigate()` call and route param, clean boundary for future Redux session gating, and zero premature auth/country logic.
+
+### D-012 – DummyJSON Auth Session Architecture & Token Isolation
+- **Status:** Accepted (Issue `#7`)
+- **Context:** Authentication must support DummyJSON login, startup session restoration, authenticated user requests, and logout while keeping tokens strictly outside Redux state, `AsyncStorage`, `MMKV`, and logs.
+- **Decision:**
+  - **RTK Query `authApi` (`injectEndpoints`):** Uses `POST https://dummyjson.com/auth/login` with `{ track: false }` so raw login responses containing `accessToken`/`refreshToken` are never cached in Redux mutation state, plus `GET https://dummyjson.com/auth/me` opting into `AUTH_REQUIRED_HEADER` (`X-Requires-Auth`).
+  - **Scoped `prepareHeaders`:** `baseApi` attaches `Authorization: Bearer <token>` from `Expo SecureStore` **only** when `X-Requires-Auth: 'true'` is present, guaranteeing public APIs (like REST Countries) never receive auth headers.
+  - **Token-Free `authSlice`:** Stores only `status` (`initializing` | `authenticated` | `unauthenticated`), non-sensitive `AuthenticatedUser` profile fields, `error`, and `restorationErrorType`.
+  - **Distinguishing Invalid Tokens vs. Network Failures:** Startup restoration clears the stored token on HTTP `401`/`403` from `/auth/me`, whereas network/5xx errors preserve the token and surface `restorationErrorType: 'network'` for retry.
+- **Alternatives Considered:** Storing tokens in Redux state, or deleting saved tokens on every restoration error regardless of cause.
+- **Consequence:** Zero credential exposure in Redux state or logs, clean separation between DummyJSON and public APIs, and resilient offline startup behavior.
