@@ -2,6 +2,19 @@
 
 Keep entries chronological. Record only verified work, commands actually executed, and actual outcomes.
 
+## 2026-12-01 – Issue #6: Secure authentication token storage implemented
+- Installed SDK 58-compatible `expo-secure-store` (`~58.0.3`, registered config plugin in `app.json`) and Jest test tooling (`jest ~30.5.2`, `jest-expo ~58.0.16`, `@types/jest 30.0.0`).
+- Created centralized secure storage key definitions in `src/services/storage/storageKeys.ts` (`pocket_passport.auth.access_token`).
+- Implemented `saveAuthToken`, `getAuthToken`, `removeAuthToken`, `secureTokenStorage`, and `SecureStorageError` in `src/services/storage/secureStorage.ts` and `src/services/storage/index.ts`.
+- Added 9 mocked unit tests in `__tests__/secureStorage.test.ts` covering save, retrieve, missing/blank token, remove, empty-token rejection, error wrapping without token leakage, and zero console logging.
+- Configured `jest.config.js` (`jest-expo` preset + `@/*` mapper) and added `"test": "jest"` in `package.json`.
+- Updated `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` (`D-003`), `docs/FOLDER_STRUCTURE.md`, `docs/TEST_PLAN.md`, and `TASKS.md` (`AUTH-01` marked `Completed`).
+- **Validation Results:**
+  - `npm test -- --ci`: Passed (1 suite, 9/9 mocked unit tests passed).
+  - `npm run typecheck` (`tsc --noEmit`): Passed (0 errors).
+  - `npm run lint` (`expo lint .`): Passed (0 errors).
+  - **Platform Limitation:** Mocked Jest tests verify adapter logic only; native iOS Keychain / Android Keystore storage was not executed on a physical device or simulator on this host.
+
 ## 2026-12-01 – Issue #5: Typed authentication and tab navigation implemented
 - Installed SDK 58-compatible React Navigation packages (`@react-navigation/native ^7.5.2`, `@react-navigation/native-stack ^7.21.1`, `@react-navigation/bottom-tabs ^7.22.0`, `react-native-screens ~4.30.1`).
 - Created centralized typed navigation params and screen prop helpers in `src/navigation/types/navigation.types.ts` (`AuthStackParamList`, `HomeStackParamList`, `BottomTabParamList`, `MainStackParamList`).

@@ -24,11 +24,15 @@ This log documents key technical decisions, rationale, alternatives considered, 
 - **Alternatives Considered:** Async thunks alone, Redux-Saga, or separate `createApi` instances per external service.
 - **Consequence:** Eliminates manual request/cache boilerplate, keeps server state separate from client state, and avoids coupling DummyJSON and REST Countries base URLs.
 
-### D-003 – Platform-Secure Token Storage Only
-- **Status:** Required / Accepted
-- **Context:** Assignment prohibits storing auth tokens in `AsyncStorage` or `MMKV`.
-- **Decision:** Store authentication tokens strictly in iOS Keychain / Android Keystore (using `expo-secure-store` if Expo is confirmed, or `react-native-keychain` if bare RN CLI is chosen).
-- **Consequence:** Auth credentials remain encrypted at rest and cleanly separated from ordinary app data.
+### D-003 – Platform-Secure Token Storage via Expo SecureStore
+- **Status:** Accepted (Implemented in Issue `#6`)
+- **Context:** Assignment prohibits storing auth tokens in `AsyncStorage` or `MMKV`, which persist unencrypted plain-text values on device storage.
+- **Decision:**
+  - Use **Expo SecureStore** (`expo-secure-store ~58.0.3`, registered in `app.json` plugins) wrapped by `src/services/storage/secureStorage.ts` (`saveAuthToken`, `getAuthToken`, `removeAuthToken`) and `src/services/storage/storageKeys.ts` (`pocket_passport.auth.access_token`).
+  - Reject empty/whitespace tokens and wrap native failures in `SecureStorageError` without logging or leaking token values.
+- **Alternatives Considered:** `react-native-keychain` (requires bare workflow/custom dev builds), `AsyncStorage` / unencrypted `MMKV` (explicitly prohibited for auth tokens).
+- **Platform Considerations:** Backed by Keychain Services on iOS and EncryptedSharedPreferences / Keystore on Android; not supported as native hardware-backed storage on Web, so production token storage targets iOS and Android devices.
+- **Consequence:** Credentials remain encrypted at rest, isolated behind a testable service interface, and cleanly separated from future favourites storage.
 
 ### D-004 – Local Persistence for Favourites
 - **Status:** Accepted (library choice pending in D-008)
