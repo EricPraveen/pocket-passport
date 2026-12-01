@@ -4,11 +4,13 @@ import React from 'react';
 import { CountryDetailsScreen } from '@/features/countries/screens/CountryDetailsScreen';
 import { HomeScreen } from '@/features/countries/screens/HomeScreen';
 import type { HomeStackParamList } from '@/navigation/types/navigation.types';
-import { colors } from '@/theme';
+import { useTheme } from '@/theme';
 
 const Stack = createNativeStackNavigator<HomeStackParamList>();
 
 export function HomeStack(): React.JSX.Element {
+  const { colors } = useTheme();
+
   return (
     <Stack.Navigator
       initialRouteName="Home"

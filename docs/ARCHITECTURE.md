@@ -149,7 +149,13 @@ Pocket Passport follows a **feature-based, layered client architecture** with st
 - **Smart Search Hook & Filter Logic (`useCountriesSearch.ts`, `countryListUtils.ts`):** `useCountriesSearch(countries)` combines the 300ms debounced query (restoring immediately when cleared to `""`) with `selectedRegion` (`All | Africa | Americas | Asia | Europe | Oceania`) via pure `filterCountriesSmartSearch`, matching across `commonName`, `officialName`, `capital`, and `region` on cached RTK Query data with zero duplicate API calls.
 - **Region Filter Chips & Empty State Reset (`RegionFilterChips.tsx`, `HomeScreen.tsx`):** Horizontally scrollable chips with accessible selection state (`>= 48` dp touch targets) pair cleanly with `CountrySearchBar` and tailored `AppEmptyState` actions (`Clear search`, `Show all regions`, `Reset filters`) while preserving pull-to-refresh, `FavouriteButton`, and `CountryDetails` navigation.
 
-## 16. Related Documents
+## 16. Remembered Light & Dark Theme Architecture (`src/theme/`, Optional Bonus)
+
+- **Light & Dark Palettes (`src/theme/colors.ts`, `ThemeProvider.tsx`):** Defines `lightColors` and high-contrast `darkColors` exposed through `getTheme(mode)` (`lightTheme`, `darkTheme`) and `ThemeProvider` / `useTheme()`. All shared UI primitives (`src/components/ui/*`), stacks/tabs, and feature screens consume `useTheme().colors` dynamically rather than static top-level stylesheet colors.
+- **Redux Theme Slice & Persistence (`themeSlice.ts`, `themeStorage.ts`, `themeSession.ts`):** Manages `mode` (`'light' | 'dark'`), `isInitialized`, `isLoading`, and `persistenceError` in Redux (`theme` slice), saving only `'light' | 'dark'` to `AsyncStorage` (`pocket_passport_theme_mode_v1`) strictly separate from `Expo SecureStore`. Missing, invalid, or failing reads default safely to Light Mode without crashing or overwriting user selection with OS theme.
+- **Startup Gate & Navigation Integration (`src/app/AppShell.tsx`, `App.tsx`, `ThemeToggleButton.tsx`):** Restores persisted preference on mount before rendering `ThemeProvider`, `StatusBar`, `NavigationContainer` (`buildNavigationTheme`), and `RootNavigator` to eliminate initial theme flicker. Users switch themes anytime via `ThemeToggleButton` in the `LoginScreen` and `HomeScreen` headers without resetting auth, search, or favourites state.
+
+## 17. Related Documents
 
 - Directory mapping: [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md)
 - API rules and error handling: [API_INTEGRATION.md](API_INTEGRATION.md)

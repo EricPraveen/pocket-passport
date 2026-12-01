@@ -8,7 +8,7 @@ import {
 
 import { AppIcon, AppText } from '@/components/ui';
 import { useFavourites } from '@/features/favourites/hooks/useFavourites';
-import { colors, radius, spacing } from '@/theme';
+import { radius, spacing, useTheme } from '@/theme';
 
 export interface FavouriteButtonProps {
   countryCode: string;
@@ -27,6 +27,7 @@ export function FavouriteButton({
   showLabel = false,
   disabled = false,
 }: FavouriteButtonProps): React.JSX.Element {
+  const { colors } = useTheme();
   const { isFavourite, isPending, toggleFavourite } = useFavourites();
   const favourite = isFavourite(countryCode);
   const pending = isPending(countryCode);
@@ -58,7 +59,12 @@ export function FavouriteButton({
       style={({ pressed }) => [
         styles.button,
         showLabel ? styles.labeledButton : styles.iconOnlyButton,
-        favourite ? styles.activeButton : styles.inactiveButton,
+        {
+          backgroundColor: favourite
+            ? colors.errorBackground
+            : colors.surfaceMuted,
+          borderColor: favourite ? colors.error : colors.border,
+        },
         pressed && !isDisabled ? styles.pressedButton : undefined,
         isDisabled ? styles.disabledButton : undefined,
       ]}
@@ -101,14 +107,6 @@ const styles = StyleSheet.create({
   labeledButton: {
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
-  },
-  inactiveButton: {
-    backgroundColor: colors.surfaceMuted,
-    borderColor: colors.border,
-  },
-  activeButton: {
-    backgroundColor: colors.errorBackground,
-    borderColor: colors.error,
   },
   pressedButton: {
     opacity: 0.8,

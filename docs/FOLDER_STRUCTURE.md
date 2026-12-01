@@ -87,7 +87,12 @@ pocket-passport/
 │   │   └── devVerificationSlice.ts # Temporary Issue #4 Redux smoke-check slice
 │   ├── hooks/
 │   │   └── useDebounce.ts         # Reusable debounced value hook (300ms Smart Search)
-│   ├── theme/                     # Centralized design tokens & ThemeProvider
+│   ├── app/
+│   │   ├── providers/             # ReduxProvider.tsx
+│   │   ├── AppShell.tsx           # Startup theme restoration & themed NavigationContainer shell
+│   │   └── InitialScreen.tsx      # Legacy setup verification screen
+│   ├── components/
+│   │   └── ui/                    # Theme-reactive UI primitives & ThemeToggleButton
 │   │   ├── colors.ts
 │   │   ├── radius.ts
 │   │   ├── shadows.ts

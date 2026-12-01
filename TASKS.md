@@ -95,4 +95,4 @@ Update statuses only after implementation and verification are actually complete
 
 | Task ID | Task Description | Status | Dependencies | GitHub Issue |
 |---|---|---|---|---|
-| `BONUS-01` | Implement dark mode toggle persisted across app restarts | Not Started | `UI-01`, `QA-02` | `#16` |
+| `BONUS-01` | Implement dark mode toggle persisted across app restarts | Completed | `UI-01`, `QA-02` | `#16` |

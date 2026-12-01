@@ -17,6 +17,7 @@ import { CountryDetailsScreen } from '@/features/countries/screens/CountryDetail
 import type { CountryDetails } from '@/features/countries/types/country.types';
 import { FavouriteButton } from '@/features/favourites/components/FavouriteButton';
 import type { HomeStackScreenProps } from '@/navigation/types/navigation.types';
+import { theme } from '@/theme';
 
 jest.mock('@expo/vector-icons/Feather', () => () => null);
 
@@ -190,6 +191,7 @@ describe('CountryDetailsScreen', () => {
       }) as typeof React.useState);
 
     jest.spyOn(React, 'useCallback').mockImplementation((fn) => fn);
+    jest.spyOn(React, 'useContext').mockReturnValue(theme);
 
     setupDetailsQuery();
   });

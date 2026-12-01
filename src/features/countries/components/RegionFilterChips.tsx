@@ -6,7 +6,7 @@ import {
   type RegionFilterOption,
   SMART_SEARCH_REGIONS,
 } from '@/features/countries/utils/countryListUtils';
-import { colors, radius, spacing } from '@/theme';
+import { radius, spacing, useTheme } from '@/theme';
 
 export interface RegionFilterChipsProps {
   selectedRegion: RegionFilterOption;
@@ -22,6 +22,8 @@ export function RegionFilterChips({
   onSelectRegion,
   disabled = false,
 }: RegionFilterChipsProps): React.JSX.Element {
+  const { colors } = useTheme();
+
   return (
     <ScrollView
       horizontal
@@ -44,7 +46,10 @@ export function RegionFilterChips({
             accessibilityState={{ selected: isSelected, disabled }}
             style={({ pressed }) => [
               styles.chip,
-              isSelected ? styles.chipSelected : styles.chipUnselected,
+              {
+                backgroundColor: isSelected ? colors.primary : colors.surface,
+                borderColor: isSelected ? colors.primary : colors.borderStrong,
+              },
               pressed && !disabled ? styles.chipPressed : undefined,
               disabled ? styles.chipDisabled : undefined,
             ]}
@@ -77,14 +82,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  chipSelected: {
-    backgroundColor: colors.primary,
-    borderColor: colors.primary,
-  },
-  chipUnselected: {
-    backgroundColor: colors.surface,
-    borderColor: colors.borderStrong,
   },
   chipPressed: {
     opacity: 0.85,

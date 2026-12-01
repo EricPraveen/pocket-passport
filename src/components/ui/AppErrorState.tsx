@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { colors, radius, spacing } from '@/theme';
+import { radius, spacing, useTheme } from '@/theme';
 
 import { AppButton } from './AppButton';
 import { AppIcon, type FeatherIconName } from './AppIcon';
@@ -24,9 +24,13 @@ export function AppErrorState({
   onRetry,
   style,
 }: AppErrorStateProps): React.JSX.Element {
+  const { colors } = useTheme();
+
   return (
     <View style={[styles.container, style]} accessibilityLiveRegion="polite">
-      <View style={styles.iconBadge}>
+      <View
+        style={[styles.iconBadge, { backgroundColor: colors.errorBackground }]}
+      >
         <AppIcon name={icon} size={24} color={colors.error} />
       </View>
       <AppText variant="subtitle" color={colors.textPrimary} align="center">
@@ -61,7 +65,6 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: radius.full,
-    backgroundColor: colors.errorBackground,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: spacing.xs,

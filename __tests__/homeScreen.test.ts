@@ -25,6 +25,7 @@ import { HomeScreen } from '@/features/countries/screens/HomeScreen';
 import type { CountrySummary } from '@/features/countries/types/country.types';
 import { useFavourites } from '@/features/favourites/hooks/useFavourites';
 import type { HomeStackScreenProps } from '@/navigation/types/navigation.types';
+import { theme } from '@/theme';
 
 jest.mock('@expo/vector-icons/Feather', () => () => null);
 
@@ -252,6 +253,7 @@ describe('HomeScreen', () => {
 
     jest.spyOn(React, 'useMemo').mockImplementation((factory) => factory());
     jest.spyOn(React, 'useCallback').mockImplementation((fn) => fn);
+    jest.spyOn(React, 'useContext').mockReturnValue(theme);
 
     setupAuth();
     setupCountriesQuery();

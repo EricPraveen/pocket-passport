@@ -5,13 +5,15 @@ import { AppIcon } from '@/components/ui';
 import { FavouritesScreen } from '@/features/favourites/screens/FavouritesScreen';
 import { HomeStack } from '@/navigation/stacks/HomeStack';
 import type { BottomTabParamList } from '@/navigation/types/navigation.types';
-import { colors, spacing, typography } from '@/theme';
+import { spacing, typography, useTheme } from '@/theme';
 
 const Tab = createBottomTabNavigator<BottomTabParamList>();
 
 const TAB_ICON_SIZE = 20;
 
 export function BottomTabNavigator(): React.JSX.Element {
+  const { colors } = useTheme();
+
   return (
     <Tab.Navigator
       initialRouteName="HomeTab"

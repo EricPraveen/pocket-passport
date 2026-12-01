@@ -55,6 +55,10 @@ Minimum assignment target: **at least three meaningful automated tests** using J
   - **Flow 2 (Country Discovery → Smart Search → Region Filter → Country Details):** `getAllCountries` fetch → `300 ms` debounced search + region filter chip (`Asia`) with zero extra requests → selecting `LK` → `getCountryByCode('LK')` normalized profile.
   - **Flow 3 (Persistent Favourites):** Shared toggle add/remove across `useFavourites` and AsyncStorage, no-op duplicate protection, `FavouritesErrorBanner` dismissal, simulated fresh-store app restart restoring saved favourites, populated `FavouritesScreen` card list, and `"No favourites yet"` empty state after removal.
 
+### Implemented: Remembered Dark Mode Bonus (`__tests__/themeDarkMode.test.ts`)
+- **Mocking Approach:** Mocks `@react-native-async-storage/async-storage` (including global `jest.setup.js` built-in mock), `expo-secure-store`, and `useGetAllCountriesQuery` / `useAuth` / `useFavourites` hooks on screen checks while running real `themeSlice`, `themeStorage`, `themeSession`, `useThemePreference`, `AppShell`, and `ThemeToggleButton`.
+- **Cases Covered:** Defaulting to `'light'` when no preference is stored (and verifying zero `SecureStore` access), restoring `'dark'` and `'light'`, falling back to `'light'` on invalid/corrupt stored values or storage read failures without blocking startup, handling write failures cleanly, `ThemeToggleButton` UI state and `AsyncStorage` persistence on toggle, `AppShell` pre-init `null` gate + `NavigationContainer`/`StatusBar` theme wiring, consistent `lightColors`/`darkColors` across UI primitives/chips/`LoginScreen`/`HomeScreen`, and auth/favourites state remaining unchanged across theme switches.
+
 ## 2. Quality Gates & Running Tests
 
 Run checks cleanly via:
