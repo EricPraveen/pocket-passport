@@ -27,6 +27,7 @@ The student remains fully accountable for every line of code, configuration, and
 | Date | Task / Issue | AI Tool | AI Contribution | Developer Review / Verification / Correction |
 |---|---|---|---|---|
 | 2026-12-01 | `#10` REST Countries API endpoints | Coding Assistant | Drafted REST Countries v5 TypeScript models (`country.types.ts`), defensive normalization helpers (`countryMappers.ts`), RTK Query endpoints (`countriesApi.ts`), and mocked Jest tests | Verified live REST Countries v5 endpoints against official docs (`v3.1` is deprecated), confirmed `EXPO_PUBLIC_REST_COUNTRIES_API_KEY` env loading with no committed secrets, aligned `queryFn` return types with strict `tsc --noEmit`, and ran Jest, ESLint, and TypeScript checks. |
+| 2026-12-01 | `#11` Home country discovery list | Coding Assistant | Drafted `CountryCard`, `CountrySearchBar`, `countryListUtils.ts`, `HomeScreen`, and unit/component Jest suites | Refactored `CountryCard` flag error tracking from a `useEffect`-reset boolean to URL-keyed state (`failedImageUrl`) to satisfy React 19 `react-hooks/set-state-in-effect`, aligned `FlatList` `ListHeaderComponent` undefined union with TS, and verified all 13 Jest suites, ESLint, `tsc --noEmit`, and Expo Metro export. |
 
 ---
 

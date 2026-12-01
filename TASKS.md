@@ -55,7 +55,7 @@ Update statuses only after implementation and verification are actually complete
 | Task ID | Task Description | Status | Dependencies | GitHub Issue |
 |---|---|---|---|---|
 | `CTRY-01` | Verify live REST Countries API docs/version, define `CountrySummary` & `CountryDetails` TypeScript types, and create RTK Query endpoints | Completed | `STATE-02` | `#10` |
-| `CTRY-02` | Build reusable `CountryCard` component and Home country discovery list with loading, error+retry, and empty states | Not Started | `UI-02`, `NAV-01`, `CTRY-01` | `#11` |
+| `CTRY-02` | Build reusable `CountryCard` component and Home country discovery list with loading, error+retry, and empty states | Completed | `UI-02`, `NAV-01`, `CTRY-01` | `#11` |
 
 ## Phase 6: Country Details
 

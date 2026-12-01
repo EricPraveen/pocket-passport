@@ -49,11 +49,11 @@ pocket-passport/
 │   │   │   └── validation/        # loginValidation.ts & registerValidation.ts
 │   │   ├── countries/
 │   │   │   ├── api/               # countriesApi.ts (REST Countries v5 RTK Query endpoints)
-│   │   │   ├── components/        # RegionFilterChips, CountryDetailRow, etc.
-│   │   │   ├── hooks/             # useDebounce, useCountriesSearch
-│   │   │   ├── screens/           # HomeScreen, CountryDetailsScreen
+│   │   │   ├── components/        # CountryCard, CountrySearchBar (future RegionFilterChips, etc.)
+│   │   │   ├── hooks/             # Future useDebounce, useCountriesSearch
+│   │   │   ├── screens/           # HomeScreen (implemented), CountryDetailsScreen (placeholder)
 │   │   │   ├── types/             # country.types.ts (RestCountryV5, CountrySummary, CountryDetails)
-│   │   │   └── utils/             # countryMappers.ts (normalizers, error extractor) & Smart Search helpers
+│   │   │   └── utils/             # countryMappers.ts, countryListUtils.ts (sorting, formatting, basic name filter)
 │   │   └── favourites/
 │   │       ├── components/
 │   │       ├── screens/           # FavouritesScreen

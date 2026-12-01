@@ -2,6 +2,20 @@
 
 Keep entries chronological. Record only verified work, commands actually executed, and actual outcomes.
 
+## 2026-12-01 – Issue #11: Home country discovery list implemented
+- Implemented pure list/display utilities in `src/features/countries/utils/countryListUtils.ts` (`sortCountriesAlphabetically`, `filterCountriesByName`, `formatPopulation`, `getCountryDisplayCapital`, `getCountryDisplayRegion`, `resolveCountryFlagImageUrl`).
+- Created isolated controlled search bar component `CountrySearchBar` (`src/features/countries/components/CountrySearchBar.tsx`) built on `AppInput` (`Search countries...`, Feather `search` leading icon, `x` clear action), structured cleanly for Issue `#14` extension.
+- Built memoized `CountryCard` (`src/features/countries/components/CountryCard.tsx`) reusing `AppCard`, `AppText`, `AppIcon`, and `@/theme` tokens, displaying flag `<Image>` (`resizeMode="contain"`, `3:2` aspect ratio, emoji/Feather-icon fallback on missing URL or load failure), `commonName`, `officialName`, `region`, `capital`, formatted `population`, pressed feedback, and accessibility labels.
+- Implemented `HomeScreen` (`src/features/countries/screens/HomeScreen.tsx`) consuming `useGetAllCountriesQuery()`, rendering compact branding/header copy, `CountrySearchBar`, `"Discover Countries"` heading with item counts, `FlatList` with stable `cca3`/`cca2` keys, pull-to-refresh (`RefreshControl` wired to `refetch`), `AppLoader`, `AppErrorState` with retry (plus non-destructive inline refresh error banner), `AppEmptyState` with search reset, and typed navigation to `CountryDetails` passing only `{ countryCode: cca2 }`.
+- Added 15 Jest tests across `__tests__/countryListUtils.test.ts` (4 tests), `__tests__/countryCard.test.ts` (3 tests), and `__tests__/homeScreen.test.ts` (8 tests).
+- Updated `docs/ARCHITECTURE.md`, `docs/FOLDER_STRUCTURE.md`, `docs/TEST_PLAN.md`, `TASKS.md` (`CTRY-02` marked `Completed`), `AI_USAGE.md`, and `README.md`.
+- **Validation Results:**
+  - `npm test -- --ci`: Passed (13 suites, 80/80 tests passed).
+  - `npm run typecheck` (`tsc --noEmit`): Passed (0 errors).
+  - `npm run lint` (`expo lint .`) & `npx eslint __tests__/countryListUtils.test.ts __tests__/countryCard.test.ts __tests__/homeScreen.test.ts`: Passed (0 errors).
+  - `npx expo export --platform ios`: Bundled `index.ts` (936 modules) cleanly.
+  - **Limitation:** Jest component/unit tests mock `useGetAllCountriesQuery` and `useAuth`; live end-to-end device scroll and live REST Countries v5 rendering depend on running Expo with a local `.env` API key.
+
 ## 2026-12-01 – Issue #10: Typed REST Countries v5 discovery API endpoints implemented
 - Inspected live REST Countries documentation (`https://restcountries.com/docs/countries`) and verified legacy `v3.1` deprecation (`countries.version_deprecated`) vs. REST Countries **v5** (`https://api.restcountries.com/countries/v5`).
 - Configured local env support in `.env.example` (`EXPO_PUBLIC_REST_COUNTRIES_API_KEY`, optional `EXPO_PUBLIC_REST_COUNTRIES_BASE_URL`) without committing any secrets.
