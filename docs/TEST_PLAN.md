@@ -26,9 +26,9 @@ Minimum assignment target: **at least three meaningful automated tests** using J
 ### Implemented: Registration Validation, API & RegisterScreen (`__tests__/registerValidation.test.ts`, `__tests__/registerApi.test.ts`, `__tests__/registerScreen.test.ts`)
 - **Cases Covered:** Rejecting empty/whitespace first name, last name, and username; validating email format; validating password minimum length without trimming; verifying exact password confirmation match; posting to `POST https://dummyjson.com/users/add` without auth headers or storing passwords in Redux; keeping user unauthenticated after registration; preventing submission when invalid; excluding `confirmPassword` from API payloads; disabling inputs/buttons while `isRegistering`; displaying simulated-registration notice; toggling visibility on both password fields; handling API/network errors; and clearing sensitive fields when returning to `Login`.
 
-### B. Country Discovery & Details Normalization
-- Safely maps valid REST Countries payloads into `CountrySummary` and `CountryDetails`.
-- Handles missing optional fields (missing `capital`, `currencies`, `languages`, or `borders`) without throwing runtime errors.
+### Implemented: Country Mappers & REST Countries v5 Endpoints (`__tests__/countryMappers.test.ts`, `__tests__/countriesApi.test.ts`)
+- **Mocking Approach:** Pure unit tests for `countryMappers.ts` plus Redux Toolkit store (`baseApi` + `authReducer`) integration tests with mocked `globalThis.fetch`, mocked `expo-secure-store`, and synthetic test `EXPO_PUBLIC_REST_COUNTRIES_API_KEY` env config.
+- **Cases Covered:** Primary capital prioritization and full `CountrySummary` / `CountryDetails` mapping, safe fallbacks when optional fields are missing (e.g., Antarctica), user-safe error extraction, paginated `getAllCountries` aggregation (`limit=100`, `offset`, `meta.more`), URL-encoded `searchCountriesByName` skipping blank queries with zero network calls and mapping `404` to `[]`, `getCountriesByRegion`, `getCountryByCode` routing (`codes.alpha_2` vs `codes.alpha_3`, not-found `404`, blank-code validation), missing API key guard, `FETCH_ERROR` handling, RTK Query cache deduplication, and verifying REST Countries requests never read `SecureStore` or attach DummyJSON tokens.
 
 ### C. Favourites State & Persistence
 - Adds a country code cleanly to favourites.

@@ -24,20 +24,16 @@ The student remains fully accountable for every line of code, configuration, and
 
 ## 4. AI Usage Log
 
-> **Status:** **Pending.** No application implementation AI usage has occurred yet. Entries will be recorded chronologically below as development progresses.
-
 | Date | Task / Issue | AI Tool | AI Contribution | Developer Review / Verification / Correction |
 |---|---|---|---|---|
-| *Pending* | *To be recorded during implementation* | — | — | — |
+| 2026-12-01 | `#10` REST Countries API endpoints | Coding Assistant | Drafted REST Countries v5 TypeScript models (`country.types.ts`), defensive normalization helpers (`countryMappers.ts`), RTK Query endpoints (`countriesApi.ts`), and mocked Jest tests | Verified live REST Countries v5 endpoints against official docs (`v3.1` is deprecated), confirmed `EXPO_PUBLIC_REST_COUNTRIES_API_KEY` env loading with no committed secrets, aligned `queryFn` return types with strict `tsc --noEmit`, and ran Jest, ESLint, and TypeScript checks. |
 
 ---
 
 ## 5. Documented Example of Correcting AI Output
 
-> **Status:** **Pending.** To be completed with an authentic correction encountered during application development or API integration.
-
-- **Task / Context:** *Pending*
-- **AI Suggestion / Output:** *Pending*
-- **What Was Changed:** *Pending*
-- **Reason for Change:** *Pending*
-- **Verification Method:** *Pending*
+- **Task / Context:** Issue `#10` – REST Countries API integration (`src/features/countries/api/countriesApi.ts`).
+- **AI Suggestion / Output:** Legacy assignment guidance referenced `https://restcountries.com/v3.1/all?fields=...`, and an initial `queryFn` helper typed its return as `Promise<QueryReturnValue<CountrySummary[], FetchBaseQueryError, unknown>>`.
+- **What Was Changed:** Verified the live endpoint first (`v3.1` returned HTTP `301` → `countries.version_deprecated`), switched to REST Countries v5 (`https://api.restcountries.com/countries/v5`) with `.env` `EXPO_PUBLIC_REST_COUNTRIES_API_KEY` Bearer auth, `response_fields` projection, and `meta.more` pagination, and narrowed the `queryFn` helper return type to `Promise<{ data: CountrySummary[] } | { error: FetchBaseQueryError }>`.
+- **Reason for Change:** Legacy `v3.1` is permanently shut down, and RTK Query's `queryFn` `meta` type rejects `unknown` under `tsc --noEmit`.
+- **Verification Method:** Live HTTP inspection of `https://restcountries.com/docs/countries` and `rc_live_demo` response shape, plus `npm run typecheck`, `npm run lint`, and `npm test -- --ci`.

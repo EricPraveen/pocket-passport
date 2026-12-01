@@ -2,6 +2,21 @@
 
 Keep entries chronological. Record only verified work, commands actually executed, and actual outcomes.
 
+## 2026-12-01 – Issue #10: Typed REST Countries v5 discovery API endpoints implemented
+- Inspected live REST Countries documentation (`https://restcountries.com/docs/countries`) and verified legacy `v3.1` deprecation (`countries.version_deprecated`) vs. REST Countries **v5** (`https://api.restcountries.com/countries/v5`).
+- Configured local env support in `.env.example` (`EXPO_PUBLIC_REST_COUNTRIES_API_KEY`, optional `EXPO_PUBLIC_REST_COUNTRIES_BASE_URL`) without committing any secrets.
+- Defined strict REST Countries v5 response contracts (`RestCountryV5`, `RestCountriesV5Response`, `RestCountriesV5ErrorResponse`) and normalized app domain models (`CountrySummary`, `CountryDetails`, `CountryRegion`) in `src/features/countries/types/country.types.ts`.
+- Implemented defensive mappers and user-safe error extraction (`mapRestCountryToSummary`, `mapRestCountryToDetails`, `mapRestCountriesResponseToSummaries`, `extractRestCountriesErrorMessage`) in `src/features/countries/utils/countryMappers.ts`.
+- Extended `baseApi` via `injectEndpoints` in `src/features/countries/api/countriesApi.ts` (`getAllCountries`, `searchCountriesByName`, `getCountriesByRegion`, `getCountryByCode`) with `response_fields` projection, `names.translations` omission on details, `meta.more` pagination (`limit=100`), 5-minute RTK Query caching, empty-query skipping, and strict token isolation from DummyJSON `SecureStore`.
+- Added 13 Jest tests across `__tests__/countryMappers.test.ts` (5 tests) and `__tests__/countriesApi.test.ts` (8 tests).
+- Updated `docs/API_INTEGRATION.md`, `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` (`D-007` accepted), `docs/FOLDER_STRUCTURE.md`, `docs/TEST_PLAN.md`, `TASKS.md` (`CTRY-01` marked `Completed`), `AI_USAGE.md`, and `README.md`.
+- **Validation Results:**
+  - `npm test -- --ci`: Passed (10 suites, 65/65 tests passed).
+  - `npm run typecheck` (`tsc --noEmit`): Passed (0 errors).
+  - `npm run lint` (`expo lint .`) & `npx eslint __tests__/*.ts`: Passed (0 errors).
+  - `npx expo export --platform ios`: Bundled `index.ts` (931 modules) cleanly.
+  - **Limitation:** Jest suites mock `globalThis.fetch`, `expo-secure-store`, and `EXPO_PUBLIC_REST_COUNTRIES_API_KEY`; live end-to-end app requests depend on a developer's local `.env` API key.
+
 ## 2026-12-01 – Issue #9: Simulated DummyJSON registration implemented
 - Verified live DummyJSON user-creation docs (`POST https://dummyjson.com/users/add` simulates user creation and returns a generated `id` without persisting server accounts).
 - Added `DummyJsonRegisterRequest` (excluding `confirmPassword`) and `DummyJsonRegisterResponse` in `src/features/auth/types/auth.types.ts`.
