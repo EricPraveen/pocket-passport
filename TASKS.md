@@ -81,8 +81,8 @@ Update statuses only after implementation and verification are actually complete
 
 | Task ID | Task Description | Status | Dependencies | GitHub Issue |
 |---|---|---|---|---|
-| `QA-01` | Write meaningful automated tests covering auth validation, Smart Search debounce/filtering, and favourites reducer/persistence | Not Started | `AUTH-03`, `FAV-01`, `SRCH-01` | `#15` |
-| `QA-02` | Run full Jest suite, ESLint (`0` errors), `tsc --noEmit`, and manual emulator/device verification across all flows | Not Started | `QA-01` | `#15` |
+| `QA-01` | Write meaningful automated tests covering auth validation, Smart Search debounce/filtering, and favourites reducer/persistence | Completed | `AUTH-03`, `FAV-01`, `SRCH-01` | `#15` |
+| `QA-02` | Run full Jest suite, ESLint (`0` errors), `tsc --noEmit`, and manual emulator/device verification across all flows | In Progress (Automated checks passed; device walkthrough pending `#17`) | `QA-01` | `#15` |
 
 ## Phase 10: Documentation and Submission Preparation
 

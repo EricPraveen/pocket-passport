@@ -132,7 +132,9 @@ npm run web       # Start Metro and target Web
 | `npm run web` | `expo start --web` | Open in web browser |
 | `npm run lint` | `expo lint .` | Run Expo ESLint checks across project files |
 | `npm run typecheck` | `tsc --noEmit` | Run strict TypeScript type checking |
-| `npm test` | `jest` | Run Jest automated unit test suites |
+| `npm test` | `jest` | Run Jest automated unit & integration test suites (`20` suites, `114` tests) |
+| `npm run test:watch` | `jest --watch` | Run Jest tests interactively during development |
+| `npm run test:coverage` | `jest --coverage` | Run Jest tests with coverage reporting across `src/` |
 
 ### Current Project Structure
 ```text
