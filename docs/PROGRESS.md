@@ -2,6 +2,18 @@
 
 Keep entries chronological. Record only verified work, commands actually executed, and actual outcomes.
 
+## 2026-12-02 – Issue #15: Meaningful automated tests for core assignment flows added
+- Audited test infrastructure (`jest.config.js`, `package.json`, existing 19 suites) and identified coverage gaps in `useAuth`, `useFavourites`, `authSlice` selectors, `favouritesSlice` error/pending selectors, `FavouritesErrorBanner`, and multi-step end-to-end flows across modules.
+- Added `test:watch` (`jest --watch`) and `test:coverage` (`jest --coverage`) scripts in `package.json` plus `collectCoverageFrom` rules in `jest.config.js`.
+- Implemented `__tests__/appFlowsIntegration.test.ts` covering Flow 1 (startup -> `RootNavigator` -> Login via `useAuth` & `SecureStore` -> `MainStack` -> Logout), Flow 2 (`getAllCountries` -> `300 ms` debounced `useCountriesSearch` + `Asia` region chip -> zero extra fetches -> `getCountryByCode('LK')`), and Flow 3 (shared favourites toggle/no-op duplicate guard/error banner dismiss -> simulated fresh-store app restart restoration -> `FavouritesScreen` list & empty state).
+- Updated `docs/TEST_PLAN.md`, `TASKS.md` (`QA-01` → `Completed`; `QA-02` → automated checks passed, device walkthrough pending `#17`), `AI_USAGE.md`, and `README.md`.
+- **Validation Results:**
+  - `npm run test:coverage -- --ci --coverageReporters="text-summary"`: Passed (**20 suites, 114/114 tests**; Statements `83.92%`, Branches `65.52%`, Functions `73.88%`, Lines `84.5%`).
+  - `npm run typecheck` (`tsc --noEmit`): Passed (0 errors).
+  - `npm run lint` (`expo lint .`) & `npx eslint __tests__/*.ts`: Passed (0 errors).
+  - `npx expo export --platform ios`: Bundled `index.ts` (954 modules) cleanly.
+  - **Limitation:** Jest suites mock `globalThis.fetch`, `expo-secure-store`, `@react-native-async-storage/async-storage`, and RTK Query React context bindings; manual emulator/physical-device verification across all flows remains open for Issue `#17`.
+
 ## 2026-12-02 – Issue #14: Debounced Smart Search and region filter chips implemented
 - Created reusable generic debounce hook `useDebounce` (`src/hooks/useDebounce.ts`, default `300 ms` delay with timer cleanup and zero extra dependencies).
 - Added `SMART_SEARCH_REGIONS` (`All`, `Africa`, `Americas`, `Asia`, `Europe`, `Oceania`) and `filterCountriesSmartSearch` in `src/features/countries/utils/countryListUtils.ts` filtering cached `CountrySummary` items without mutation across `commonName`, `officialName`, `capital`, and `region` combined with the selected region chip.

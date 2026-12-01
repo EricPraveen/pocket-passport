@@ -2,7 +2,7 @@
 
 Minimum assignment target: **at least three meaningful automated tests** using Jest and/or Maestro, alongside zero ESLint errors and clean TypeScript compilation.
 
-> **Current Status:** Jest (`jest-expo` + `jest`) is configured (`jest.config.js`). Unit and UI behavior tests for secure storage (`#6`), DummyJSON auth & session restoration (`#7`), `RootNavigator` auth gating (`#7`), Login validation & `LoginScreen` (`#8`), and simulated registration (`#9`) are implemented (`8` suites, `52` tests). Country API, Favourites, and Smart Search tests remain pending (`#10`–`#15`).
+> **Current Status:** Jest (`jest-expo` + `jest`) is configured (`jest.config.js`, `npm test`, `npm run test:watch`, `npm run test:coverage`). All core assignment unit, component, and integration flows (`#6`–`#15`) are covered across `20` Jest suites (`114` passing tests, `83.92%` statements / `84.5%` lines coverage). Real physical device/emulator E2E walkthroughs remain for Issue `#17`.
 
 ---
 
@@ -48,20 +48,24 @@ Minimum assignment target: **at least three meaningful automated tests** using J
 
 ---
 
-## 2. Planned Integration & E2E Flows (Manual / RNTL / Maestro)
+### Implemented: Core Application Flows Integration (`__tests__/appFlowsIntegration.test.ts`)
+- **Mocking Approach:** Real Redux Toolkit store (`baseApi`, `auth`, `favourites`), real `useAuth`, `useFavourites`, `useCountriesSearch`, `RootNavigator`, and `FavouritesScreen`, paired with in-memory mocked `expo-secure-store`, `@react-native-async-storage/async-storage`, `globalThis.fetch`, Jest fake timers (`300 ms`), and Redux-backed RTK Query hook readers.
+- **Cases Covered:**
+  - **Flow 1 (Authentication):** Startup `initializing` → `unauthenticated` (`AuthStack`) → Login with synthetic test credentials → SecureStore persistence (token-free Redux state) → `MainStack` → `clearError` → `logout` clearing SecureStore and returning to `AuthStack`.
+  - **Flow 2 (Country Discovery → Smart Search → Region Filter → Country Details):** `getAllCountries` fetch → `300 ms` debounced search + region filter chip (`Asia`) with zero extra requests → selecting `LK` → `getCountryByCode('LK')` normalized profile.
+  - **Flow 3 (Persistent Favourites):** Shared toggle add/remove across `useFavourites` and AsyncStorage, no-op duplicate protection, `FavouritesErrorBanner` dismissal, simulated fresh-store app restart restoring saved favourites, populated `FavouritesScreen` card list, and `"No favourites yet"` empty state after removal.
 
-- **Auth Flow:** Login failure displays error; valid login stores token in SecureStore and navigates to Home; logout clears SecureStore and returns to Login.
-- **Navigation Boundary:** Tapping a country card navigates to Details with `countryCode` only, and Details fetches its own country profile.
-- **Resilience:** Loading indicator, network error + retry button, and empty state behave accurately.
-- **Persistence:** Favourites added on Home or Details remain present on the Favourites tab after restarting the app.
+## 2. Quality Gates & Running Tests
 
----
+Run checks cleanly via:
+- `npm test` (run all Jest suites once)
+- `npm run test:watch` (run Jest in interactive watch mode)
+- `npm run test:coverage` (generate Jest coverage summary across `src/**/*.{ts,tsx}`)
+- `npm run typecheck` (`tsc --noEmit`)
+- `npm run lint` (`expo lint .`)
 
-## 3. Quality Gates (Run After Each Feature)
-
-Once the React Native TypeScript project is initialized (`#2`):
-- `npx tsc --noEmit` (TypeScript check)
-- `npm run lint` (ESLint with zero errors)
-- `npm test` (Jest suite)
+### Known Testing Limitations
+- Tests mock `globalThis.fetch`, `expo-secure-store`, `@react-native-async-storage/async-storage`, and native UI handlers rather than hitting live DummyJSON / REST Countries APIs or native Keychain/AsyncStorage engines.
+- Interactive touch scrolling, keyboard behavior, and full live API flows require verification on an iOS Simulator, Android Emulator, or Expo Go physical device (Issue `#17`).
 
 Record actual commands, dates, and observed results in [PROGRESS.md](PROGRESS.md).
