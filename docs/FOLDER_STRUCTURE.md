@@ -72,7 +72,10 @@ pocket-passport/
 │   ├── services/
 │   │   ├── api/
 │   │   │   └── baseApi.ts         # Shared RTK Query baseApi (injectEndpoints target)
-│   │   ├── secureTokenStorage.ts  # Future Keychain/Keystore adapter (Expo SecureStore)
+│   │   ├── storage/
+│   │   │   ├── secureStorage.ts   # Expo SecureStore token adapter (Keychain/Keystore)
+│   │   │   ├── storageKeys.ts     # Centralized secure storage keys
+│   │   │   └── index.ts           # Public secure storage exports
 │   │   └── favouritesStorage.ts   # Future AsyncStorage or MMKV adapter
 │   ├── store/
 │   │   ├── index.ts               # Redux Toolkit store (API reducer + middleware)
@@ -102,4 +105,4 @@ pocket-passport/
 - **No Cross-Feature Tight Coupling:** Features communicate through Redux state, navigation params, or shared components in `src/components/`.
 - **Co-Located or Mirrored Tests:** Pure utility/validation/reducer tests live in `__tests__/` or alongside their modules (`*.test.ts`).
 
-> **Note:** `src/theme/`, `src/components/ui/`, `src/store/`, `src/services/api/baseApi.ts`, `src/app/providers/ReduxProvider.tsx`, `src/navigation/`, and placeholder screens under `src/features/{auth,countries,favourites}/screens/` are implemented (`#2`–`#5`). Remaining feature logic, API endpoints, and storage adapters remain placeholders until their respective issues are implemented.
+> **Note:** `src/theme/`, `src/components/ui/`, `src/store/`, `src/services/api/baseApi.ts`, `src/services/storage/`, `src/app/providers/ReduxProvider.tsx`, `src/navigation/`, and placeholder screens under `src/features/{auth,countries,favourites}/screens/` are implemented (`#2`–`#6`). Remaining feature logic, API endpoints, and favourites storage remain placeholders until their respective issues are implemented.

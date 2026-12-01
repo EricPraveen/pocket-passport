@@ -36,7 +36,7 @@ Pocket Passport follows a **feature-based, layered client architecture** with st
 2. **RTK Query for Remote State:** Server responses, loading flags, error states, and caching live in RTK Query (`src/services/api/baseApi.ts`, extended by future feature APIs via `injectEndpoints`).
 3. **Redux Slices for Client State:** Client-owned state (authenticated session metadata, favourite country codes, optional theme preference) lives in typed Redux slices.
 4. **Strict Storage Isolation:**
-   - Sensitive credentials (auth token) go exclusively through `src/services/secureTokenStorage.ts` (Keychain/Keystore).
+   - Sensitive credentials (auth token) go exclusively through `src/services/storage/secureStorage.ts` (`Expo SecureStore` → iOS Keychain / Android Keystore).
    - Non-sensitive data (favourite country codes) go through `src/services/favouritesStorage.ts` (`AsyncStorage` or `MMKV`).
 5. **Identifier-Only Route Params:** Navigating from **Home** to **Country Details** passes only a country code (`cca3` or `cca2`); the Details screen triggers its own RTK Query detail request.
 6. **Isolated Pure Logic:** Form validation, API normalization, Smart Search debouncing/filtering, and deduplicated favourites updates are written as pure functions for straightforward unit testing.
@@ -92,7 +92,14 @@ Pocket Passport follows a **feature-based, layered client architecture** with st
 - **Home Stack (`src/navigation/stacks/HomeStack.tsx`):** Native stack containing `Home` (`HomeScreen`) and `CountryDetails` (`CountryDetailsScreen`), passing only `{ countryCode: string }` in route parameters.
 - **Centralized Navigation Types (`src/navigation/types/navigation.types.ts`):** Defines `AuthStackParamList`, `HomeStackParamList`, `BottomTabParamList`, `MainStackParamList`, and composite screen prop helpers using React Navigation's `NavigatorScreenParams` and `CompositeScreenProps`.
 
-## 8. Related Documents
+## 8. Secure Authentication Token Storage
+
+- **Storage Service (`src/services/storage/`):** Isolates all access token persistence behind `saveAuthToken`, `getAuthToken`, and `removeAuthToken` (`secureTokenStorage`), backed by `expo-secure-store` (iOS Keychain / Android Keystore).
+- **Centralized Keys (`src/services/storage/storageKeys.ts`):** Defines `SECURE_STORAGE_KEYS.authAccessToken` (`pocket_passport.auth.access_token`) in one module to avoid scattered key literals and obey native SecureStore key character constraints.
+- **Security & Error Boundary:** Rejects empty/whitespace tokens, wraps storage failures in `SecureStorageError` without exposing token values or raw credentials, and never logs tokens. Future authentication modules (`Issue #7`) will invoke `secureTokenStorage` instead of importing `expo-secure-store` directly.
+- **Strict Separation from Ordinary Persistence:** Auth tokens must never use `AsyncStorage` or `MMKV`; ordinary non-sensitive app persistence (e.g., favourites) stays strictly separate.
+
+## 9. Related Documents
 
 - Directory mapping: [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md)
 - API rules and error handling: [API_INTEGRATION.md](API_INTEGRATION.md)

@@ -2,13 +2,18 @@
 
 Minimum assignment target: **at least three meaningful automated tests** using Jest and/or Maestro, alongside zero ESLint errors and clean TypeScript compilation.
 
-> **Current Status:** Test runner and test suites are **not yet implemented** (tracked under Issues `#2` and `#15`).
+> **Current Status:** Jest (`jest-expo` + `jest`) is configured (`jest.config.js`), and unit tests for secure token storage (`__tests__/secureStorage.test.ts`) are implemented (`#6`). Feature tests for auth validation, Smart Search, and favourites remain pending (`#15`).
 
 ---
 
-## 1. Planned Unit & Logic Tests (Jest)
+## 1. Planned & Implemented Unit Tests (Jest)
 
-### A. Authentication Input Validation
+### Implemented: Secure Authentication Token Storage (`__tests__/secureStorage.test.ts`)
+- **Mocking Approach:** Mocks `expo-secure-store` (`setItemAsync`, `getItemAsync`, `deleteItemAsync`) via `jest.mock('expo-secure-store', ...)` so unit tests verify adapter behavior without requiring native iOS Keychain or Android Keystore access.
+- **Cases Covered:** Saving a valid token under the centralized key, rejecting empty/whitespace tokens, retrieving a saved token, returning `null` when missing/blank, removing a token, wrapping save/get/remove errors into `SecureStorageError` without leaking token values, and asserting zero `console.log`/`console.error` calls.
+- **Limitation:** Mocked tests verify the TypeScript adapter contract only; actual Keychain/Keystore encryption behavior requires running on a real iOS/Android device or simulator.
+
+### A. Authentication Input Validation *(Pending)*
 - Rejects empty username/email/password fields with clear field-level messages.
 - Rejects malformed registration fields (e.g., short password, invalid email format).
 - Accepts valid login and registration inputs.
