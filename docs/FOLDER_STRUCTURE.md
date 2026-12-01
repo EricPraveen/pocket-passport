@@ -59,10 +59,16 @@ pocket-passport/
 │   │       ├── state/             # favouritesSlice
 │   │       └── storage/           # Favourites persistence logic
 │   ├── navigation/
-│   │   ├── types.ts               # Typed param lists (AuthStackParamList, MainTabParamList, etc.)
-│   │   ├── AuthNavigator.tsx
-│   │   ├── MainTabNavigator.tsx
-│   │   └── CountriesNavigator.tsx # Home -> CountryDetails stack
+│   │   ├── types/
+│   │   │   └── navigation.types.ts # Typed param lists & composite screen props
+│   │   ├── stacks/
+│   │   │   ├── AuthStack.tsx       # Login <-> Register stack
+│   │   │   ├── HomeStack.tsx       # Home -> CountryDetails stack
+│   │   │   └── MainStack.tsx       # Authenticated root stack wrapping MainTabs
+│   │   ├── tabs/
+│   │   │   └── BottomTabNavigator.tsx # HomeTab & FavouritesTab
+│   │   ├── DevAuthFlowContext.tsx  # Temporary Issue #5 flow switcher context
+│   │   └── RootNavigator.tsx       # AuthStack vs MainStack gate
 │   ├── services/
 │   │   ├── api/
 │   │   │   └── baseApi.ts         # Shared RTK Query baseApi (injectEndpoints target)
@@ -96,4 +102,4 @@ pocket-passport/
 - **No Cross-Feature Tight Coupling:** Features communicate through Redux state, navigation params, or shared components in `src/components/`.
 - **Co-Located or Mirrored Tests:** Pure utility/validation/reducer tests live in `__tests__/` or alongside their modules (`*.test.ts`).
 
-> **Note:** `src/theme/`, `src/components/ui/`, `src/store/`, `src/services/api/baseApi.ts`, `src/app/providers/ReduxProvider.tsx`, and `src/app/InitialScreen.tsx` are implemented (`#2`–`#4`). Remaining `src/` feature/navigation/storage directories contain placeholders until their respective issues are implemented.
+> **Note:** `src/theme/`, `src/components/ui/`, `src/store/`, `src/services/api/baseApi.ts`, `src/app/providers/ReduxProvider.tsx`, `src/navigation/`, and placeholder screens under `src/features/{auth,countries,favourites}/screens/` are implemented (`#2`–`#5`). Remaining feature logic, API endpoints, and storage adapters remain placeholders until their respective issues are implemented.

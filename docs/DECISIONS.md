@@ -83,3 +83,15 @@ This log documents key technical decisions, rationale, alternatives considered, 
   - **Icons:** `@expo/vector-icons` (`^15.0.2`) using `Feather` wrapped by `AppIcon` with strict `React.ComponentProps<typeof Feather>['name']` typing.
 - **Alternatives Considered:** Installing a third-party UI library (e.g., React Native Paper / Tamagui) or standalone `react-native-vector-icons`.
 - **Consequence:** Zero extra styling dependencies, full TypeScript safety for icon names, and consistent accessible touch targets across all upcoming feature screens.
+
+### D-011 – Typed React Navigation Architecture & Identifier-Only Details Boundary
+- **Status:** Accepted (Issue `#5`)
+- **Context:** Pocket Passport requires separate unauthenticated and authenticated flows, bottom tabs (`Home`, `Favourites`), a `Home` → `CountryDetails` stack, and compile-time typed route parameters.
+- **Decision:**
+  - **React Navigation (`@react-navigation/native ^7.5.2`, `native-stack`, `bottom-tabs`, `react-native-screens`):** Selected for full TypeScript support (`NavigatorScreenParams`, `CompositeScreenProps`) and native stack/tab transitions compatible with Expo SDK 58.
+  - **Separated `AuthStack` & `MainStack`:** `RootNavigator` renders `AuthStack` or `MainStack` conditionally so unauthenticated users cannot reach authenticated screens and logout cleanly resets navigation flow.
+  - **Nested Navigators:** `MainStack` wraps `BottomTabNavigator`, whose `HomeTab` hosts `HomeStack` (`Home` → `CountryDetails`) while `FavouritesTab` renders `FavouritesScreen`.
+  - **Identifier-Only Route Params:** `CountryDetails` accepts only `{ countryCode: string }` so the screen fetches/selects its own country data independently rather than passing stale/bloated country objects through navigation state.
+  - **Temporary Flow Switch:** Uses a local React context (`DevAuthFlowProvider`) strictly for Issue `#5` flow verification, avoiding premature auth slices or storage adapters before Issues `#6`–`#7`.
+- **Alternatives Considered:** Expo Router file-based routing, or passing full country objects via route params.
+- **Consequence:** Compile-time validation of every `navigate()` call and route param, clean boundary for future Redux session gating, and zero premature auth/country logic.
