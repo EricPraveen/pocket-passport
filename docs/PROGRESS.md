@@ -2,6 +2,20 @@
 
 Keep entries chronological. Record only verified work, commands actually executed, and actual outcomes.
 
+## 2026-12-02 – Issue #14: Debounced Smart Search and region filter chips implemented
+- Created reusable generic debounce hook `useDebounce` (`src/hooks/useDebounce.ts`, default `300 ms` delay with timer cleanup and zero extra dependencies).
+- Added `SMART_SEARCH_REGIONS` (`All`, `Africa`, `Americas`, `Asia`, `Europe`, `Oceania`) and `filterCountriesSmartSearch` in `src/features/countries/utils/countryListUtils.ts` filtering cached `CountrySummary` items without mutation across `commonName`, `officialName`, `capital`, and `region` combined with the selected region chip.
+- Implemented `useCountriesSearch` (`src/features/countries/hooks/useCountriesSearch.ts`) coordinating `searchQuery`, 300ms debounced query handling (with immediate restore when search is cleared), region chip state, combined empty/filter counts, `clearSearch`, and `resetFilters`.
+- Built horizontally scrollable `RegionFilterChips` (`src/features/countries/components/RegionFilterChips.tsx`) with `@/theme` tokens, accessible selection state, and `>= 48` dp touch targets, updated `CountrySearchBar` accessibility hints, and integrated both cleanly into `HomeScreen` while preserving `CountryCard`, `FavouriteButton`, `CountryDetails` navigation, `RefreshControl`, loading, and error states.
+- Added 4 Jest tests in `__tests__/smartSearch.test.ts` (including fake-timer debounce verification and region chip selection) and updated `__tests__/homeScreen.test.ts` for end-to-end 300ms debounced search and combined filter resets.
+- Updated `TASKS.md` (`SRCH-01` & `SRCH-02` marked `Completed`), `docs/ARCHITECTURE.md`, `docs/FOLDER_STRUCTURE.md`, `docs/TEST_PLAN.md`, `AI_USAGE.md`, and `README.md`.
+- **Validation Results:**
+  - `npm test -- --ci`: Passed (19 suites, 111/111 tests passed).
+  - `npm run typecheck` (`tsc --noEmit`): Passed (0 errors).
+  - `npm run lint` (`expo lint .`) & `npx eslint __tests__/smartSearch.test.ts __tests__/homeScreen.test.ts`: Passed (0 errors).
+  - `npx expo export --platform ios`: Bundled `index.ts` (954 modules) cleanly.
+  - **Limitation:** Jest tests use fake timers and mocked `useGetAllCountriesQuery`; manual touch scrolling of horizontal filter chips on a physical iOS/Android device was not executed in this environment.
+
 ## 2026-12-02 – Issue #13: Persistent country favourites with AsyncStorage implemented
 - Selected `@react-native-async-storage/async-storage` (`2.2.0` via `npx expo install`) for Expo Go compatibility (`D-008`) without touching `SecureStore`.
 - Implemented normalized `cca2` code helpers and country summary matcher in `src/features/favourites/utils/favouritesUtils.ts`, AsyncStorage persistence adapter (`getFavourites`, `saveFavourites`, `clearFavourites`, `FAVOURITES_STORAGE_KEY`, `FavouritesStorageError`) in `src/features/favourites/storage/favouritesStorage.ts`, and `favouritesSlice` in `src/features/favourites/state/favouritesSlice.ts` registered in `src/store/index.ts`.

@@ -20,14 +20,12 @@ import { useAuth } from '@/features/auth/hooks/useAuth';
 import { useGetAllCountriesQuery } from '@/features/countries/api/countriesApi';
 import { CountryCard } from '@/features/countries/components/CountryCard';
 import { CountrySearchBar } from '@/features/countries/components/CountrySearchBar';
+import { RegionFilterChips } from '@/features/countries/components/RegionFilterChips';
+import { useCountriesSearch } from '@/features/countries/hooks/useCountriesSearch';
+import type { CountrySummary } from '@/features/countries/types/country.types';
+import { extractRestCountriesErrorMessage } from '@/features/countries/utils/countryMappers';
 import { FavouritesErrorBanner } from '@/features/favourites/components/FavouritesErrorBanner';
 import { useFavourites } from '@/features/favourites/hooks/useFavourites';
-import type { CountrySummary } from '@/features/countries/types/country.types';
-import {
-  filterCountriesByName,
-  sortCountriesAlphabetically,
-} from '@/features/countries/utils/countryListUtils';
-import { extractRestCountriesErrorMessage } from '@/features/countries/utils/countryMappers';
 import type { HomeStackScreenProps } from '@/navigation/types/navigation.types';
 import { colors, radius, spacing } from '@/theme';
 
@@ -58,22 +56,24 @@ export function HomeScreen({ navigation }: Props): React.JSX.Element {
     refetch,
   } = useGetAllCountriesQuery();
 
-  const [searchQuery, setSearchQuery] = React.useState('');
   const [isManualRefreshing, setIsManualRefreshing] = React.useState(false);
 
-  const sortedCountries = React.useMemo(
-    () => (countries ? sortCountriesAlphabetically(countries) : []),
-    [countries],
-  );
+  const {
+    searchQuery,
+    debouncedQuery,
+    selectedRegion,
+    filteredCountries,
+    totalCount,
+    hasActiveQuery,
+    hasActiveFilters,
+    setSearchQuery,
+    setSelectedRegion,
+    clearSearch,
+    resetFilters,
+  } = useCountriesSearch(countries);
 
-  const filteredCountries = React.useMemo(
-    () => filterCountriesByName(sortedCountries, searchQuery),
-    [sortedCountries, searchQuery],
-  );
-
-  const hasLoadedCountries = sortedCountries.length > 0;
-  const trimmedQuery = searchQuery.trim();
-  const hasActiveSearch = trimmedQuery.length > 0;
+  const hasLoadedCountries = totalCount > 0;
+  const trimmedQuery = debouncedQuery.trim();
   const showInitialLoading = isLoading && !hasLoadedCountries;
   const showFullScreenError = isError && !hasLoadedCountries;
   const showEmptyState =
@@ -87,10 +87,6 @@ export function HomeScreen({ navigation }: Props): React.JSX.Element {
     },
     [navigation],
   );
-
-  const handleClearSearch = React.useCallback(() => {
-    setSearchQuery('');
-  }, []);
 
   const handleRefresh = React.useCallback(async () => {
     if (isLoading || isFetching || isManualRefreshing) {
@@ -113,6 +109,10 @@ export function HomeScreen({ navigation }: Props): React.JSX.Element {
     void logout();
   }, [logout]);
 
+  const handleResetToAllRegions = React.useCallback(() => {
+    setSelectedRegion('All');
+  }, [setSelectedRegion]);
+
   const renderCountryItem = React.useCallback(
     ({ item }: ListRenderItemInfo<CountrySummary>) => (
       <CountryCard country={item} onPress={handleSelectCountry} />
@@ -125,18 +125,61 @@ export function HomeScreen({ navigation }: Props): React.JSX.Element {
       return null;
     }
 
-    if (hasActiveSearch) {
-      return `${filteredCountries.length} of ${sortedCountries.length}`;
+    if (hasActiveFilters) {
+      return `${filteredCountries.length} of ${totalCount}`;
     }
 
-    return `${sortedCountries.length} ${
-      sortedCountries.length === 1 ? 'country' : 'countries'
-    }`;
+    return `${totalCount} ${totalCount === 1 ? 'country' : 'countries'}`;
   }, [
     filteredCountries.length,
-    hasActiveSearch,
+    hasActiveFilters,
     hasLoadedCountries,
-    sortedCountries.length,
+    totalCount,
+  ]);
+
+  const emptyStateConfig = React.useMemo(() => {
+    if (hasActiveQuery && selectedRegion !== 'All') {
+      return {
+        icon: 'search' as const,
+        message: `No countries match "${trimmedQuery}" in ${selectedRegion}. Clear your search or reset filters.`,
+        actionLabel: 'Reset filters',
+        onAction: resetFilters,
+      };
+    }
+
+    if (selectedRegion !== 'All') {
+      return {
+        icon: 'globe' as const,
+        message: `No countries found in ${selectedRegion}. Select All to view every region.`,
+        actionLabel: 'Show all regions',
+        onAction: handleResetToAllRegions,
+      };
+    }
+
+    if (hasActiveQuery) {
+      return {
+        icon: 'search' as const,
+        message: `No countries match "${trimmedQuery}". Try another name, capital, or region.`,
+        actionLabel: 'Clear search',
+        onAction: clearSearch,
+      };
+    }
+
+    return {
+      icon: 'globe' as const,
+      message:
+        'No countries were returned right now. Pull down or retry to reload.',
+      actionLabel: 'Retry',
+      onAction: handleRetry,
+    };
+  }, [
+    clearSearch,
+    handleResetToAllRegions,
+    handleRetry,
+    hasActiveQuery,
+    resetFilters,
+    selectedRegion,
+    trimmedQuery,
   ]);
 
   return (
@@ -181,7 +224,13 @@ export function HomeScreen({ navigation }: Props): React.JSX.Element {
           <CountrySearchBar
             value={searchQuery}
             onChangeText={setSearchQuery}
-            onClear={handleClearSearch}
+            onClear={clearSearch}
+            disabled={showInitialLoading}
+          />
+
+          <RegionFilterChips
+            selectedRegion={selectedRegion}
+            onSelectRegion={setSelectedRegion}
             disabled={showInitialLoading}
           />
 
@@ -219,15 +268,11 @@ export function HomeScreen({ navigation }: Props): React.JSX.Element {
           ) : showEmptyState ? (
             <View style={styles.centeredState}>
               <AppEmptyState
-                icon={hasActiveSearch ? 'search' : 'globe'}
+                icon={emptyStateConfig.icon}
                 title="No countries found"
-                message={
-                  hasActiveSearch
-                    ? `No countries match "${trimmedQuery}". Try another name or clear your search.`
-                    : 'No countries were returned right now. Pull down or retry to reload.'
-                }
-                actionLabel={hasActiveSearch ? 'Clear search' : 'Retry'}
-                onAction={hasActiveSearch ? handleClearSearch : handleRetry}
+                message={emptyStateConfig.message}
+                actionLabel={emptyStateConfig.actionLabel}
+                onAction={emptyStateConfig.onAction}
               />
             </View>
           ) : (

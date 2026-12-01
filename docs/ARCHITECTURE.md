@@ -143,7 +143,13 @@ Pocket Passport follows a **feature-based, layered client architecture** with st
 - **Startup Initialization & Rollback Synchronization (`favouritesSession.ts`, `RootNavigator.tsx`):** `RootNavigator` invokes `loadFavouritesFromStorage(dispatch)` on startup alongside `restoreAuthSession(dispatch)`. `favouritesSession.ts` coordinates Redux and `AsyncStorage`, guards in-flight duplicate writes via `pendingCodes`, rolls back optimistic Redux changes cleanly on write failure, and exposes `persistenceError` via `useFavourites` and `FavouritesErrorBanner`.
 - **Shared Button & Screen Integration (`FavouriteButton.tsx`, `HomeScreen`, `CountryDetailsScreen`, `FavouritesScreen`):** `FavouriteButton` reuses `useFavourites()` across Home (`CountryCard` as an interactive non-bubbling sibling stopping propagation), Country Details (`showLabel` header toggle), and `FavouritesScreen` (matching saved codes against RTK Query `useGetAllCountriesQuery` cache while rendering saved-code fallback cards if offline, `AppLoader` before initialization, `AppErrorState` with retry on storage read failures, and `"No favourites yet"` `AppEmptyState` guiding back to `HomeTab`).
 
-## 15. Related Documents
+## 15. Debounced Smart Search & Filter Chips (`src/features/countries/`, `src/hooks/`)
+
+- **Reusable Debounce Hook (`src/hooks/useDebounce.ts`):** Generic timer-based hook (`DEFAULT_DEBOUNCE_DELAY_MS = 300`) that defers propagating rapid input changes until typing pauses and cleans up timers on re-input or unmount without external dependencies.
+- **Smart Search Hook & Filter Logic (`useCountriesSearch.ts`, `countryListUtils.ts`):** `useCountriesSearch(countries)` combines the 300ms debounced query (restoring immediately when cleared to `""`) with `selectedRegion` (`All | Africa | Americas | Asia | Europe | Oceania`) via pure `filterCountriesSmartSearch`, matching across `commonName`, `officialName`, `capital`, and `region` on cached RTK Query data with zero duplicate API calls.
+- **Region Filter Chips & Empty State Reset (`RegionFilterChips.tsx`, `HomeScreen.tsx`):** Horizontally scrollable chips with accessible selection state (`>= 48` dp touch targets) pair cleanly with `CountrySearchBar` and tailored `AppEmptyState` actions (`Clear search`, `Show all regions`, `Reset filters`) while preserving pull-to-refresh, `FavouriteButton`, and `CountryDetails` navigation.
+
+## 16. Related Documents
 
 - Directory mapping: [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md)
 - API rules and error handling: [API_INTEGRATION.md](API_INTEGRATION.md)
