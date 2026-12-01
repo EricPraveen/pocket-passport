@@ -9,16 +9,23 @@ This document defines how **Pocket Passport** integrates external public APIs. N
 ## 1. Authentication API — DummyJSON
 
 - **Official Documentation:** `https://dummyjson.com/docs/auth`
-- **Role in App:** Handles user login and simulated user registration.
+- **Base URL (`src/features/auth/api/authApi.ts`):** `https://dummyjson.com/auth`
+- **Role in App:** Handles user login, token validation/current user lookup, and (in Issue `#9`) simulated user registration.
 
-### Planned Responsibilities
-- **Login:** Authenticate user credentials against DummyJSON's documented login endpoint and extract the returned auth token and user display details (e.g., name/username).
-- **Simulated Registration:** Submit validated registration inputs to DummyJSON's documented `POST /users/add` endpoint, handle the response, and redirect the user to the Login screen.
-- **Session Handling:** Store the auth token exclusively via `secureTokenStorage` (Keychain/Keystore). Never persist tokens in `AsyncStorage` or `MMKV`, and never log tokens or passwords.
+### Implemented Endpoints (Issue `#7`)
+1. **Login (`POST https://dummyjson.com/auth/login`)**
+   - **Headers:** `Content-Type: application/json`
+   - **Request Body:** `{ username: string, password: string, expiresInMins?: number }`
+   - **Response Fields:** `{ id, username, email, firstName, lastName, gender, image, accessToken, refreshToken }`
+   - **Handling:** Invoked with `{ track: false }` so tokens are never cached in Redux mutation state; `accessToken` is saved strictly to `Expo SecureStore`, while only non-sensitive `AuthenticatedUser` fields (`id`, `username`, `email`, `firstName`, `lastName`, `gender`, `image`) are stored in `authSlice`.
+2. **Current Authenticated User (`GET https://dummyjson.com/auth/me`)**
+   - **Headers:** `Authorization: Bearer <accessToken>`
+   - **Behavior:** Opts into `AUTH_REQUIRED_HEADER` (`X-Requires-Auth: 'true'`), which causes `baseApi`'s `prepareHeaders` to read the token from `secureTokenStorage`, attach `Authorization: Bearer <token>`, and strip the internal marker header. Public endpoints (such as future REST Countries calls) never include this marker and never receive DummyJSON credentials.
+   - **Session Restoration:** Called on app startup whenever a saved token exists in `SecureStore`. HTTP `401`/`403` clears the invalid token; transient network errors preserve the token and report a network error state for retry.
 
-### Important DummyJSON Considerations
-- `POST /users/add` simulates adding a user and does **not** persist a new account on DummyJSON's server for subsequent real login. The UI and README should handle and explain this clearly for testing/demoing.
-- Verify exact token field names (`accessToken` vs `token`, `refreshToken`, expiration, etc.) from live DummyJSON docs during Issue `#7` implementation.
+### Planned Registration & Important DummyJSON Limitations
+- **Simulated Registration (Issue `#9`):** `POST /users/add` simulates creating a user and does **not** persist a real account on DummyJSON's server for subsequent login.
+- **Demo Nature:** DummyJSON is a public demo authentication API, not production identity infrastructure. Refresh-token rotation is not implemented unless required by a specific assignment flow.
 
 ---
 

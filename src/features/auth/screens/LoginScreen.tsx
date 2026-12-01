@@ -8,14 +8,14 @@ import {
   AppScreen,
   AppText,
 } from '@/components/ui';
-import { useDevAuthFlow } from '@/navigation/DevAuthFlowContext';
+import { useAuth } from '@/features/auth/hooks/useAuth';
 import type { AuthStackScreenProps } from '@/navigation/types/navigation.types';
 import { colors, radius, spacing } from '@/theme';
 
 type Props = AuthStackScreenProps<'Login'>;
 
 export function LoginScreen({ navigation }: Props): React.JSX.Element {
-  const { enterMainFlow } = useDevAuthFlow();
+  const { error, restorationErrorType, restoreSession } = useAuth();
 
   return (
     <AppScreen scrollable contentContainerStyle={styles.screenContent}>
@@ -26,23 +26,30 @@ export function LoginScreen({ navigation }: Props): React.JSX.Element {
           </View>
           <AppText variant="heading">Sign In</AppText>
           <AppText variant="body" color={colors.textSecondary}>
-            Authentication flow placeholder. Login form and DummyJSON
-            integration will be added in upcoming issues.
+            DummyJSON authentication and session restoration are connected.
+            Login form UI and input validation will be implemented in Issue #8.
           </AppText>
         </View>
 
         <AppCard style={styles.card}>
+          {error ? (
+            <AppText variant="caption" color={colors.error}>
+              {error}
+            </AppText>
+          ) : null}
+          {restorationErrorType === 'network' ? (
+            <AppButton
+              title="Retry Saved Session"
+              variant="primary"
+              leadingIcon="refresh-cw"
+              onPress={() => void restoreSession()}
+            />
+          ) : null}
           <AppButton
             title="Go to Register"
             variant="secondary"
             leadingIcon="user-plus"
             onPress={() => navigation.navigate('Register')}
-          />
-          <AppButton
-            title="Preview Main Flow (Dev)"
-            variant="primary"
-            leadingIcon="compass"
-            onPress={enterMainFlow}
           />
         </AppCard>
       </View>

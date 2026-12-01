@@ -8,7 +8,7 @@ import {
   AppScreen,
   AppText,
 } from '@/components/ui';
-import { useDevAuthFlow } from '@/navigation/DevAuthFlowContext';
+import { useAuth } from '@/features/auth/hooks/useAuth';
 import type { HomeStackScreenProps } from '@/navigation/types/navigation.types';
 import { colors, radius, spacing } from '@/theme';
 
@@ -17,7 +17,7 @@ const DEV_SAMPLE_COUNTRY_CODE = 'LKA';
 type Props = HomeStackScreenProps<'Home'>;
 
 export function HomeScreen({ navigation }: Props): React.JSX.Element {
-  const { returnToAuthFlow } = useDevAuthFlow();
+  const { user, logout } = useAuth();
 
   return (
     <AppScreen
@@ -30,7 +30,9 @@ export function HomeScreen({ navigation }: Props): React.JSX.Element {
           <View style={styles.badge}>
             <AppIcon name="globe" size={22} color={colors.primary} />
           </View>
-          <AppText variant="title">Explore Countries</AppText>
+          <AppText variant="title">
+            {user ? `Welcome, ${user.firstName}` : 'Explore Countries'}
+          </AppText>
           <AppText variant="body" color={colors.textSecondary}>
             Home discovery placeholder. Country list, Smart Search, and REST
             Countries data will be added in upcoming issues.
@@ -39,7 +41,7 @@ export function HomeScreen({ navigation }: Props): React.JSX.Element {
 
         <AppCard style={styles.card}>
           <AppText variant="subtitle" color={colors.textPrimary}>
-            Navigation Verification
+            Navigation & Session Controls
           </AppText>
           <AppText variant="body" color={colors.textSecondary}>
             Test typed Home-to-Details navigation using a development-only
@@ -56,10 +58,10 @@ export function HomeScreen({ navigation }: Props): React.JSX.Element {
             }
           />
           <AppButton
-            title="Return to Auth Flow (Dev)"
+            title="Sign Out"
             variant="outline"
             leadingIcon="log-out"
-            onPress={returnToAuthFlow}
+            onPress={() => void logout()}
           />
         </AppCard>
       </View>

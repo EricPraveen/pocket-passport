@@ -2,6 +2,22 @@
 
 Keep entries chronological. Record only verified work, commands actually executed, and actual outcomes.
 
+## 2026-12-01 – Issue #7: DummyJSON authentication & session restoration integrated
+- Verified live DummyJSON auth documentation (`POST /auth/login`, `GET /auth/me`, `accessToken`/`refreshToken` fields).
+- Created typed DummyJSON and `AuthenticatedUser` / `AuthState` models in `src/features/auth/types/auth.types.ts` (zero tokens in Redux state).
+- Implemented `authApi` (`src/features/auth/api/authApi.ts`) extending `baseApi` via `injectEndpoints` (`login` and `getCurrentUser`).
+- Updated `baseApi.ts` `prepareHeaders` to attach `Authorization: Bearer <token>` from `secureTokenStorage` exclusively for endpoints setting `AUTH_REQUIRED_HEADER` (`X-Requires-Auth`).
+- Implemented `authSlice` (`src/features/auth/state/authSlice.ts`) and registered it in `src/store/index.ts`.
+- Implemented `authSession.ts` (`loginWithCredentials`, `restoreAuthSession`, `logoutSession`) and `useAuth` hook (`src/features/auth/hooks/useAuth.ts`).
+- Replaced temporary `DevAuthFlowContext` in `RootNavigator.tsx` with Redux `auth.status` gating (`initializing` loader, `AuthStack`, `MainStack`) and updated `LoginScreen.tsx` / `HomeScreen.tsx`.
+- Added 14 new Jest tests across `__tests__/authSession.test.ts` (11 tests) and `__tests__/rootNavigator.test.ts` (3 tests).
+- Updated `docs/API_INTEGRATION.md`, `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` (`D-012`), `docs/FOLDER_STRUCTURE.md`, `docs/TEST_PLAN.md`, `TASKS.md` (`AUTH-02` marked `Completed`), and `README.md`.
+- **Validation Results:**
+  - `npm test -- --ci`: Passed (3 suites, 23/23 tests passed).
+  - `npm run typecheck` (`tsc --noEmit`): Passed (0 errors).
+  - `npm run lint` (`expo lint .`) & `npx eslint __tests__/*.ts`: Passed (0 errors).
+  - **Limitation:** Unit tests use mocked `fetch` and mocked `expo-secure-store`; live DummyJSON network login and physical-device Keychain/Keystore restoration were not executed in this environment.
+
 ## 2026-12-01 – Issue #6: Secure authentication token storage implemented
 - Installed SDK 58-compatible `expo-secure-store` (`~58.0.3`, registered config plugin in `app.json`) and Jest test tooling (`jest ~30.5.2`, `jest-expo ~58.0.16`, `@types/jest 30.0.0`).
 - Created centralized secure storage key definitions in `src/services/storage/storageKeys.ts` (`pocket_passport.auth.access_token`).

@@ -1,32 +1,48 @@
-import React, { useMemo, useState } from 'react';
+import React from 'react';
+import { StyleSheet, View } from 'react-native';
 
-import { DevAuthFlowProvider } from '@/navigation/DevAuthFlowContext';
+import { AppLoader, AppScreen } from '@/components/ui';
+import { restoreAuthSession } from '@/features/auth/services/authSession';
+import { selectAuthStatus } from '@/features/auth/state/authSlice';
 import { AuthStack } from '@/navigation/stacks/AuthStack';
 import { MainStack } from '@/navigation/stacks/MainStack';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
 
 /**
- * Root navigation gate between unauthenticated (`AuthStack`) and
- * authenticated (`MainStack`) flows.
- *
- * Temporary Issue #5 note: `isAuthenticated` currently uses local React state
- * strictly to preview both navigation flows. In Issues #6–#7, this state will
- * be driven by the authenticated Redux session selector (`useAppSelector`).
+ * Root navigation gate controlled by Redux authentication state:
+ * - `initializing`: displays a loading screen while checking SecureStore & `/auth/me`
+ * - `unauthenticated`: displays `AuthStack`
+ * - `authenticated`: displays `MainStack` (bottom tabs + nested stacks)
  */
 export function RootNavigator(): React.JSX.Element {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const dispatch = useAppDispatch();
+  const status = useAppSelector(selectAuthStatus);
 
-  const authFlowValue = useMemo(
-    () => ({
-      isAuthenticated,
-      enterMainFlow: () => setIsAuthenticated(true),
-      returnToAuthFlow: () => setIsAuthenticated(false),
-    }),
-    [isAuthenticated],
-  );
+  React.useEffect(() => {
+    void restoreAuthSession(dispatch);
+  }, [dispatch]);
 
-  return (
-    <DevAuthFlowProvider value={authFlowValue}>
-      {isAuthenticated ? <MainStack /> : <AuthStack />}
-    </DevAuthFlowProvider>
-  );
+  if (status === 'initializing') {
+    return (
+      <AppScreen>
+        <View style={styles.loadingContainer}>
+          <AppLoader message="Restoring your session..." />
+        </View>
+      </AppScreen>
+    );
+  }
+
+  if (status === 'authenticated') {
+    return <MainStack />;
+  }
+
+  return <AuthStack />;
 }
+
+const styles = StyleSheet.create({
+  loadingContainer: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});

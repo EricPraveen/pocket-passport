@@ -1,11 +1,13 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 
+import { authReducer } from '@/features/auth/state/authSlice';
 import { baseApi } from '@/services/api/baseApi';
 
 import { devVerificationReducer } from './devVerificationSlice';
 
 const rootReducer = combineReducers({
   [baseApi.reducerPath]: baseApi.reducer,
+  auth: authReducer,
   devVerification: devVerificationReducer,
 });
 
