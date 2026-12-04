@@ -2,7 +2,7 @@
 
 Minimum assignment target: **at least three meaningful automated tests** using Jest and/or Maestro, alongside zero ESLint errors and clean TypeScript compilation.
 
-> **Current Status:** Jest (`jest-expo` + `jest`) is configured (`jest.config.js`, `jest.setup.js`, `npm test`, `npm run test:watch`, `npm run test:coverage`). All core assignment flows (`#6`–`#15`) and the Dark Mode bonus (`#16`) are covered across `21` Jest suites (`121` passing tests, `84.91%` statements / `85.42%` lines coverage). Real physical device/emulator E2E walkthroughs remain for final submission (`QA-02`).
+> **Current Status:** Jest (`jest-expo` + `jest`) is configured (`jest.config.js`, `jest.setup.js`, `npm test`, `npm run test:watch`, `npm run test:coverage`). All core assignment flows (`#6`–`#15`), the Dark Mode bonus (`#16`), and the additional Completed Countries tracking feature (`feat/visited-countries-tracking`) are covered across `24` Jest suites (`132` passing tests, `84.06%` statements / `84.46%` lines coverage). Real physical device/emulator E2E walkthroughs remain for final submission (`QA-02`).
 
 ---
 
@@ -58,6 +58,10 @@ Minimum assignment target: **at least three meaningful automated tests** using J
 ### Implemented: Remembered Dark Mode Bonus (`__tests__/themeDarkMode.test.ts`)
 - **Mocking Approach:** Mocks `@react-native-async-storage/async-storage` (including global `jest.setup.js` built-in mock), `expo-secure-store`, and `useGetAllCountriesQuery` / `useAuth` / `useFavourites` hooks on screen checks while running real `themeSlice`, `themeStorage`, `themeSession`, `useThemePreference`, `AppShell`, and `ThemeToggleButton`.
 - **Cases Covered:** Defaulting to `'light'` when no preference is stored (and verifying zero `SecureStore` access), restoring `'dark'` and `'light'`, falling back to `'light'` on invalid/corrupt stored values or storage read failures without blocking startup, handling write failures cleanly, `ThemeToggleButton` UI state and `AsyncStorage` persistence on toggle, `AppShell` pre-init `null` gate + `NavigationContainer`/`StatusBar` theme wiring, consistent `lightColors`/`darkColors` across UI primitives/chips/`LoginScreen`/`HomeScreen`, and auth/favourites state remaining unchanged across theme switches.
+
+### Implemented: Completed Countries Tracking (`__tests__/completedSlice.test.ts`, `__tests__/completedStorage.test.ts`, `__tests__/completedIntegration.test.ts`, `__tests__/countryDetailsScreen.test.ts`, `__tests__/rootNavigator.test.ts`)
+- **Mocking Approach:** Mocks `@react-native-async-storage/async-storage`, `useGetAllCountriesQuery`, `useGetCountryByCodeQuery`, and `useCompletedCountries` on component/screen assertions while running real `completedSlice`, `completedStorage`, `completedSession`, `CompletedCountryAction`, `CompletedCountriesScreen`, `ConfirmDialog`, `CountryCard`, and `BottomTabNavigator`.
+- **Cases Covered:** Adding/normalizing `cca2` codes without duplicates, removing codes, initialized/loading/error/pending/persistenceError selectors, versioned & raw array AsyncStorage parsing, missing/corrupt/invalid JSON safety, `CompletedStorageError` read/write/clear handling, optimistic rollback on storage write failure, simulated restart restoration while preserving Favourites unchanged, `CompletedCountryAction` transitions (`Mark as Completed` → `Already Completed` → `ConfirmDialog` removal), `CompletedCountriesScreen` list/live count/empty state/navigation/by-code `useGetCountryByCodeQuery` fallback/confirmed removal (`Cancel` vs `Remove`), `BottomTabNavigator` 3 tabs (`Home`, `Favourites`, `Completed`), `RootNavigator` startup init, and Light/Dark `ConfirmDialog` theming.
 
 ## 2. Quality Gates & Running Tests
 

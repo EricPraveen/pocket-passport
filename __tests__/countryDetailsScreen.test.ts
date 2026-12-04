@@ -14,6 +14,7 @@ import {
 import { useGetCountryByCodeQuery } from '@/features/countries/api/countriesApi';
 import { DetailInfoRow } from '@/features/countries/components/DetailInfoRow';
 import { CountryDetailsScreen } from '@/features/countries/screens/CountryDetailsScreen';
+import { CompletedCountryAction } from '@/features/completed/components/CompletedCountryAction';
 import type { CountryDetails } from '@/features/countries/types/country.types';
 import { FavouriteButton } from '@/features/favourites/components/FavouriteButton';
 import type { HomeStackScreenProps } from '@/navigation/types/navigation.types';
@@ -253,6 +254,14 @@ describe('CountryDetailsScreen', () => {
     );
     expect(favButtons).toHaveLength(1);
     expect(favButtons[0].props.countryCode).toBe('CH');
+
+    const completedActions = collectElements(
+      tree,
+      (el) => el.type === CompletedCountryAction,
+    );
+    expect(completedActions).toHaveLength(1);
+    expect(completedActions[0].props.countryCode).toBe('CH');
+    expect(completedActions[0].props.countryName).toBe('Switzerland');
     expect(favButtons[0].props.showLabel).toBe(true);
   });
 

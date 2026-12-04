@@ -135,3 +135,14 @@ This log documents key technical decisions, rationale, alternatives considered, 
   - Gate app rendering behind `AppShell` (`src/app/AppShell.tsx`) until `selectThemeIsInitialized` is `true`, keeping `ThemeProvider`, `NavigationContainer`, and `StatusBar` synchronized to the user's saved selection without automatic system-appearance overrides.
 - **Alternatives Considered:** Static `Appearance.getColorScheme()` syncing, duplicating AsyncStorage logic per screen, or building a separate full-screen Settings tab.
 - **Consequence:** Zero theme flicker on cold start, clean contrast in both modes, shared `ThemeToggleButton` accessibility across Login and Home, and untouched auth/favourites state when toggling themes.
+
+### D-014 – Persistent Completed Countries Tracking & Modal Confirmation (Additional Feature)
+- **Status:** Accepted (`feat/visited-countries-tracking`, beyond original assignment scope)
+- **Context:** Users wanted to track countries they have visited (`Completed`) separately from wishlist `Favourites`, navigate via a third bottom tab, resolve any uncached countries cleanly, and avoid accidental removals.
+- **Decision:**
+  - Create an isolated `src/features/completed/` domain slice (`completedSlice`), `AsyncStorage` persistence adapter (`completedStorage.ts` under separate key `pocket_passport_completed_v1`), session sync helpers with optimistic rollback (`completedSession.ts`), and `useCompletedCountries` hook reusing `favouritesUtils`'s `cca2` code normalization/resolution helpers.
+  - Reuse `useGetAllCountriesQuery` RTK Query cache in `CompletedCountriesScreen` and fall back to existing `useGetCountryByCodeQuery` (`CompletedCountryByCodeCard`) for any completed code absent from the list cache without adding duplicate API endpoints.
+  - Add a theme-reactive React Native `Modal` confirmation dialog (`src/components/ui/ConfirmDialog.tsx`) styled for Light and Dark modes instead of OS-styled `Alert.alert`, gating removal on both `CompletedCountriesScreen` and `CountryDetailsScreen`.
+  - Add `CompletedTab` (`check-circle`) alongside `HomeTab` and `FavouritesTab` in `BottomTabNavigator`.
+- **Alternatives Considered:** Merging `completed` flags inside `favouritesSlice`, storing full `CountrySummary` payloads in `AsyncStorage`, or using platform-native `Alert.alert`.
+- **Consequence:** Complete state/storage independence between `Favourites` and `Completed`, zero duplicate network calls, consistent Light/Dark confirmation UI, and straightforward unit/component testing.

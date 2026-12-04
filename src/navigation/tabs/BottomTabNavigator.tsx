@@ -2,6 +2,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import React from 'react';
 
 import { AppIcon } from '@/components/ui';
+import { CompletedCountriesScreen } from '@/features/completed/screens/CompletedCountriesScreen';
 import { FavouritesScreen } from '@/features/favourites/screens/FavouritesScreen';
 import { HomeStack } from '@/navigation/stacks/HomeStack';
 import type { BottomTabParamList } from '@/navigation/types/navigation.types';
@@ -61,6 +62,18 @@ export function BottomTabNavigator(): React.JSX.Element {
           tabBarAccessibilityLabel: 'Favourites tab',
           tabBarIcon: ({ color }) => (
             <AppIcon name="heart" size={TAB_ICON_SIZE} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="CompletedTab"
+        component={CompletedCountriesScreen}
+        options={{
+          title: 'Completed',
+          headerTitle: 'Completed Countries',
+          tabBarAccessibilityLabel: 'Completed tab',
+          tabBarIcon: ({ color }) => (
+            <AppIcon name="check-circle" size={TAB_ICON_SIZE} color={color} />
           ),
         }}
       />

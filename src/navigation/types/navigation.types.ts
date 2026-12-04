@@ -20,6 +20,7 @@ export type HomeStackParamList = {
 export type BottomTabParamList = {
   HomeTab: NavigatorScreenParams<HomeStackParamList>;
   FavouritesTab: undefined;
+  CompletedTab: undefined;
 };
 
 export type MainStackParamList = {
@@ -40,5 +41,10 @@ export type HomeStackScreenProps<T extends keyof HomeStackParamList> =
 
 export type FavouritesTabScreenProps = CompositeScreenProps<
   BottomTabScreenProps<BottomTabParamList, 'FavouritesTab'>,
+  NativeStackScreenProps<MainStackParamList>
+>;
+
+export type CompletedTabScreenProps = CompositeScreenProps<
+  BottomTabScreenProps<BottomTabParamList, 'CompletedTab'>,
   NativeStackScreenProps<MainStackParamList>
 >;
