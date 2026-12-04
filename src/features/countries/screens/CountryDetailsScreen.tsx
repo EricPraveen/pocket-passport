@@ -18,6 +18,7 @@ import {
   AppText,
 } from '@/components/ui';
 import { useGetCountryByCodeQuery } from '@/features/countries/api/countriesApi';
+import { CompletedCountryAction } from '@/features/completed/components/CompletedCountryAction';
 import { DetailInfoRow } from '@/features/countries/components/DetailInfoRow';
 import { FavouriteButton } from '@/features/favourites/components/FavouriteButton';
 import { FavouritesErrorBanner } from '@/features/favourites/components/FavouritesErrorBanner';
@@ -294,6 +295,11 @@ export function CountryDetailsScreen({
           <FavouritesErrorBanner
             message={persistenceError}
             onDismiss={clearPersistenceError}
+          />
+
+          <CompletedCountryAction
+            countryCode={data.cca2 || data.cca3 || countryCode}
+            countryName={data.commonName}
           />
 
           <View style={styles.titleGroup}>

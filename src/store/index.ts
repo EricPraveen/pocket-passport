@@ -1,6 +1,7 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 
 import { authReducer } from '@/features/auth/state/authSlice';
+import { completedReducer } from '@/features/completed/state/completedSlice';
 import { favouritesReducer } from '@/features/favourites/state/favouritesSlice';
 import { baseApi } from '@/services/api/baseApi';
 import { themeReducer } from '@/theme/themeSlice';
@@ -10,6 +11,7 @@ import { devVerificationReducer } from './devVerificationSlice';
 const rootReducer = combineReducers({
   [baseApi.reducerPath]: baseApi.reducer,
   auth: authReducer,
+  completed: completedReducer,
   favourites: favouritesReducer,
   theme: themeReducer,
   devVerification: devVerificationReducer,

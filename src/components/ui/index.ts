@@ -28,5 +28,11 @@ export type { AppScreenProps } from './AppScreen';
 export { AppText } from './AppText';
 export type { AppTextProps, AppTextVariant } from './AppText';
 
+export { ConfirmDialog } from './ConfirmDialog';
+export type { ConfirmDialogProps } from './ConfirmDialog';
+
+export { PersistenceErrorBanner } from './PersistenceErrorBanner';
+export type { PersistenceErrorBannerProps } from './PersistenceErrorBanner';
+
 export { ThemeToggleButton } from './ThemeToggleButton';
 export type { ThemeToggleButtonProps } from './ThemeToggleButton';

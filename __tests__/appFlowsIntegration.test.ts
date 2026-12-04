@@ -17,6 +17,7 @@ import {
   selectIsAuthenticated,
   setAuthError,
 } from '@/features/auth/state/authSlice';
+import { completedReducer } from '@/features/completed/state/completedSlice';
 import {
   DEFAULT_REST_COUNTRIES_BASE_URL,
   countriesApi,
@@ -93,6 +94,7 @@ function createAppTestStore() {
   const rootReducer = combineReducers({
     [baseApi.reducerPath]: baseApi.reducer,
     auth: authReducer,
+    completed: completedReducer,
     favourites: favouritesReducer,
     theme: themeReducer,
     devVerification: devVerificationReducer,

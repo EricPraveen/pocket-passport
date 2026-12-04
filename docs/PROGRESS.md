@@ -2,6 +2,19 @@
 
 Keep entries chronological. Record only verified work, commands actually executed, and actual outcomes.
 
+## 2026-12-04 – Additional Feature (`feat/visited-countries-tracking`): Persistent Completed Countries tracking and bottom navigation implemented
+- Implemented Redux Toolkit `completedSlice` (`src/features/completed/state/completedSlice.ts`), `AsyncStorage` persistence adapter (`completedStorage.ts` under separate key `pocket_passport_completed_v1`, never touching `SecureStore` or `favourites`), rollback-safe `completedSession.ts`, `completedUtils.ts` (reusing `favouritesUtils` code normalization/resolution helpers), and `useCompletedCountries` hook; registered `completedReducer` in `src/store/index.ts` and startup restoration in `src/navigation/RootNavigator.tsx`.
+- Built reusable Light/Dark-themed `ConfirmDialog` (`Modal`) and `PersistenceErrorBanner` in `src/components/ui/`, added `actionSlot?: React.ReactNode` to `CountryCard.tsx`, and built `CompletedCountryAction` (`Mark as Completed` → `Already Completed` + confirmation-gated `Remove`) integrated into `CountryDetailsScreen.tsx`.
+- Added third bottom tab `CompletedTab` (`Completed`, `Completed Countries` header, Feather `check-circle` icon) in `BottomTabNavigator.tsx` & `navigation.types.ts`, and implemented `CompletedCountriesScreen` (`CompletedCountryByCodeCard` fallback via existing `useGetCountryByCodeQuery` for uncached codes, live formatted count label, empty state guiding back to Home, loading/error/retry states, pull-to-refresh, and confirmed removal keeping Favourites untouched).
+- Added 11 new tests across `__tests__/completedSlice.test.ts`, `__tests__/completedStorage.test.ts`, and `__tests__/completedIntegration.test.ts`, plus updated `__tests__/countryDetailsScreen.test.ts`, `__tests__/rootNavigator.test.ts`, and `__tests__/appFlowsIntegration.test.ts`.
+- Documented Completed Countries explicitly as an **additional feature beyond the original assignment scope** in `TASKS.md`, `README.md`, `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` (`D-014`), `docs/TEST_PLAN.md`, `docs/FOLDER_STRUCTURE.md`, and `AI_USAGE.md`.
+- **Validation Results:**
+  - `npm run typecheck` (`tsc --noEmit`): Passed (0 errors).
+  - `npm run lint` (`expo lint .`) & `npx eslint __tests__/*.ts`: Passed (0 errors).
+  - `npm run test:coverage -- --ci --coverageReporters="text-summary"`: Passed (**24 suites, 132/132 tests**; Statements `84.06%`, Branches `66.66%`, Functions `76.51%`, Lines `84.46%`).
+  - `npx expo export --platform ios`: Bundled `index.ts` (971 modules) cleanly.
+  - **Limitation:** Jest tests mock `@react-native-async-storage/async-storage`, `expo-secure-store`, and RTK Query hooks; interactive mobile UI verification on a device/emulator remains part of live QA.
+
 ## 2026-12-02 – Issue #17: README, AI Usage Disclosure, and Assignment Submission Guide finalized
 - Rewrote `README.md` for academic evaluation: Project Overview, Assignment Information (`IN3210` Assignment 2, Category `Travel & Countries`, Twist `Smart Search`, Deadline `13 December 2026`), separated Implemented Mandatory vs. Optional Bonus (`#16` Dark Mode) vs. Pending Submission deliverables, verified Technology Stack (`package.json`), Architecture & State-Management rationale, 5 Key Architectural Decisions, DummyJSON & REST Countries v5 API integration, step-by-step installation/setup (including `.env` `EXPO_PUBLIC_REST_COUNTRIES_API_KEY`), testing instructions, screenshot checklist placeholder (noting zero `.png` captures exist yet), deferred future work, and acknowledgements.
 - Finalized `AI_USAGE.md` with transparent academic disclosure structure: Purpose, Verifiable Tools Used, Areas of AI Assistance, Developer Responsibilities, Verification Approach + `#10`–`#17` log, documented REST Countries v5 / RTK Query correction example, and Declaration of Responsible AI Use.

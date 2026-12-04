@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { AppLoader, AppScreen } from '@/components/ui';
 import { restoreAuthSession } from '@/features/auth/services/authSession';
 import { selectAuthStatus } from '@/features/auth/state/authSlice';
+import { loadCompletedCountriesFromStorage } from '@/features/completed/services/completedSession';
 import { loadFavouritesFromStorage } from '@/features/favourites/services/favouritesSession';
 import { AuthStack } from '@/navigation/stacks/AuthStack';
 import { MainStack } from '@/navigation/stacks/MainStack';
@@ -22,6 +23,7 @@ export function RootNavigator(): React.JSX.Element {
   React.useEffect(() => {
     void restoreAuthSession(dispatch);
     void loadFavouritesFromStorage(dispatch);
+    void loadCompletedCountriesFromStorage(dispatch);
   }, [dispatch]);
 
   if (status === 'initializing') {

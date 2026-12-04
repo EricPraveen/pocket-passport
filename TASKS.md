@@ -5,7 +5,7 @@ Update statuses only after implementation and verification are actually complete
 
 **Status Key:** `Not Started` · `In Progress` · `Completed` · `Blocked`
 
-> **Current Status:** All mandatory code & test phases (`#1`–`#15`), optional Dark Mode bonus (`#16`), and core written documentation (`README.md`, `AI_USAGE.md`, `docs/ASSIGNMENT_SUBMISSION_GUIDE.md` in `#17`) are implemented on the repository. **Pending before final submission:** interactive physical device/simulator QA walkthrough (`QA-02`), genuine screenshots (`assets/screenshots/*.png`), and narrated demo video ($\le 3$ minutes, `SUB-02`).
+> **Current Status:** All mandatory code & test phases (`#1`–`#15`), optional Dark Mode bonus (`#16`), additional Completed Countries tracking (`EXT-01`), and core written documentation (`#17`) are implemented on the repository. **Pending before final submission:** interactive physical device/simulator QA walkthrough (`QA-02`), genuine screenshots (`assets/screenshots/*.png`), and narrated demo video ($\le 3$ minutes, `SUB-02`).
 
 ---
 
@@ -96,3 +96,9 @@ Update statuses only after implementation and verification are actually complete
 | Task ID | Task Description | Status | Dependencies | GitHub Issue |
 |---|---|---|---|---|
 | `BONUS-01` | Implement dark mode toggle persisted across app restarts | Completed | `UI-01`, `QA-02` | `#16` |
+
+## Additional Extensions *(Beyond Original Assignment Scope)*
+
+| Task ID | Task Description | Status | Dependencies | Reference |
+|---|---|---|---|---|
+| `EXT-01` | Implement persistent Completed Countries tracking, confirmation-based removal modal, and `Completed` bottom tab | Completed | `CTRY-03`, `FAV-01`, `NAV-01` | `feat/visited-countries-tracking` |

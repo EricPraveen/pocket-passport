@@ -4,7 +4,7 @@
 
 Pocket Passport is a cross-platform React Native (Expo) country discovery mobile application built for **IN3210 – Mobile Applications Development (Assignment 2)**. It enables users to sign in, browse countries from a public REST API, inspect detailed country profiles, maintain a persistent shortlist of favourite destinations across restarts, and filter countries rapidly using debounced **Smart Search** and region chips.
 
-> **Project Status:** Core application features (`#1`–`#15`), automated test suite (`21` suites, `121` tests), remembered Light/Dark Mode optional bonus (`#16`), and core project documentation (`#17`) are complete on the repository. **Remaining before academic submission:** live emulator/device QA walkthrough across all interactive user flows, capturing genuine screenshots in `assets/screenshots/`, and recording the narrated demo video ($\le 3$ minutes).
+> **Project Status:** Core application features (`#1`–`#15`), automated test suite (`24` suites, `132` tests), remembered Light/Dark Mode optional bonus (`#16`), additional Completed Countries tracking (`feat/visited-countries-tracking`), and core project documentation (`#17`) are complete on the repository. **Remaining before academic submission:** live emulator/device QA walkthrough across all interactive user flows, capturing genuine screenshots in `assets/screenshots/`, and recording the narrated demo video ($\le 3$ minutes).
 
 ---
 
@@ -82,12 +82,19 @@ Pocket Passport addresses this with a clean layered React Native client architec
    - Dedicated **Favourites** tab restores saved codes on app launch and supports an offline saved-code fallback row when country details cannot be fetched.
 7. **Theme System, Accessibility & Automated Tests (`#3`, `#15`)**
    - Centralized typography, 4px spacing scale (with `touchTargetMin: 48`), border radii, shadows, and Feather icons wrapped via `AppIcon`.
-   - `21` Jest suites (`121` passing automated tests), strict TypeScript (`tsc --noEmit`), and zero-error ESLint (`expo lint .`).
+   - `24` Jest suites (`132` passing automated tests), strict TypeScript (`tsc --noEmit`), and zero-error ESLint (`expo lint .`).
 
 ### Optional Bonus Feature (Implemented in Repository)
 
 - **Remembered Light & Dark Mode (`#16`):**
   - Full Light and high-contrast Dark palettes (`lightColors`, `darkColors`) managed in Redux (`themeSlice`), persisted as `'light' | 'dark'` in `AsyncStorage` (`pocket_passport_theme_mode_v1`, strictly separate from `SecureStore`), restored before rendering navigation inside `AppShell` to prevent startup theme flicker, and switchable anytime via `ThemeToggleButton` on `LoginScreen` and `HomeScreen`.
+
+### Additional Features *(Beyond Original Assignment Scope)*
+
+- **Completed Countries / Visited Countries Tracking (`feat/visited-countries-tracking`):**
+  - **Mark as Completed on Country Details (`CompletedCountryAction`):** Displays a `Mark as Completed` button (`check-circle` icon), immediately updates to `Already Completed` while preventing duplicates, and preserves a confirmation-gated `Remove` option.
+  - **Dedicated `Completed` Bottom Tab & `CompletedCountriesScreen`:** Third tab (`check-circle` icon) displaying live completed counts (`N Countries Completed`), country cards resolved from the RTK Query cache (or falling back to `useGetCountryByCodeQuery` when uncached), empty/loading/error states, and a Light/Dark-themed confirmation modal (`ConfirmDialog`) before removal.
+  - **Isolated `AsyncStorage` + Redux State (`completedSlice`, `pocket_passport_completed_v1`):** Restored on startup inside `RootNavigator` independently from `Favourites` and `Expo SecureStore` (completing or removing a country never alters its Favourites status).
 
 ### Pending Pre-Submission Deliverables
 
@@ -144,9 +151,13 @@ pocket-passport/
 │   │   ├── AppShell.tsx               # Startup theme gate + themed NavigationContainer
 │   │   └── InitialScreen.tsx          # Early setup verification screen retained in repo
 │   ├── components/ui/                 # AppButton, AppCard, AppDivider, AppEmptyState, AppErrorState,
-│   │                                  # AppIcon, AppInput, AppLoader, AppScreen, AppText, ThemeToggleButton
+│   │                                  # AppIcon, AppInput, AppLoader, AppScreen, AppText, ConfirmDialog,
+│   │                                  # PersistenceErrorBanner, ThemeToggleButton
 │   ├── features/
 │   │   ├── auth/                      # authApi, useAuth, LoginScreen, RegisterScreen, authSession, authSlice, validation
+│   │   ├── completed/                 # CompletedCountriesScreen, CompletedCountryAction, RemoveCompletedButton,
+│   │   │                              # CompletedCountryByCodeCard, useCompletedCountries, completedSession, completedSlice,
+│   │   │                              # completedStorage, completedUtils
 │   │   ├── countries/                 # countriesApi, CountryCard, CountrySearchBar, RegionFilterChips,
 │   │   │                              # DetailInfoRow, useCountriesSearch, HomeScreen, CountryDetailsScreen, mappers/utils
 │   │   └── favourites/                # FavouriteButton, FavouritesErrorBanner, useFavourites, FavouritesScreen,
@@ -271,22 +282,23 @@ See [docs/API_INTEGRATION.md](docs/API_INTEGRATION.md) for detailed request/resp
 
 | Script | Command | Purpose |
 |---|---|---|
-| `npm test` | `jest` | Run all 21 Jest test suites once |
+| `npm test` | `jest` | Run all 24 Jest test suites once |
 | `npm run test:watch` | `jest --watch` | Run Jest interactively during development |
 | `npm run test:coverage` | `jest --coverage` | Run tests and collect coverage across `src/**/*.{ts,tsx}` |
 | `npm run typecheck` | `tsc --noEmit` | Run strict TypeScript checking across `src/` and `__tests__/` |
 | `npm run lint` | `expo lint .` | Run Expo ESLint checks (`0` errors required) |
 
-### Automated Coverage Areas (`21` Suites, `121` Tests)
+### Automated Coverage Areas (`24` Suites, `132` Tests)
 
 - **Authentication & Secure Storage:** `secureStorage.test.ts`, `authSession.test.ts`, `rootNavigator.test.ts`, `loginValidation.test.ts`, `loginScreen.test.ts`, `registerValidation.test.ts`, `registerApi.test.ts`, `registerScreen.test.ts`
 - **Countries & Details:** `countryMappers.test.ts`, `countriesApi.test.ts`, `countryListUtils.test.ts`, `countryCard.test.ts`, `homeScreen.test.ts`, `countryDetailsUtils.test.ts`, `countryDetailsScreen.test.ts`
 - **Smart Search:** `smartSearch.test.ts` (fake-timer 300ms debouncing, combined query + region chip filtering, clear/reset flows)
 - **Persistent Favourites:** `favouritesSlice.test.ts`, `favouritesStorage.test.ts`, `favouritesIntegration.test.ts` (duplicate protection, rollback on AsyncStorage failure, offline fallback cards)
+- **Completed Countries Tracking (Additional Feature):** `completedSlice.test.ts`, `completedStorage.test.ts`, `completedIntegration.test.ts` (`Mark as Completed` → `Already Completed`, confirmation-gated removal, `Completed` tab, by-code fallback, restart persistence, Favourites isolation)
 - **End-to-End Multi-Flow Integration:** `appFlowsIntegration.test.ts` (Auth → Home → 300ms Smart Search → Country Details → Persistent Favourites across simulated restart)
 - **Dark Mode Bonus:** `themeDarkMode.test.ts` (Light/Dark tokens, AsyncStorage restoration & invalid/failure fallbacks, `AppShell` navigation theming, `ThemeToggleButton`, state isolation)
 
-**Verified Validation Snapshot:** `npm run typecheck` (0 errors), `npm run lint` (0 errors), `npm test -- --ci` (`21/21` suites, `121/121` tests passing), and `npm run test:coverage -- --ci --coverageReporters="text-summary"` (`84.91%` statements / `85.42%` lines). Jest suites mock `globalThis.fetch`, `expo-secure-store`, `@react-native-async-storage/async-storage`, and React Navigation/hook bindings where appropriate; see [docs/TEST_PLAN.md](docs/TEST_PLAN.md) for testing boundaries.
+**Verified Validation Snapshot:** `npm run typecheck` (0 errors), `npm run lint` (0 errors), `npm test -- --ci` (`24/24` suites, `132/132` tests passing), and `npm run test:coverage -- --ci --coverageReporters="text-summary"` (`84.06%` statements / `84.46%` lines). Jest suites mock `globalThis.fetch`, `expo-secure-store`, `@react-native-async-storage/async-storage`, and React Navigation/hook bindings where appropriate; see [docs/TEST_PLAN.md](docs/TEST_PLAN.md) for testing boundaries.
 
 ---
 

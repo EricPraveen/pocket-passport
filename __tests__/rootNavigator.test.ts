@@ -3,6 +3,7 @@ import React from 'react';
 import { AppScreen } from '@/components/ui';
 import { restoreAuthSession } from '@/features/auth/services/authSession';
 import type { AuthStatus } from '@/features/auth/types/auth.types';
+import { loadCompletedCountriesFromStorage } from '@/features/completed/services/completedSession';
 import { loadFavouritesFromStorage } from '@/features/favourites/services/favouritesSession';
 import { RootNavigator } from '@/navigation/RootNavigator';
 import { AuthStack } from '@/navigation/stacks/AuthStack';
@@ -30,10 +31,15 @@ jest.mock('@/features/favourites/services/favouritesSession', () => ({
   loadFavouritesFromStorage: jest.fn(),
 }));
 
+jest.mock('@/features/completed/services/completedSession', () => ({
+  loadCompletedCountriesFromStorage: jest.fn(),
+}));
+
 const mockedUseAppDispatch = jest.mocked(useAppDispatch);
 const mockedUseAppSelector = jest.mocked(useAppSelector);
 const mockedRestoreAuthSession = jest.mocked(restoreAuthSession);
 const mockedLoadFavourites = jest.mocked(loadFavouritesFromStorage);
+const mockedLoadCompleted = jest.mocked(loadCompletedCountriesFromStorage);
 
 describe('RootNavigator auth-state gating', () => {
   const mockDispatch = jest.fn() as ReturnType<typeof useAppDispatch>;
@@ -61,6 +67,7 @@ describe('RootNavigator auth-state gating', () => {
     expect(tree.type).toBe(AppScreen);
     expect(mockedRestoreAuthSession).toHaveBeenCalledWith(mockDispatch);
     expect(mockedLoadFavourites).toHaveBeenCalledWith(mockDispatch);
+    expect(mockedLoadCompleted).toHaveBeenCalledWith(mockDispatch);
   });
 
   it('renders AuthStack when authentication status is unauthenticated', () => {

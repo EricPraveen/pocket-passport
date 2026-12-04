@@ -34,10 +34,10 @@ Pocket Passport follows a **feature-based, layered client architecture** with st
 
 1. **Decoupled Layers:** Screen components compose UI and call feature hooks; raw `fetch` calls and storage SDK imports never appear inside screen components.
 2. **RTK Query for Remote State:** Server responses, loading flags, error states, and caching live in RTK Query (`src/services/api/baseApi.ts`, extended by `authApi.ts` and `countriesApi.ts` via `injectEndpoints`).
-3. **Redux Slices for Client State:** Client-owned state (authenticated session metadata, favourite country codes, remembered theme preference) lives in typed Redux slices.
+3. **Redux Slices for Client State:** Client-owned state (authenticated session metadata, favourite country codes, completed country codes, remembered theme preference) lives in typed Redux slices.
 4. **Strict Storage Isolation:**
    - Sensitive credentials (auth token) go exclusively through `src/services/storage/secureStorage.ts` (`Expo SecureStore` → iOS Keychain / Android Keystore).
-   - Non-sensitive data (favourite country codes and Light/Dark theme mode) go through `src/features/favourites/storage/favouritesStorage.ts` and `src/theme/themeStorage.ts` (`AsyncStorage`).
+   - Non-sensitive data (favourite codes, completed codes, and Light/Dark theme mode) go through `favouritesStorage.ts`, `completedStorage.ts`, and `themeStorage.ts` (`AsyncStorage`) under separate keys.
 5. **Identifier-Only Route Params:** Navigating from **Home** to **Country Details** passes only a country code (`cca3` or `cca2`); the Details screen triggers its own RTK Query detail request.
 6. **Isolated Pure Logic:** Form validation, API normalization, Smart Search debouncing/filtering, and deduplicated favourites updates are written as pure functions for straightforward unit testing.
 
@@ -73,6 +73,7 @@ Pocket Passport follows a **feature-based, layered client architecture** with st
 | Auth token | `secureTokenStorage` + auth slice | Keychain / Keystore (Expo SecureStore) |
 | Authenticated user summary | Auth slice | Hydrated on login/session check |
 | Favourite country codes | Favourites slice + `favouritesStorage` | `AsyncStorage` |
+| Completed country codes *(additional feature)* | Completed slice + `completedStorage` | `AsyncStorage` (`pocket_passport_completed_v1`) |
 | Theme preference (`'light' \| 'dark'`) | Theme slice + `themeStorage` | `AsyncStorage` |
 | Search text & region chip | Local screen / hook state | Transient UI state |
 
@@ -156,7 +157,13 @@ Pocket Passport follows a **feature-based, layered client architecture** with st
 - **Redux Theme Slice & Persistence (`themeSlice.ts`, `themeStorage.ts`, `themeSession.ts`):** Manages `mode` (`'light' | 'dark'`), `isInitialized`, `isLoading`, and `persistenceError` in Redux (`theme` slice), saving only `'light' | 'dark'` to `AsyncStorage` (`pocket_passport_theme_mode_v1`) strictly separate from `Expo SecureStore`. Missing, invalid, or failing reads default safely to Light Mode without crashing or overwriting user selection with OS theme.
 - **Startup Gate & Navigation Integration (`src/app/AppShell.tsx`, `App.tsx`, `ThemeToggleButton.tsx`):** Restores persisted preference on mount before rendering `ThemeProvider`, `StatusBar`, `NavigationContainer` (`buildNavigationTheme`), and `RootNavigator` to eliminate initial theme flicker. Users switch themes anytime via `ThemeToggleButton` in the `LoginScreen` and `HomeScreen` headers without resetting auth, search, or favourites state.
 
-## 17. Related Documents
+## 17. Persistent Completed Countries Tracking (`src/features/completed/`, Additional Feature)
+
+- **State & Storage Isolation (`completedSlice.ts`, `completedStorage.ts`, `completedSession.ts`):** Tracks completed country `cca2` codes in Redux (`completed` slice in `src/store/index.ts`) independently from `favourites` and `SecureStore`, persisted under key `pocket_passport_completed_v1` in `@react-native-async-storage/async-storage` with optimistic rollback on write failures and startup loading inside `RootNavigator.tsx`.
+- **Country Details Integration (`CompletedCountryAction.tsx`, `CountryDetailsScreen.tsx`):** Displays `Mark as Completed` (`check-circle` icon), updates immediately to `Already Completed` while preventing duplicate entries, and supports confirmation-gated removal via `ConfirmDialog`.
+- **Bottom Tab & Screen (`BottomTabNavigator.tsx`, `CompletedCountriesScreen.tsx`, `CompletedCountryByCodeCard.tsx`):** Adds the third `Completed` tab (`check-circle` icon) opening `CompletedCountriesScreen`, displays live completed counts, reuses `CountryCard` + cached `useGetAllCountriesQuery` summaries with per-code fallback via `useGetCountryByCodeQuery`, shows empty/loading/error/retry states cleanly, and gates every removal behind the Light/Dark-themed `ConfirmDialog` (`Cancel` / `Remove`) without affecting `Favourites`.
+
+## 18. Related Documents
 
 - Directory mapping: [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md)
 - API rules and error handling: [API_INTEGRATION.md](API_INTEGRATION.md)

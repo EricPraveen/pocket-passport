@@ -15,11 +15,13 @@ import { radius, spacing, useTheme } from '@/theme';
 export interface CountryCardProps {
   country: CountrySummary;
   onPress: (countryCode: string) => void;
+  actionSlot?: React.ReactNode;
 }
 
 function CountryCardComponent({
   country,
   onPress,
+  actionSlot,
 }: CountryCardProps): React.JSX.Element {
   const { colors } = useTheme();
   const flagImageUrl = resolveCountryFlagImageUrl(country.flagPngUrl);
@@ -176,10 +178,14 @@ function CountryCardComponent({
         </Pressable>
 
         <View style={styles.actionsRow}>
-          <FavouriteButton
-            countryCode={navigationCode}
-            countryName={country.commonName}
-          />
+          {actionSlot !== undefined ? (
+            actionSlot
+          ) : (
+            <FavouriteButton
+              countryCode={navigationCode}
+              countryName={country.commonName}
+            />
+          )}
           <AppIcon
             name="chevron-right"
             size={18}

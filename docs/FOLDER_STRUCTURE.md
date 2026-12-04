@@ -32,6 +32,8 @@ pocket-passport/
 │   │       ├── AppLoader.tsx
 │   │       ├── AppScreen.tsx
 │   │       ├── AppText.tsx
+│   │       ├── ConfirmDialog.tsx
+│   │       ├── PersistenceErrorBanner.tsx
 │   │       ├── ThemeToggleButton.tsx
 │   │       └── index.ts
 │   ├── constants/                 # Placeholder (.gitkeep)
@@ -45,6 +47,15 @@ pocket-passport/
 │   │   │   ├── state/             # authSlice.ts (status, non-sensitive user)
 │   │   │   ├── types/             # auth.types.ts
 │   │   │   └── validation/        # loginValidation.ts & registerValidation.ts
+│   │   ├── completed/
+│   │   │   ├── components/        # CompletedCountryAction, RemoveCompletedButton, CompletedCountryByCodeCard
+│   │   │   ├── hooks/             # useCompletedCountries.ts
+│   │   │   ├── screens/           # CompletedCountriesScreen
+│   │   │   ├── services/          # completedSession.ts (startup restore & rollback sync)
+│   │   │   ├── state/             # completedSlice.ts
+│   │   │   ├── storage/           # completedStorage.ts (AsyncStorage adapter)
+│   │   │   ├── types/             # completed.types.ts
+│   │   │   └── utils/             # completedUtils.ts (code normalization, resolver & count label)
 │   │   ├── countries/
 │   │   │   ├── api/               # countriesApi.ts (REST Countries v5 RTK Query endpoints)
 │   │   │   ├── components/        # CountryCard, CountrySearchBar, DetailInfoRow, RegionFilterChips
@@ -71,7 +82,7 @@ pocket-passport/
 │   │   │   ├── HomeStack.tsx       # Home -> CountryDetails stack
 │   │   │   └── MainStack.tsx       # Authenticated root stack wrapping MainTabs
 │   │   ├── tabs/
-│   │   │   └── BottomTabNavigator.tsx # HomeTab & FavouritesTab
+│   │   │   └── BottomTabNavigator.tsx # HomeTab, FavouritesTab & CompletedTab
 │   │   └── RootNavigator.tsx       # Redux auth-state gate (initializing/auth/main)
 │   ├── services/
 │   │   ├── api/
