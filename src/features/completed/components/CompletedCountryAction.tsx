@@ -69,7 +69,7 @@ export function CompletedCountryAction({
       {!completed ? (
         <AppButton
           title="Mark as Completed"
-          variant="primary"
+          variant="accent"
           leadingIcon="check-circle"
           loading={pending}
           disabled={isDisabled}

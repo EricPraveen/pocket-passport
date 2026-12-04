@@ -3,13 +3,13 @@ import { Image, Pressable, StyleSheet, View } from 'react-native';
 
 import { AppCard, AppIcon, AppText } from '@/components/ui';
 import type { CountrySummary } from '@/features/countries/types/country.types';
-import { FavouriteButton } from '@/features/favourites/components/FavouriteButton';
 import {
   formatPopulation,
   getCountryDisplayCapital,
   getCountryDisplayRegion,
   resolveCountryFlagImageUrl,
 } from '@/features/countries/utils/countryListUtils';
+import { FavouriteButton } from '@/features/favourites/components/FavouriteButton';
 import { radius, spacing, useTheme } from '@/theme';
 
 export interface CountryCardProps {
@@ -56,8 +56,8 @@ function CountryCardComponent({
   const shouldRenderImage = Boolean(flagImageUrl) && !imageLoadFailed;
 
   return (
-    <AppCard padding="md" style={styles.card}>
-      <View style={styles.row}>
+    <AppCard padding={0} style={styles.card}>
+      <View style={styles.cardInner}>
         <Pressable
           onPress={() => onPress(navigationCode)}
           accessibilityRole="button"
@@ -70,88 +70,104 @@ function CountryCardComponent({
         >
           <View
             style={[
-              styles.flagFrame,
+              styles.heroBanner,
               {
-                borderColor: colors.border,
                 backgroundColor: colors.surfaceMuted,
+                borderBottomColor: colors.border,
               },
             ]}
           >
-            {shouldRenderImage && flagImageUrl ? (
-              <Image
-                source={{ uri: flagImageUrl }}
-                resizeMode="contain"
-                onError={() => setFailedImageUrl(flagImageUrl)}
-                accessible
-                accessibilityLabel={flagAccessibilityLabel}
-                style={styles.flagImage}
-              />
-            ) : (
-              <View
-                style={[
-                  styles.flagFallback,
-                  { backgroundColor: colors.surfaceMuted },
-                ]}
-                accessible
-                accessibilityLabel={flagAccessibilityLabel}
+            <View style={styles.flagBackdrop}>
+              {shouldRenderImage && flagImageUrl ? (
+                <Image
+                  source={{ uri: flagImageUrl }}
+                  resizeMode="contain"
+                  onError={() => setFailedImageUrl(flagImageUrl)}
+                  accessible
+                  accessibilityLabel={flagAccessibilityLabel}
+                  style={styles.flagImage}
+                />
+              ) : (
+                <View
+                  style={styles.flagFallback}
+                  accessible
+                  accessibilityLabel={flagAccessibilityLabel}
+                >
+                  {country.flagEmoji ? (
+                    <AppText variant="title" style={styles.flagEmoji}>
+                      {country.flagEmoji}
+                    </AppText>
+                  ) : (
+                    <AppIcon
+                      name="flag"
+                      size={32}
+                      color={colors.textSecondary}
+                    />
+                  )}
+                </View>
+              )}
+            </View>
+
+            <View
+              style={[
+                styles.regionOverlayPill,
+                { backgroundColor: colors.primary },
+              ]}
+            >
+              <AppText
+                variant="caption"
+                color={colors.textInverse}
+                numberOfLines={1}
+                style={styles.regionText}
               >
-                {country.flagEmoji ? (
-                  <AppText variant="title" style={styles.flagEmoji}>
-                    {country.flagEmoji}
-                  </AppText>
-                ) : (
-                  <AppIcon
-                    name="flag"
-                    size={22}
-                    color={colors.textSecondary}
-                  />
-                )}
-              </View>
-            )}
+                {regionLabel}
+              </AppText>
+            </View>
           </View>
 
           <View style={styles.content}>
             <View style={styles.titleRow}>
-              <AppText
-                variant="label"
-                numberOfLines={1}
-                style={styles.commonName}
-              >
-                {country.commonName}
-              </AppText>
-              <View
-                style={[
-                  styles.regionPill,
-                  { backgroundColor: colors.primaryLight },
-                ]}
-              >
+              <View style={styles.nameColumn}>
                 <AppText
-                  variant="caption"
-                  color={colors.primaryDark}
+                  variant="subtitle"
+                  color={colors.textPrimary}
                   numberOfLines={1}
                 >
-                  {regionLabel}
+                  {country.commonName}
                 </AppText>
+                {showOfficialName ? (
+                  <AppText
+                    variant="caption"
+                    color={colors.textSecondary}
+                    numberOfLines={1}
+                  >
+                    {country.officialName}
+                  </AppText>
+                ) : null}
+              </View>
+
+              <View
+                style={[
+                  styles.chevronBadge,
+                  { backgroundColor: colors.secondaryLight },
+                ]}
+              >
+                <AppIcon
+                  name="chevron-right"
+                  size={16}
+                  color={colors.primaryDark}
+                />
               </View>
             </View>
 
-            {showOfficialName ? (
-              <AppText
-                variant="caption"
-                color={colors.textSecondary}
-                numberOfLines={1}
-              >
-                {country.officialName}
-              </AppText>
-            ) : null}
-
-            <View style={styles.metaList}>
+            <View
+              style={[
+                styles.metaFooter,
+                { borderTopColor: colors.divider },
+              ]}
+            >
               <View style={styles.metaItem}>
-                <AppIcon
-                  name="map-pin"
-                  size={13}
-                  color={colors.textSecondary}
-                />
+                <AppIcon name="map-pin" size={14} color={colors.secondary} />
                 <AppText
                   variant="caption"
                   color={colors.textSecondary}
@@ -163,7 +179,7 @@ function CountryCardComponent({
               </View>
 
               <View style={styles.metaItem}>
-                <AppIcon name="users" size={13} color={colors.textSecondary} />
+                <AppIcon name="users" size={14} color={colors.primary} />
                 <AppText
                   variant="caption"
                   color={colors.textSecondary}
@@ -177,7 +193,7 @@ function CountryCardComponent({
           </View>
         </Pressable>
 
-        <View style={styles.actionsRow}>
+        <View style={styles.floatingAction}>
           {actionSlot !== undefined ? (
             actionSlot
           ) : (
@@ -186,11 +202,6 @@ function CountryCardComponent({
               countryName={country.commonName}
             />
           )}
-          <AppIcon
-            name="chevron-right"
-            size={18}
-            color={colors.textTertiary}
-          />
         </View>
       </View>
     </AppCard>
@@ -203,33 +214,30 @@ const styles = StyleSheet.create({
   card: {
     width: '100%',
   },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
+  cardInner: {
+    position: 'relative',
+    borderRadius: radius['2xl'],
+    overflow: 'hidden',
   },
   cardPressable: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    borderRadius: radius.md,
+    width: '100%',
     minHeight: spacing.touchTargetMin,
   },
   pressed: {
-    opacity: 0.88,
+    opacity: 0.92,
   },
-  actionsRow: {
-    flexDirection: 'row',
+  heroBanner: {
+    width: '100%',
+    aspectRatio: 16 / 8,
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.md,
+    borderBottomWidth: 1,
     alignItems: 'center',
-    gap: spacing.xs,
+    justifyContent: 'center',
   },
-  flagFrame: {
-    width: 68,
-    aspectRatio: 3 / 2,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    overflow: 'hidden',
+  flagBackdrop: {
+    width: '100%',
+    height: '100%',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -244,32 +252,59 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   flagEmoji: {
-    fontSize: 26,
-    lineHeight: 32,
+    fontSize: 48,
+    lineHeight: 56,
+  },
+  regionOverlayPill: {
+    position: 'absolute',
+    top: spacing.md,
+    left: spacing.md,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 5,
+    borderRadius: radius.full,
+  },
+  regionText: {
+    fontWeight: '700',
+  },
+  floatingAction: {
+    position: 'absolute',
+    top: spacing.md,
+    right: spacing.md,
   },
   content: {
-    flex: 1,
-    gap: spacing.xs,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.lg,
+    gap: spacing.sm,
   },
   titleRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: spacing.sm,
+    gap: spacing.md,
   },
-  commonName: {
+  nameColumn: {
     flex: 1,
-  },
-  regionPill: {
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 2,
-    borderRadius: radius.full,
-  },
-  metaList: {
     gap: 2,
-    marginTop: 2,
+  },
+  chevronBadge: {
+    width: 32,
+    height: 32,
+    borderRadius: radius.full,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  metaFooter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: spacing.md,
+    paddingTop: spacing.sm,
+    borderTopWidth: 1,
   },
   metaItem: {
+    flex: 1,
+    minWidth: 120,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,

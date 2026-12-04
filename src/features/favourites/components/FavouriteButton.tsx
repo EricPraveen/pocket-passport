@@ -62,7 +62,7 @@ export function FavouriteButton({
         {
           backgroundColor: favourite
             ? colors.errorBackground
-            : colors.surfaceMuted,
+            : colors.surface,
           borderColor: favourite ? colors.error : colors.border,
         },
         pressed && !isDisabled ? styles.pressedButton : undefined,

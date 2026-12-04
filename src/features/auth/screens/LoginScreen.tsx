@@ -108,7 +108,7 @@ export function LoginScreen({ navigation }: Props): React.JSX.Element {
                 <View
                   style={[
                     styles.badge,
-                    { backgroundColor: colors.primaryLight },
+                    { backgroundColor: colors.secondaryLight },
                   ]}
                 >
                   <AppIcon name="compass" size={22} color={colors.primary} />
@@ -200,7 +200,7 @@ export function LoginScreen({ navigation }: Props): React.JSX.Element {
 
             <AppButton
               title="Sign In"
-              variant="primary"
+              variant="accent"
               leadingIcon="log-in"
               loading={isLoggingIn}
               disabled={isLoggingIn}
@@ -260,9 +260,9 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   badge: {
-    width: 40,
-    height: 40,
-    borderRadius: radius.lg,
+    width: 44,
+    height: 44,
+    borderRadius: radius.full,
     alignItems: 'center',
     justifyContent: 'center',
   },

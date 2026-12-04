@@ -1,35 +1,36 @@
 export type ThemeMode = 'light' | 'dark';
 
 export const lightColors = {
-  primary: '#2563EB',
-  primaryDark: '#1D4ED8',
-  primaryLight: '#EFF6FF',
-  secondary: '#0EA5E9',
-  secondaryLight: '#F0F9FF',
+  // Warm cream & ivory travel canvas paired with deep teal and golden-orange accents
+  primary: '#315F59',
+  primaryDark: '#263A35',
+  primaryLight: '#E3EEE9',
+  secondary: '#E6B36F',
+  secondaryLight: '#FBE8D2',
 
-  background: '#F8FAFC',
-  surface: '#FFFFFF',
-  surfaceMuted: '#F1F5F9',
+  background: '#FFF4E4',
+  surface: '#FFFBF4',
+  surfaceMuted: '#FBE8D2',
 
-  textPrimary: '#0F172A',
-  textSecondary: '#64748B',
-  textTertiary: '#94A3B8',
-  textInverse: '#FFFFFF',
+  textPrimary: '#1F332E',
+  textSecondary: '#666B62',
+  textTertiary: '#93968C',
+  textInverse: '#FFF9F0',
 
-  border: '#E2E8F0',
-  borderStrong: '#CBD5E1',
-  divider: '#E2E8F0',
+  border: '#E8D6BF',
+  borderStrong: '#D6BE9F',
+  divider: '#EEDEC9',
 
-  success: '#16A34A',
-  successBackground: '#F0FDF4',
-  warning: '#D97706',
-  warningBackground: '#FFFBEB',
-  error: '#DC2626',
-  errorBackground: '#FEF2F2',
+  success: '#2E7D5B',
+  successBackground: '#E5F3EC',
+  warning: '#C97E24',
+  warningBackground: '#FDF1DC',
+  error: '#C54238',
+  errorBackground: '#FDECEB',
 
-  disabledBackground: '#E2E8F0',
-  disabledText: '#94A3B8',
-  overlay: 'rgba(15, 23, 42, 0.45)',
+  disabledBackground: '#EFE1CE',
+  disabledText: '#9A9386',
+  overlay: 'rgba(26, 40, 36, 0.55)',
 } as const;
 
 export type Colors = {
@@ -37,35 +38,36 @@ export type Colors = {
 };
 
 export const darkColors: Colors = {
-  primary: '#60A5FA',
-  primaryDark: '#93C5FD',
-  primaryLight: '#1E3A5F',
-  secondary: '#38BDF8',
-  secondaryLight: '#0C2D48',
+  // Deep forest teal canvas with elevated slate-teal surfaces, warm cream text & golden highlights
+  primary: '#5FA89D',
+  primaryDark: '#8CD1C6',
+  primaryLight: '#1E3A35',
+  secondary: '#E6B36F',
+  secondaryLight: '#3B2E1E',
 
-  background: '#0B1120',
-  surface: '#111827',
-  surfaceMuted: '#1E293B',
+  background: '#101E1B',
+  surface: '#172925',
+  surfaceMuted: '#203732',
 
-  textPrimary: '#F8FAFC',
-  textSecondary: '#94A3B8',
-  textTertiary: '#64748B',
-  textInverse: '#0B1120',
+  textPrimary: '#FFF2DF',
+  textSecondary: '#B3C3BD',
+  textTertiary: '#7E918A',
+  textInverse: '#101E1B',
 
-  border: '#1E293B',
-  borderStrong: '#334155',
-  divider: '#1E293B',
+  border: '#28423D',
+  borderStrong: '#385851',
+  divider: '#253E39',
 
-  success: '#4ADE80',
-  successBackground: '#052E16',
-  warning: '#FBBF24',
-  warningBackground: '#451A03',
-  error: '#F87171',
-  errorBackground: '#3B1219',
+  success: '#5CCB8B',
+  successBackground: '#123626',
+  warning: '#E6B36F',
+  warningBackground: '#392C19',
+  error: '#F07E74',
+  errorBackground: '#3B1B1D',
 
-  disabledBackground: '#1E293B',
-  disabledText: '#64748B',
-  overlay: 'rgba(2, 6, 23, 0.7)',
+  disabledBackground: '#223631',
+  disabledText: '#6F837C',
+  overlay: 'rgba(8, 17, 15, 0.75)',
 };
 
 export const colors: Colors = lightColors;

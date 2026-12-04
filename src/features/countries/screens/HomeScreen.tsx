@@ -198,10 +198,10 @@ export function HomeScreen({ navigation }: Props): React.JSX.Element {
               <View
                 style={[
                   styles.brandBadge,
-                  { backgroundColor: colors.primaryLight },
+                  { backgroundColor: colors.secondaryLight },
                 ]}
               >
-                <AppIcon name="globe" size={16} color={colors.primary} />
+                <AppIcon name="compass" size={17} color={colors.primary} />
               </View>
               <AppText variant="label" color={colors.primaryDark}>
                 Pocket Passport
@@ -221,6 +221,10 @@ export function HomeScreen({ navigation }: Props): React.JSX.Element {
                 accessibilityLabel="Sign out"
                 style={({ pressed }) => [
                   styles.logoutButton,
+                  {
+                    backgroundColor: colors.surface,
+                    borderColor: colors.border,
+                  },
                   pressed
                     ? { backgroundColor: colors.surfaceMuted }
                     : undefined,
@@ -229,7 +233,7 @@ export function HomeScreen({ navigation }: Props): React.JSX.Element {
                 <AppIcon
                   name="log-out"
                   size={18}
-                  color={colors.textSecondary}
+                  color={colors.textPrimary}
                 />
               </Pressable>
             </View>
@@ -260,9 +264,19 @@ export function HomeScreen({ navigation }: Props): React.JSX.Element {
               Discover Countries
             </AppText>
             {countLabel ? (
-              <AppText variant="caption" color={colors.textSecondary}>
-                {countLabel}
-              </AppText>
+              <View
+                style={[
+                  styles.countPill,
+                  {
+                    backgroundColor: colors.secondaryLight,
+                    borderColor: colors.border,
+                  },
+                ]}
+              >
+                <AppText variant="caption" color={colors.primaryDark}>
+                  {countLabel}
+                </AppText>
+              </View>
             ) : null}
           </View>
 
@@ -373,9 +387,9 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   brandBadge: {
-    width: 30,
-    height: 30,
-    borderRadius: radius.md,
+    width: 34,
+    height: 34,
+    borderRadius: radius.full,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -384,16 +398,24 @@ const styles = StyleSheet.create({
     minHeight: spacing.touchTargetMin,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: radius.md,
+    borderRadius: radius.full,
+    borderWidth: 1,
   },
   titleBlock: {
-    gap: 2,
+    gap: 4,
+    paddingTop: spacing.xs,
   },
   discoveryHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingTop: spacing.xs,
+  },
+  countPill: {
+    paddingHorizontal: spacing.md,
+    paddingVertical: 4,
+    borderRadius: radius.full,
+    borderWidth: 1,
   },
   body: {
     flex: 1,

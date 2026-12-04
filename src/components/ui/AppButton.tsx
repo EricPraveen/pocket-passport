@@ -14,7 +14,12 @@ import { radius, spacing, typography, useTheme, type Colors } from '@/theme';
 import { AppIcon, type FeatherIconName } from './AppIcon';
 import { AppText } from './AppText';
 
-export type AppButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost';
+export type AppButtonVariant =
+  | 'primary'
+  | 'accent'
+  | 'secondary'
+  | 'outline'
+  | 'ghost';
 
 export interface AppButtonProps {
   title: string;
@@ -47,10 +52,16 @@ function getVariantPalettes(
       borderColor: colors.primary,
       textColor: colors.textInverse,
     },
+    accent: {
+      background: colors.secondary,
+      pressedBackground: colors.secondary,
+      borderColor: colors.secondary,
+      textColor: '#1F332E',
+    },
     secondary: {
-      background: colors.primaryLight,
+      background: colors.secondaryLight,
       pressedBackground: colors.border,
-      borderColor: colors.primaryLight,
+      borderColor: colors.border,
       textColor: colors.primaryDark,
     },
     outline: {
@@ -148,7 +159,7 @@ const styles = StyleSheet.create({
     minWidth: spacing.touchTargetMin,
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
-    borderRadius: radius.lg,
+    borderRadius: radius.xl,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',

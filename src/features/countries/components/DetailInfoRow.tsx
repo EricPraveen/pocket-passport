@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AppIcon, AppText, type FeatherIconName } from '@/components/ui';
-import { spacing, useTheme } from '@/theme';
+import { radius, spacing, useTheme } from '@/theme';
 
 export interface DetailInfoRowProps {
   label: string;
@@ -11,7 +11,7 @@ export interface DetailInfoRowProps {
 }
 
 /**
- * Compact label/value presentation row shared across Country Details cards.
+ * Compact travel-themed label/value row shared across Country Details cards.
  */
 export function DetailInfoRow({
   label,
@@ -23,7 +23,14 @@ export function DetailInfoRow({
   return (
     <View style={styles.row}>
       <View style={styles.labelGroup}>
-        <AppIcon name={icon} size={16} color={colors.primary} />
+        <View
+          style={[
+            styles.iconChip,
+            { backgroundColor: colors.secondaryLight },
+          ]}
+        >
+          <AppIcon name={icon} size={14} color={colors.primary} />
+        </View>
         <AppText variant="caption" color={colors.textSecondary}>
           {label}
         </AppText>
@@ -38,7 +45,7 @@ export function DetailInfoRow({
 const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
+    alignItems: 'center',
     justifyContent: 'space-between',
     gap: spacing.md,
     paddingVertical: spacing.xs,
@@ -46,9 +53,15 @@ const styles = StyleSheet.create({
   labelGroup: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.xs,
+    gap: spacing.sm,
     flexShrink: 0,
-    paddingTop: 2,
+  },
+  iconChip: {
+    width: 28,
+    height: 28,
+    borderRadius: radius.full,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   value: {
     flex: 1,

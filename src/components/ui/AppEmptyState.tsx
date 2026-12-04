@@ -29,9 +29,9 @@ export function AppEmptyState({
   return (
     <View style={[styles.container, style]} accessibilityLiveRegion="polite">
       <View
-        style={[styles.iconBadge, { backgroundColor: colors.primaryLight }]}
+        style={[styles.iconBadge, { backgroundColor: colors.secondaryLight }]}
       >
-        <AppIcon name={icon} size={24} color={colors.primary} />
+        <AppIcon name={icon} size={26} color={colors.primary} />
       </View>
       <AppText variant="subtitle" color={colors.textPrimary} align="center">
         {title}
@@ -45,7 +45,7 @@ export function AppEmptyState({
         <AppButton
           title={actionLabel}
           onPress={onAction}
-          variant="secondary"
+          variant="accent"
           style={styles.button}
         />
       ) : null}
