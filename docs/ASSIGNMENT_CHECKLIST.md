@@ -2,7 +2,7 @@
 
 Pre-submission verification checklist for **Pocket Passport** (IN3210 Assignment 2 · Index `234163` · Deadline: **13 December 2026, 11:59 PM**).
 
-> **Note:** Core implementation (`#1`–`#15`), optional Dark Mode bonus (`#16`), and core documentation (`#17`) are complete and pass automated Jest, ESLint, and TypeScript checks. Interactive device/simulator QA walkthroughs (`QA-02`), genuine screenshots, and the narrated demo video (`SUB-02`) remain **unchecked** until executed. See [ASSIGNMENT_SUBMISSION_GUIDE.md](ASSIGNMENT_SUBMISSION_GUIDE.md) for full verification steps.
+> **Note:** Core implementation (`#1`–`#15`), optional Dark Mode bonus (`#16`), travel UI redesign, genuine device screenshots (`assets/screenshots/`), and documentation (`#17`) are complete and verified. Only the **narrated demo video ($\le 3$ minutes, `SUB-02`)** and final repository visibility check remain before submission. See [ASSIGNMENT_SUBMISSION_GUIDE.md](ASSIGNMENT_SUBMISSION_GUIDE.md) for details.
 
 ---
 
@@ -41,12 +41,13 @@ Pre-submission verification checklist for **Pocket Passport** (IN3210 Assignment
 ## 2. Documentation, Git & Demo Deliverables (`10 marks`)
 
 - [x] **Git History (`5 marks`):** Feature-branch & PR commits (`#1`–`#17`) rather than a single bulk commit *(verify public visibility on GitHub before final submission)*.
-- [ ] **README.md:** Includes setup steps, architecture overview, state-management choice explanation, at least **three Key decisions** in your own words, and screenshots *(text sections finalized in `#17`; screenshot files still pending capture)*:
-  - [ ] `assets/screenshots/login.png`
-  - [ ] `assets/screenshots/home.png`
-  - [ ] `assets/screenshots/details.png`
-  - [ ] `assets/screenshots/favourites.png`
-  - [ ] `assets/screenshots/smart-search.png`
+- [x] **README.md:** Includes setup steps, architecture overview, state-management choice explanation, at least **three Key decisions** in your own words, and genuine screenshots:
+  - [x] `assets/screenshots/Login.jpeg`
+  - [x] `assets/screenshots/Home.jpeg`
+  - [x] `assets/screenshots/Detail.jpeg`
+  - [x] `assets/screenshots/Favourite.jpeg`
+  - [x] `assets/screenshots/Search.jpeg`
+  - [x] Additional showcase captures: `Theme.jpeg`, `Complete.jpeg`, `Remove complete.jpeg`
 - [x] **AI_USAGE.md:** Truthfully documents AI tools used and at least one real correction made to AI output with explanation.
 - [ ] **Demo Video (`5 marks`, $\le 3$ minutes):**
   - [ ] ~1 min app flow: login → list → details → add favourite → restart app → favourites persisted → Smart Search twist.
