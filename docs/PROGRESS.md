@@ -2,6 +2,10 @@
 
 Keep entries chronological. Record only verified work, commands actually executed, and actual outcomes.
 
+## 2026-12-05 – Genuine Mobile Screenshots Added & README Updated (`docs/add-app-screenshots`)
+- Added 8 genuine Android screenshots to `assets/screenshots/` covering Login (`Login.jpeg`), Home Discovery (`Home.jpeg`), Smart Search (`Search.jpeg`), Country Details (`Detail.jpeg`), Saved Favourites (`Favourite.jpeg`), Light Mode (`Theme.jpeg`), Completed Countries (`Complete.jpeg`), and Remove Confirmation Modal (`Remove complete.jpeg`).
+- Updated `README.md` with embedded screenshot showcase tables, restored & updated `assets/screenshots/README.md`, and marked screenshot & `SUB-01`/`QA-02` deliverables complete across `TASKS.md`, `docs/ASSIGNMENT_CHECKLIST.md`, and `docs/ASSIGNMENT_SUBMISSION_GUIDE.md` (leaving narrated demo video `SUB-02` pending).
+
 ## 2026-12-04 – UI Redesign (`design/pocket-passport-travel-ui`): Travel-inspired visual design system & screens
 - Updated `src/theme/colors.ts`, `typography.ts`, `shadows.ts`, and `src/components/ui/` (`AppButton` adding `'accent'` golden-orange CTA, rounded `AppCard`, pill `AppInput`, warm `AppEmptyState`, `ThemeToggleButton`) with a warm cream/ivory (`#FFF4E4` / `#FFFBF4` / `#FBE8D2`), deep teal (`#315F59` / `#263A35`), and golden-orange (`#E6B36F`) Light palette alongside a complementary forest-teal Dark palette (`#101E1B` / `#172925` / `#5FA89D` / `#FFF2DF`).
 - Redesigned `CountryCard`, `CountrySearchBar`, `RegionFilterChips`, `HomeScreen`, `CountryDetailsScreen` (top showcase hero banner with overlay back & favourite buttons, quick Capital/Population highlight tiles, golden-orange Google Maps / Mark as Completed CTAs), `DetailInfoRow`, `FavouriteButton`, `FavouritesScreen`, `CompletedCountriesScreen`, `BottomTabNavigator`, `LoginScreen`, and `RegisterScreen` while keeping all auth, API, Smart Search debounce, Favourites, and Completed storage logic unchanged.

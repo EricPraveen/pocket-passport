@@ -4,7 +4,7 @@
 
 Pocket Passport is a cross-platform React Native (Expo) country discovery mobile application built for **IN3210 – Mobile Applications Development (Assignment 2)**. It enables users to sign in, browse countries from a public REST API, inspect detailed country profiles, maintain a persistent shortlist of favourite destinations across restarts, and filter countries rapidly using debounced **Smart Search** and region chips.
 
-> **Project Status:** Core application features (`#1`–`#15`), automated test suite (`24` suites, `132` tests), remembered Light/Dark Mode optional bonus (`#16`), additional Completed Countries tracking (`feat/visited-countries-tracking`), and core project documentation (`#17`) are complete on the repository. **Remaining before academic submission:** live emulator/device QA walkthrough across all interactive user flows, capturing genuine screenshots in `assets/screenshots/`, and recording the narrated demo video ($\le 3$ minutes).
+> **Project Status:** Core application features (`#1`–`#15`), automated test suite (`24` suites, `132` tests), remembered Light/Dark Mode optional bonus (`#16`), additional Completed Countries tracking (`feat/visited-countries-tracking`), travel-inspired UI redesign, genuine app screenshots (`assets/screenshots/`), and documentation (`#17`) are complete. **Remaining before academic submission:** recording the narrated demo video ($\le 3$ minutes) and verifying public repository visibility.
 
 ---
 
@@ -98,9 +98,8 @@ Pocket Passport addresses this with a clean layered React Native client architec
 
 ### Pending Pre-Submission Deliverables
 
-- Genuine app screenshots in `assets/screenshots/` (not yet captured).
-- Interactive end-to-end verification on a physical device or iOS/Android simulator (`QA-02`).
 - Narrated walkthrough & demonstration video ($\le 3$ minutes, `SUB-02`).
+- Confirm GitHub repository visibility is set to **Public** before the submission deadline.
 
 > **Scope Boundary:** No custom backend server (e.g., Spring Boot or PostgreSQL), cloud sync, or social features exist in this project.
 
@@ -139,7 +138,7 @@ pocket-passport/
 ├── .github/workflows/                 # CI Pipeline & Security/Secret Scanning workflows
 ├── __tests__/                         # 21 Jest unit, component & integration suites (121 tests)
 ├── assets/
-│   ├── screenshots/                   # Target folder for submission screenshots (pending capture)
+│   ├── screenshots/                   # Genuine captured app screenshots (.jpeg)
 │   └── ...                            # Expo app icon, adaptive icon layers, splash & favicon
 ├── docs/                              # Architecture, API, ADR decisions, test plan & submission guide
 │   ├── ASSIGNMENT_CHECKLIST.md
@@ -304,15 +303,27 @@ See [docs/API_INTEGRATION.md](docs/API_INTEGRATION.md) for detailed request/resp
 
 ## Application Screenshots & Demo Video
 
-Screenshots have **not yet been captured**. Before final submission, capture genuine screenshots of the running app on a real device or simulator into `assets/screenshots/` and embed them here:
+Genuine screenshots captured from **Pocket Passport** running on Android (Light Mode & Dark Mode):
 
-- [ ] `assets/screenshots/login.png` — Validated Login screen (including Light/Dark toggle & Register link)
-- [ ] `assets/screenshots/home.png` — Home country discovery list with flags, region chips & Smart Search bar
-- [ ] `assets/screenshots/details.png` — Country Details screen fetched by country code
-- [ ] `assets/screenshots/favourites.png` — Persistent Favourites tab showing saved countries
-- [ ] `assets/screenshots/smart-search.png` — Active Smart Search + region chip filter results / empty-state reset
+### Core Assignment Flows & Theme Showcase
 
-Narrated Demo Video ($\le 3$ minutes, pending recording): ~1 minute live app demonstration (login → discovery → details → favourite toggle → app restart persistence → Smart Search) + ~2 minute technical walkthrough of architecture, Redux/RTK Query, API isolation, persistence, Smart Search, and tests.
+| Login (`Login.jpeg`) | Home Discovery (`Home.jpeg`) | Smart Search (`Search.jpeg`) |
+| :---: | :---: | :---: |
+| ![Login Screen](assets/screenshots/Login.jpeg) | ![Home Country Discovery](assets/screenshots/Home.jpeg) | ![Smart Search Results](assets/screenshots/Search.jpeg) |
+
+| Country Details (`Detail.jpeg`) | Persistent Favourites (`Favourite.jpeg`) | Light Mode Theme (`Theme.jpeg`) |
+| :---: | :---: | :---: |
+| ![Country Details Screen](assets/screenshots/Detail.jpeg) | ![Saved Favourites Screen](assets/screenshots/Favourite.jpeg) | ![Light Mode Theme Showcase](assets/screenshots/Theme.jpeg) |
+
+### Completed Countries Tracking *(Additional Feature)*
+
+| Completed Countries (`Complete.jpeg`) | Removal Confirmation Modal (`Remove complete.jpeg`) |
+| :---: | :---: |
+| ![Completed Countries Tab](assets/screenshots/Complete.jpeg) | ![Remove Completed Confirmation Modal](assets/screenshots/Remove%20complete.jpeg) |
+
+### Narrated Demo Video *(Pending Recording)*
+
+- Target duration: $\le 3$ minutes (~1 minute live app demonstration covering login → list → details → add favourite → app restart persistence → Smart Search twist, followed by ~2 minute technical code walkthrough covering architecture, navigation, Redux/RTK Query, API isolation, storage, testing, and Smart Search).
 
 ---
 

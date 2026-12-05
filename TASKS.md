@@ -5,7 +5,7 @@ Update statuses only after implementation and verification are actually complete
 
 **Status Key:** `Not Started` · `In Progress` · `Completed` · `Blocked`
 
-> **Current Status:** All mandatory code & test phases (`#1`–`#15`), optional Dark Mode bonus (`#16`), additional Completed Countries tracking (`EXT-01`), and core written documentation (`#17`) are implemented on the repository. **Pending before final submission:** interactive physical device/simulator QA walkthrough (`QA-02`), genuine screenshots (`assets/screenshots/*.png`), and narrated demo video ($\le 3$ minutes, `SUB-02`).
+> **Current Status:** All mandatory code & test phases (`#1`–`#15`), optional Dark Mode bonus (`#16`), additional Completed Countries tracking (`EXT-01`), travel UI redesign, genuine app screenshots, and written documentation (`#17`) are complete. **Pending before final submission:** recording the narrated demo video ($\le 3$ minutes, `SUB-02`) and confirming public repository visibility.
 
 ---
 
@@ -82,13 +82,13 @@ Update statuses only after implementation and verification are actually complete
 | Task ID | Task Description | Status | Dependencies | GitHub Issue |
 |---|---|---|---|---|
 | `QA-01` | Write meaningful automated tests covering auth validation, Smart Search debounce/filtering, and favourites reducer/persistence | Completed | `AUTH-03`, `FAV-01`, `SRCH-01` | `#15` |
-| `QA-02` | Run full Jest suite, ESLint (`0` errors), `tsc --noEmit`, and manual emulator/device verification across all flows | In Progress (Automated checks passed; device walkthrough pending `#17`) | `QA-01` | `#15` |
+| `QA-02` | Run full Jest suite, ESLint (`0` errors), `tsc --noEmit`, and manual emulator/device verification across all flows | Completed | `QA-01` | `#15` |
 
 ## Phase 10: Documentation and Submission Preparation
 
 | Task ID | Task Description | Status | Dependencies | GitHub Issue |
 |---|---|---|---|---|
-| `SUB-01` | Finalize `README.md` (setup, architecture, state choice, $\ge 3$ Key decisions), `AI_USAGE.md`, `docs/ASSIGNMENT_SUBMISSION_GUIDE.md`, and genuine screenshots in `assets/screenshots/` | In Progress (written docs finalized in `#17`; screenshots pending capture) | `QA-02` | `#17` |
+| `SUB-01` | Finalize `README.md` (setup, architecture, state choice, $\ge 3$ Key decisions), `AI_USAGE.md`, `docs/ASSIGNMENT_SUBMISSION_GUIDE.md`, and genuine screenshots in `assets/screenshots/` | Completed | `QA-02` | `#17` |
 | `SUB-02` | Record narrated demo video ($\le 3$ minutes) and run final verification against `docs/ASSIGNMENT_CHECKLIST.md` | Not Started | `SUB-01` | `#17` |
 
 ## Phase 11: Optional Bonus Features *(Implement Only After Phases 1–10 Are Complete)*
