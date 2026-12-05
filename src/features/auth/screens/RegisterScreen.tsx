@@ -386,7 +386,7 @@ export function RegisterScreen({ navigation }: Props): React.JSX.Element {
 
             <AppButton
               title="Create Account"
-              variant="primary"
+              variant="accent"
               leadingIcon="user-plus"
               loading={isRegistering}
               disabled={isRegistering}
@@ -440,9 +440,9 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xs,
   },
   badge: {
-    width: 40,
-    height: 40,
-    borderRadius: radius.lg,
+    width: 44,
+    height: 44,
+    borderRadius: radius.full,
     alignItems: 'center',
     justifyContent: 'center',
   },

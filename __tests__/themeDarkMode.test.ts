@@ -405,6 +405,26 @@ describe('Remembered Dark Mode (Bonus)', () => {
       )[0];
       expect(textChild.props.color).toBe(expectedColors.textInverse);
 
+      const accentBtn = AppButton({
+        title: 'Explore',
+        variant: 'accent',
+        onPress: jest.fn(),
+      });
+      const accentPressable = collectElements(
+        accentBtn,
+        (el) => el.type === Pressable,
+      )[0];
+      const accentStyle = (
+        accentPressable.props.style as (state: { pressed: boolean }) => unknown[]
+      )({ pressed: false });
+      expect(accentStyle).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            backgroundColor: expectedColors.secondary,
+          }),
+        ]),
+      );
+
       const loaderTree = AppLoader({});
       expect(loaderTree).toBeTruthy();
       const emptyTree = AppEmptyState({ title: 'Empty' });

@@ -48,7 +48,7 @@ export function AppCard({
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: radius.xl,
+    borderRadius: radius['2xl'],
   },
   bordered: {
     borderWidth: 1,

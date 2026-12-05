@@ -10,6 +10,7 @@ import {
 import {
   AppEmptyState,
   AppErrorState,
+  AppIcon,
   AppLoader,
   AppScreen,
   AppText,
@@ -208,9 +209,13 @@ export function CompletedCountriesScreen({
             <View
               style={[
                 styles.countBadge,
-                { backgroundColor: colors.successBackground },
+                {
+                  backgroundColor: colors.successBackground,
+                  borderColor: colors.border,
+                },
               ]}
             >
+              <AppIcon name="check-circle" size={14} color={colors.success} />
               <AppText variant="label" color={colors.success}>
                 {completedCount}
               </AppText>
@@ -302,10 +307,13 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   countBadge: {
-    minWidth: 36,
+    flexDirection: 'row',
+    gap: spacing.xs,
+    minWidth: 44,
     height: 36,
-    paddingHorizontal: spacing.sm,
+    paddingHorizontal: spacing.md,
     borderRadius: radius.full,
+    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },

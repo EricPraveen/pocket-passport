@@ -159,9 +159,13 @@ export function FavouritesScreen({
             <View
               style={[
                 styles.countBadge,
-                { backgroundColor: colors.primaryLight },
+                {
+                  backgroundColor: colors.secondaryLight,
+                  borderColor: colors.border,
+                },
               ]}
             >
+              <AppIcon name="heart" size={14} color={colors.error} />
               <AppText variant="label" color={colors.primaryDark}>
                 {countryCodes.length}
               </AppText>
@@ -284,10 +288,13 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   countBadge: {
-    minWidth: 36,
+    flexDirection: 'row',
+    gap: spacing.xs,
+    minWidth: 44,
     height: 36,
-    paddingHorizontal: spacing.sm,
+    paddingHorizontal: spacing.md,
     borderRadius: radius.full,
+    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },

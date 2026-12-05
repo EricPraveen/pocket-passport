@@ -15,7 +15,7 @@ export interface RegionFilterChipsProps {
 }
 
 /**
- * Horizontally scrollable region filter chips for Smart Search on HomeScreen.
+ * Horizontally scrollable travel-styled region filter chips for Smart Search.
  */
 export function RegionFilterChips({
   selectedRegion,
@@ -48,7 +48,7 @@ export function RegionFilterChips({
               styles.chip,
               {
                 backgroundColor: isSelected ? colors.primary : colors.surface,
-                borderColor: isSelected ? colors.primary : colors.borderStrong,
+                borderColor: isSelected ? colors.primary : colors.border,
               },
               pressed && !disabled ? styles.chipPressed : undefined,
               disabled ? styles.chipDisabled : undefined,
@@ -72,12 +72,12 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.xs,
-    paddingVertical: 2,
+    gap: spacing.sm,
+    paddingVertical: spacing.xs,
   },
   chip: {
     minHeight: spacing.touchTargetMin,
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: spacing.lg,
     borderRadius: radius.full,
     borderWidth: 1,
     alignItems: 'center',
@@ -90,9 +90,9 @@ const styles = StyleSheet.create({
     opacity: 0.55,
   },
   labelSelected: {
-    fontWeight: '600',
+    fontWeight: '700',
   },
   labelUnselected: {
-    fontWeight: '500',
+    fontWeight: '600',
   },
 });

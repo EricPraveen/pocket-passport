@@ -6,11 +6,11 @@ import { CompletedCountriesScreen } from '@/features/completed/screens/Completed
 import { FavouritesScreen } from '@/features/favourites/screens/FavouritesScreen';
 import { HomeStack } from '@/navigation/stacks/HomeStack';
 import type { BottomTabParamList } from '@/navigation/types/navigation.types';
-import { spacing, typography, useTheme } from '@/theme';
+import { shadows, spacing, typography, useTheme } from '@/theme';
 
 const Tab = createBottomTabNavigator<BottomTabParamList>();
 
-const TAB_ICON_SIZE = 20;
+const TAB_ICON_SIZE = 21;
 
 export function BottomTabNavigator(): React.JSX.Element {
   const { colors } = useTheme();
@@ -24,19 +24,22 @@ export function BottomTabNavigator(): React.JSX.Element {
         tabBarStyle: {
           backgroundColor: colors.surface,
           borderTopColor: colors.border,
-          minHeight: 60,
+          borderTopWidth: 1,
+          minHeight: 64,
           paddingTop: spacing.xs,
-          paddingBottom: spacing.xs,
+          paddingBottom: spacing.sm,
+          ...shadows.sm,
         },
         tabBarItemStyle: {
           minHeight: spacing.touchTargetMin,
+          paddingVertical: 2,
         },
         tabBarLabelStyle: {
           ...typography.caption,
-          fontWeight: '600',
+          fontWeight: '700',
         },
         headerStyle: {
-          backgroundColor: colors.surface,
+          backgroundColor: colors.background,
         },
         headerTintColor: colors.textPrimary,
         headerShadowVisible: false,

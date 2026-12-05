@@ -2,6 +2,7 @@ import React from 'react';
 import {
   Image,
   Linking,
+  Pressable,
   RefreshControl,
   StyleSheet,
   View,
@@ -205,122 +206,183 @@ export function CountryDetailsScreen({
           />
         ) : null}
 
-        <AppCard style={styles.sectionCard}>
-          <View
-            style={[
-              styles.flagFrame,
-              {
-                borderColor: colors.border,
-                backgroundColor: colors.surfaceMuted,
-              },
-            ]}
-          >
-            {showFlagImage && flagImageUrl ? (
-              <Image
-                source={{ uri: flagImageUrl }}
-                resizeMode="contain"
-                onError={() => setFailedFlagUrl(flagImageUrl)}
-                accessible
-                accessibilityLabel={flagAccessibilityLabel}
-                style={styles.flagImage}
-              />
-            ) : (
-              <View
-                style={styles.imageFallback}
-                accessible
-                accessibilityLabel={flagAccessibilityLabel}
-              >
-                {data.flagEmoji ? (
-                  <AppText variant="heading" style={styles.flagEmoji}>
-                    {data.flagEmoji}
-                  </AppText>
-                ) : (
-                  <AppIcon
-                    name="flag"
-                    size={36}
-                    color={colors.textSecondary}
-                  />
-                )}
-              </View>
-            )}
-          </View>
+        <AppCard padding={0} style={styles.heroCard}>
+          <View style={styles.heroInner}>
+            <View
+              style={[
+                styles.flagFrame,
+                {
+                  borderBottomColor: colors.border,
+                  backgroundColor: colors.surfaceMuted,
+                },
+              ]}
+            >
+              {showFlagImage && flagImageUrl ? (
+                <Image
+                  source={{ uri: flagImageUrl }}
+                  resizeMode="contain"
+                  onError={() => setFailedFlagUrl(flagImageUrl)}
+                  accessible
+                  accessibilityLabel={flagAccessibilityLabel}
+                  style={styles.flagImage}
+                />
+              ) : (
+                <View
+                  style={styles.imageFallback}
+                  accessible
+                  accessibilityLabel={flagAccessibilityLabel}
+                >
+                  {data.flagEmoji ? (
+                    <AppText variant="heading" style={styles.flagEmoji}>
+                      {data.flagEmoji}
+                    </AppText>
+                  ) : (
+                    <AppIcon
+                      name="flag"
+                      size={40}
+                      color={colors.textSecondary}
+                    />
+                  )}
+                </View>
+              )}
 
-          <View style={styles.headerMetaRow}>
-            <View style={styles.headerBadgesGroup}>
-              {codeLabels.length > 0 ? (
-                <View
-                  style={[
-                    styles.badge,
-                    { backgroundColor: colors.primaryLight },
+              <View style={styles.heroOverlayControls}>
+                <Pressable
+                  onPress={handleGoBack}
+                  accessibilityRole="button"
+                  accessibilityLabel="Back to previous screen"
+                  style={({ pressed }) => [
+                    styles.heroBackButton,
+                    {
+                      backgroundColor: colors.surface,
+                      borderColor: colors.border,
+                    },
+                    pressed ? styles.pressedOpacity : undefined,
                   ]}
                 >
-                  <AppText variant="caption" color={colors.primaryDark}>
-                    {codeLabels.join(' • ')}
-                  </AppText>
-                </View>
-              ) : null}
-              {data.unMember === true ? (
-                <View
-                  style={[
-                    styles.neutralBadge,
-                    { backgroundColor: colors.surfaceMuted },
-                  ]}
-                >
-                  <AppText variant="caption" color={colors.textSecondary}>
-                    UN Member
-                  </AppText>
-                </View>
-              ) : null}
-              {data.independent === true ? (
-                <View
-                  style={[
-                    styles.neutralBadge,
-                    { backgroundColor: colors.surfaceMuted },
-                  ]}
-                >
-                  <AppText variant="caption" color={colors.textSecondary}>
-                    Independent
-                  </AppText>
-                </View>
-              ) : null}
+                  <AppIcon
+                    name="arrow-left"
+                    size={18}
+                    color={colors.textPrimary}
+                  />
+                </Pressable>
+
+                <FavouriteButton
+                  countryCode={data.cca2 || data.cca3 || countryCode}
+                  countryName={data.commonName}
+                  showLabel
+                />
+              </View>
             </View>
 
-            <FavouriteButton
-              countryCode={data.cca2 || data.cca3 || countryCode}
-              countryName={data.commonName}
-              showLabel
-            />
+            <View style={styles.heroBody}>
+              <View style={styles.headerMetaRow}>
+                <View style={styles.headerBadgesGroup}>
+                  {codeLabels.length > 0 ? (
+                    <View
+                      style={[
+                        styles.badge,
+                        { backgroundColor: colors.primaryLight },
+                      ]}
+                    >
+                      <AppText variant="caption" color={colors.primaryDark}>
+                        {codeLabels.join(' • ')}
+                      </AppText>
+                    </View>
+                  ) : null}
+                  {data.unMember === true ? (
+                    <View
+                      style={[
+                        styles.neutralBadge,
+                        { backgroundColor: colors.secondaryLight },
+                      ]}
+                    >
+                      <AppText variant="caption" color={colors.primaryDark}>
+                        UN Member
+                      </AppText>
+                    </View>
+                  ) : null}
+                  {data.independent === true ? (
+                    <View
+                      style={[
+                        styles.neutralBadge,
+                        { backgroundColor: colors.surfaceMuted },
+                      ]}
+                    >
+                      <AppText variant="caption" color={colors.textSecondary}>
+                        Independent
+                      </AppText>
+                    </View>
+                  ) : null}
+                </View>
+              </View>
+
+              <View style={styles.titleGroup}>
+                <AppText variant="heading">{data.commonName}</AppText>
+                {hasDistinctOfficialName ? (
+                  <AppText variant="subtitle" color={colors.textSecondary}>
+                    {data.officialName}
+                  </AppText>
+                ) : null}
+                <AppText variant="body" color={colors.textSecondary}>
+                  {data.subregion
+                    ? `${regionLabel} • ${subregionLabel}`
+                    : regionLabel}
+                </AppText>
+              </View>
+
+              {data.description ? (
+                <AppText variant="body" color={colors.textSecondary}>
+                  {data.description}
+                </AppText>
+              ) : null}
+
+              <View style={styles.quickHighlightsRow}>
+                <View
+                  style={[
+                    styles.highlightTile,
+                    {
+                      backgroundColor: colors.background,
+                      borderColor: colors.border,
+                    },
+                  ]}
+                >
+                  <AppText variant="caption" color={colors.textSecondary}>
+                    Capital
+                  </AppText>
+                  <AppText variant="label" numberOfLines={1}>
+                    {capitalsLabel}
+                  </AppText>
+                </View>
+                <View
+                  style={[
+                    styles.highlightTile,
+                    {
+                      backgroundColor: colors.background,
+                      borderColor: colors.border,
+                    },
+                  ]}
+                >
+                  <AppText variant="caption" color={colors.textSecondary}>
+                    Population
+                  </AppText>
+                  <AppText variant="label" numberOfLines={1}>
+                    {populationLabel}
+                  </AppText>
+                </View>
+              </View>
+
+              <FavouritesErrorBanner
+                message={persistenceError}
+                onDismiss={clearPersistenceError}
+              />
+
+              <CompletedCountryAction
+                countryCode={data.cca2 || data.cca3 || countryCode}
+                countryName={data.commonName}
+              />
+            </View>
           </View>
-
-          <FavouritesErrorBanner
-            message={persistenceError}
-            onDismiss={clearPersistenceError}
-          />
-
-          <CompletedCountryAction
-            countryCode={data.cca2 || data.cca3 || countryCode}
-            countryName={data.commonName}
-          />
-
-          <View style={styles.titleGroup}>
-            <AppText variant="heading">{data.commonName}</AppText>
-            {hasDistinctOfficialName ? (
-              <AppText variant="subtitle" color={colors.textSecondary}>
-                {data.officialName}
-              </AppText>
-            ) : null}
-            <AppText variant="body" color={colors.textSecondary}>
-              {data.subregion
-                ? `${regionLabel} • ${subregionLabel}`
-                : regionLabel}
-            </AppText>
-          </View>
-
-          {data.description ? (
-            <AppText variant="body" color={colors.textSecondary}>
-              {data.description}
-            </AppText>
-          ) : null}
         </AppCard>
 
         <AppCard style={styles.sectionCard}>
@@ -519,7 +581,7 @@ export function CountryDetailsScreen({
               {googleMapsUrl ? (
                 <AppButton
                   title="Open in Google Maps"
-                  variant="secondary"
+                  variant="accent"
                   leadingIcon="map-pin"
                   trailingIcon="external-link"
                   onPress={() => void handleOpenMapUrl(googleMapsUrl)}
@@ -634,17 +696,50 @@ const styles = StyleSheet.create({
   sectionCard: {
     gap: spacing.sm,
   },
+  heroCard: {
+    width: '100%',
+  },
+  heroInner: {
+    borderRadius: radius['2xl'],
+    overflow: 'hidden',
+  },
   flagFrame: {
     width: '100%',
-    maxWidth: 320,
-    aspectRatio: 3 / 2,
-    alignSelf: 'center',
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    overflow: 'hidden',
+    aspectRatio: 16 / 9,
+    paddingHorizontal: spacing.xl,
+    paddingTop: spacing['2xl'] + spacing.md,
+    paddingBottom: spacing.lg,
+    borderBottomWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: spacing.xs,
+    position: 'relative',
+  },
+  heroOverlayControls: {
+    position: 'absolute',
+    top: spacing.md,
+    left: spacing.md,
+    right: spacing.md,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.sm,
+  },
+  heroBackButton: {
+    minWidth: spacing.touchTargetMin,
+    minHeight: spacing.touchTargetMin,
+    width: spacing.touchTargetMin,
+    height: spacing.touchTargetMin,
+    borderRadius: radius.full,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  pressedOpacity: {
+    opacity: 0.85,
+  },
+  heroBody: {
+    padding: spacing.lg,
+    gap: spacing.md,
   },
   flagImage: {
     width: '100%',
@@ -657,8 +752,22 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   flagEmoji: {
-    fontSize: 52,
-    lineHeight: 60,
+    fontSize: 56,
+    lineHeight: 64,
+  },
+  quickHighlightsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.sm,
+  },
+  highlightTile: {
+    flex: 1,
+    minWidth: 130,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    gap: 2,
   },
   headerMetaRow: {
     flexDirection: 'row',

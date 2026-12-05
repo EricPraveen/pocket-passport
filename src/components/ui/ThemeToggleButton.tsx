@@ -38,8 +38,8 @@ export function ThemeToggleButton({
       style={({ pressed }) => [
         styles.button,
         {
-          backgroundColor: colors.surfaceMuted,
-          borderColor: colors.borderStrong,
+          backgroundColor: colors.surface,
+          borderColor: colors.border,
         },
         pressed ? styles.pressed : undefined,
       ]}

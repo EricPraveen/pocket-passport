@@ -1,7 +1,8 @@
 import React from 'react';
-import { Keyboard, type StyleProp, type ViewStyle } from 'react-native';
+import { Keyboard, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
 import { AppInput } from '@/components/ui';
+import { radius, shadows, useTheme } from '@/theme';
 
 export interface CountrySearchBarProps {
   value: string;
@@ -13,9 +14,8 @@ export interface CountrySearchBarProps {
 }
 
 /**
- * Controlled country search input structured as an isolated component so
- * Issue #14 can layer debounced Smart Search and region filter chips on top
- * without rewriting HomeScreen.
+ * Controlled pill-styled country search input pairing with debounced Smart Search
+ * and region filter chips.
  */
 export function CountrySearchBar({
   value,
@@ -25,6 +25,7 @@ export function CountrySearchBar({
   disabled = false,
   style,
 }: CountrySearchBarProps): React.JSX.Element {
+  const { colors } = useTheme();
   const hasValue = value.length > 0;
 
   return (
@@ -44,6 +45,20 @@ export function CountrySearchBar({
       autoCorrect={false}
       onSubmitEditing={() => Keyboard.dismiss()}
       containerStyle={style}
+      inputContainerStyle={[
+        styles.searchPill,
+        {
+          backgroundColor: colors.surface,
+          borderColor: colors.border,
+        },
+        shadows.sm,
+      ]}
     />
   );
 }
+
+const styles = StyleSheet.create({
+  searchPill: {
+    borderRadius: radius.full,
+  },
+});
